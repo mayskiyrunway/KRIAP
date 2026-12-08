@@ -1,0 +1,1486 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>КРИА! - Виртуальная компания</title>
+    <style>
+        /* Полный сброс и базовые настройки */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: #0a0a0a;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        /* =========================================
+           МОДАЛКА ВЫБОРА УСТРОЙСТВА
+           ========================================= */
+        .device-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: radial-gradient(ellipse at center, #1a1a1a 0%, #000 100%);
+            z-index: 99999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            opacity: 1;
+            transition: opacity 0.6s ease, visibility 0.6s ease;
+            visibility: visible;
+            padding: 20px;
+        }
+
+        .device-modal.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .device-modal-content {
+            text-align: center;
+            max-width: 500px;
+            animation: modalFadeIn 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: translateY(30px) scale(0.95); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .device-modal h2 {
+            font-size: 36px;
+            font-weight: 800;
+            margin-bottom: 15px;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, #fff 0%, #aaa 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .device-modal p {
+            color: #888;
+            font-size: 16px;
+            margin-bottom: 40px;
+            line-height: 1.5;
+        }
+
+        .device-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 50px;
+        }
+
+        .device-btn {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.15);
+            color: white;
+            padding: 25px 35px;
+            border-radius: 20px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            min-width: 160px;
+            backdrop-filter: blur(10px);
+        }
+
+        .device-btn:hover {
+            background: rgba(255,255,255,0.1);
+            border-color: rgba(255,255,255,0.4);
+            transform: translateY(-5px) scale(1.03);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+        }
+
+        .device-btn .icon {
+            font-size: 40px;
+        }
+
+        .device-modal-img {
+            width: 180px;
+            height: 180px;
+            object-fit: contain;
+            opacity: 0.7;
+            filter: drop-shadow(0 10px 30px rgba(0,0,0,0.8));
+            animation: floatImg 4s ease-in-out infinite;
+        }
+
+        @keyframes floatImg {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        /* =========================================
+           ШАПКА
+           ========================================= */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            padding: 15px 40px;
+            background: linear-gradient(to bottom, rgba(10,10,10,0.98) 0%, rgba(10,10,10,0) 100%);
+            z-index: 100;
+            transition: background 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        header.scrolled {
+            background: #0a0a0a;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+        }
+
+        .logo-circle {
+            width: 55px; 
+            height: 55px;
+            border-radius: 50%;
+            background-color: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            flex-shrink: 0;
+            padding: 2px;
+            cursor: pointer;
+            margin-right: 35px;
+            transition: transform 0.3s ease;
+        }
+
+        .logo-circle:hover {
+            transform: scale(1.05);
+        }
+
+        .company-logo {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            font-size: 15px;
+            font-weight: 500;
+            flex-shrink: 0;
+        }
+
+        .nav-links a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s ease;
+            cursor: pointer;
+            padding-bottom: 5px;
+            border-bottom: 2px solid transparent;
+        }
+
+        .nav-links a:hover {
+            color: #fff;
+        }
+
+        .nav-links a.active {
+            color: #fff;
+            border-bottom-color: #fff;
+        }
+
+        .search-container {
+            margin-left: auto;
+            display: flex;
+            align-items: center;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            padding: 8px 15px;
+            width: 300px;
+            transition: background 0.3s ease;
+        }
+
+        .search-container:focus-within {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .search-icon {
+            color: #888;
+            font-size: 16px;
+            margin-right: 10px;
+        }
+
+        .search-input {
+            background: transparent;
+            border: none;
+            color: white;
+            font-size: 14px;
+            width: 100%;
+            outline: none;
+        }
+
+        .search-input::placeholder {
+            color: #888;
+        }
+
+        /* --- HERO SECTION (СЛАЙДЕР) --- */
+        .hero-section {
+            position: relative;
+            width: 100%;
+            height: 85vh;
+            min-height: 600px;
+            display: flex;
+            align-items: flex-end;
+            padding: 0 40px 80px 40px;
+            background-color: #000;
+            overflow: hidden;
+        }
+
+        .hero-slider {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .hero-slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+            pointer-events: none;
+        }
+
+        .hero-slide.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .hero-slide .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center top;
+            background-repeat: no-repeat;
+            z-index: 1;
+            animation: slowZoom 10s ease-in-out infinite alternate;
+        }
+
+        @keyframes slowZoom {
+            from { transform: scale(1); }
+            to { transform: scale(1.05); }
+        }
+
+        .hero-slide .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to right, rgba(10,10,10,1) 0%, rgba(10,10,10,0.7) 40%, rgba(10,10,10,0) 100%),
+                        linear-gradient(to top, rgba(10,10,10,1) 0%, rgba(10,10,10,0) 50%);
+            z-index: 2;
+        }
+
+        .hero-slide .hero-content {
+            position: absolute;
+            bottom: 80px;
+            left: 40px;
+            z-index: 3;
+            max-width: 800px;
+            animation: slideContentIn 1s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        @keyframes slideContentIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero-dots {
+            position: absolute;
+            bottom: 30px;
+            right: 40px;
+            display: flex;
+            gap: 10px;
+            z-index: 5;
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.4);
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        .dot.active {
+            background: white;
+            transform: scale(1.3);
+            box-shadow: 0 0 15px rgba(255,255,255,0.6);
+        }
+
+        .hero-title {
+            font-size: 72px;
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.8);
+            letter-spacing: -1px;
+        }
+
+        .hero-desc {
+            font-size: 20px;
+            color: #ddd;
+            margin-bottom: 40px;
+            max-width: 600px;
+            line-height: 1.5;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.8);
+        }
+
+        .btn-primary {
+            background: #fff;
+            color: #000;
+            border: none;
+            border-radius: 12px;
+            padding: 16px 32px;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), background 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            transform: scale(1.05);
+            background: #e0e0e0;
+            box-shadow: 0 10px 30px rgba(255,255,255,0.2);
+        }
+
+        /* --- ОСНОВНОЙ КОНТЕНТ --- */
+        main {
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            gap: 50px;
+            position: relative;
+            z-index: 4;
+            background: #0a0a0a;
+            min-height: 100vh;
+        }
+
+        .page-section {
+            display: none;
+            flex-direction: column;
+            gap: 30px;
+            animation: pageFadeIn 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        .page-section.active {
+            display: flex;
+        }
+
+        @keyframes pageFadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- ГЛАВНАЯ: СЕТКА 2 КОЛОНКИ --- */
+        .home-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .home-grid .movie-card {
+            flex: initial;
+            width: 100%;
+        }
+
+        .home-grid .movie-card-full {
+            grid-column: 1 / -1;
+        }
+
+        /* --- СТРАНИЦЫ ФИЛЬМОВ/СЕРИАЛОВ: В СТОЛБИК НА ВСЮ ШИРИНУ --- */
+        .list-page {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .list-page .movie-card {
+            flex: initial;
+            width: 100%;
+        }
+
+        /* --- КАРТОЧКИ ФИЛЬМОВ --- */
+        .movie-card {
+            border-radius: 16px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.4s ease;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+        }
+
+        .movie-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.8);
+        }
+
+        .movie-bg-blue {
+            background: linear-gradient(135deg, #000a1a 0%, #0033aa 100%);
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            position: relative;
+            border-radius: 16px;
+            min-height: 320px;
+            border: 1px solid rgba(0, 102, 255, 0.3);
+        }
+
+        .movie-bg-red {
+            background: linear-gradient(135deg, #1a0000 0%, #8b0000 100%);
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            position: relative;
+            border-radius: 16px;
+            min-height: 320px;
+            border: 1px solid rgba(255, 0, 0, 0.3);
+        }
+
+        .movie-info-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            position: relative;
+        }
+
+        .movie-logo {
+            width: 90px; 
+            height: 90px;
+            object-fit: contain;
+            border-radius: 10px;
+            margin-top: 10px;
+            flex-shrink: 0;
+        }
+
+        .movie-logo-large {
+            width: 130px;
+            height: 130px;
+            object-fit: contain;
+            border-radius: 16px;
+            margin-top: 0;
+            flex-shrink: 0;
+            background: rgba(255,255,255,0.05);
+            padding: 8px;
+        }
+
+        .movie-details {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            flex-grow: 1;
+            padding-right: 80px;
+            padding-top: 15px;
+        }
+
+        .movie-title {
+            color: white;
+            font-size: 24px; 
+            font-weight: 700;
+            line-height: 1.1;
+        }
+
+        .movie-time {
+            color: #ccc;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .movie-controls {
+            position: absolute;
+            top: 0px; 
+            right: 0px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            z-index: 1;
+        }
+
+        .tag-img {
+            width: 140px; 
+            height: 140px;
+            object-fit: contain;
+            pointer-events: none; 
+            margin-top: -10px;
+            margin-right: -10px;
+        }
+
+        .info-btn {
+            background: rgba(0,0,0,0.6);
+            border: 2px solid white;
+            color: white;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            z-index: 10;
+        }
+
+        .info-btn:hover {
+            background: white;
+            color: #000;
+            transform: rotate(360deg);
+        }
+
+        .info-popup {
+            background: #1f1f1f;
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 14px;
+            position: absolute;
+            top: 50px;
+            right: 10px;
+            width: 220px;
+            z-index: 100;
+            display: none;
+            border: 1px solid #333;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.9);
+            line-height: 1.4;
+        }
+
+        .info-popup.active {
+            display: block;
+            animation: popupFadeIn 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        @keyframes popupFadeIn {
+            from { opacity: 0; transform: translateY(-10px) scale(0.95); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .watch-btn {
+            background: rgba(255, 255, 255, 0.15);
+            border: none;
+            border-radius: 8px;
+            padding: 12px 24px;
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            width: fit-content;
+            transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+            margin-top: auto;
+            backdrop-filter: blur(5px);
+        }
+
+        .watch-btn:hover {
+            background: white;
+            color: #000;
+            transform: translateX(5px);
+        }
+
+        /* --- ПОДВАЛ --- */
+        footer {
+            padding: 40px;
+            text-align: center;
+            color: #666;
+            font-size: 15px;
+            background: #0a0a0a;
+            border-top: 1px solid #1f1f1f;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        footer span.brand {
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        .copyright {
+            font-size: 13px;
+            color: #444;
+        }
+
+        /* =========================================
+           ПОЛНОЭКРАННЫЙ ВИДЕОПЛЕЕР
+           ========================================= */
+        .video-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: #000;
+            z-index: 9999;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .video-overlay.active {
+            display: flex;
+            animation: videoOverlayIn 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        @keyframes videoOverlayIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        video {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            outline: none;
+        }
+
+        .custom-controls {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 30px 40px;
+            background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, transparent 100%);
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            transition: opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            opacity: 1;
+        }
+
+        .custom-controls.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .video-top-info {
+            position: absolute;
+            top: 30px;
+            left: 40px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            transition: opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            opacity: 1;
+            z-index: 10;
+        }
+
+        .video-top-info.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .video-mini-logo {
+            width: 60px;
+            height: 60px;
+            border-radius: 8px;
+            object-fit: contain;
+            background: rgba(0,0,0,0.5);
+        }
+
+        .video-mini-title {
+            font-size: 22px;
+            font-weight: 600;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.8);
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 30px;
+            right: 40px;
+            background: rgba(255, 255, 255, 0.15);
+            border: none;
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            font-size: 24px;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+            z-index: 10;
+            backdrop-filter: blur(10px);
+        }
+
+        .close-btn.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .close-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.1) rotate(90deg);
+        }
+
+        .controls-row {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .play-pause-btn {
+            background: transparent;
+            border: none;
+            color: white;
+            font-size: 28px;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 40px;
+            transition: transform 0.3s ease;
+        }
+
+        .play-pause-btn:hover {
+            transform: scale(1.2);
+        }
+
+        .time-display {
+            color: #ddd;
+            font-size: 15px;
+            font-weight: 500;
+            font-variant-numeric: tabular-nums;
+            min-width: 110px;
+        }
+
+        .seek-container {
+            flex-grow: 1;
+            display: flex;
+            align-items: center;
+            height: 24px;
+            cursor: pointer;
+        }
+
+        input[type=range] {
+            -webkit-appearance: none !important;
+            width: 100%;
+            background: transparent !important; 
+            outline: none;
+            height: 6px;
+        }
+
+        input[type=range]::-webkit-slider-runnable-track {
+            height: 6px;
+            background: rgba(255,255,255,0.1) !important;
+            border-radius: 3px;
+        }
+
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none !important;
+            height: 14px;
+            width: 14px;
+            background: #fff !important;
+            border-radius: 50%;
+            margin-top: -4px;
+            cursor: pointer;
+            box-shadow: 0 0 10px rgba(0, 102, 255, 0.9) !important;
+            transform: scale(0);
+            transition: transform 0.2s;
+        }
+
+        input[type=range]:hover::-webkit-slider-thumb {
+            transform: scale(1);
+        }
+
+        input[type=range]::-moz-range-track {
+            height: 6px;
+            background: rgba(255,255,255,0.1) !important;
+            border-radius: 3px;
+        }
+        input[type=range]::-moz-range-thumb {
+            height: 14px;
+            width: 14px;
+            border: none;
+            background: #fff !important;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 0 10px rgba(0, 102, 255, 0.9) !important;
+            transform: scale(0);
+            transition: transform 0.2s;
+        }
+        input[type=range]:hover::-moz-range-thumb {
+            transform: scale(1);
+        }
+
+        /* =========================================
+           АДАПТИВ
+           ========================================= */
+        @media (max-width: 1100px) {
+            .home-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 900px) {
+            header { padding: 15px 20px; }
+            .logo-circle { margin-right: 20px; }
+            .nav-links { display: none; }
+        }
+
+        @media (max-width: 768px) {
+            .search-container { width: 180px; padding: 6px 12px; }
+            .search-input { font-size: 13px; }
+            
+            .hero-section { height: 75vh; padding: 0 20px 50px 20px; min-height: 450px; }
+            .hero-slide .hero-content { left: 20px; bottom: 50px; }
+            .hero-title { font-size: 38px; }
+            .hero-desc { font-size: 15px; margin-bottom: 25px; }
+            .hero-dots { bottom: 15px; right: 20px; }
+            .btn-primary { padding: 14px 24px; font-size: 16px; }
+            
+            main { padding: 20px; gap: 30px; }
+            
+            .movie-bg-blue, .movie-bg-red { padding: 20px; min-height: 280px; }
+            .movie-logo { width: 70px; height: 70px; }
+            .movie-logo-large { width: 100px; height: 100px; }
+            .movie-title { font-size: 18px; }
+            .movie-details { padding-right: 60px; padding-top: 10px; }
+            .tag-img { width: 100px; height: 100px; }
+            .info-btn { width: 28px; height: 28px; font-size: 14px; top: 5px; right: 5px; }
+            .info-popup { width: 200px; font-size: 12px; top: 40px; right: 5px; }
+            .watch-btn { font-size: 14px; padding: 12px 20px; }
+            
+            .custom-controls { padding: 20px; gap: 10px; }
+            .video-top-info { top: 20px; left: 20px; }
+            .video-mini-logo { width: 40px; height: 40px; }
+            .video-mini-title { font-size: 16px; }
+            .close-btn { top: 20px; right: 20px; width: 44px; height: 44px; font-size: 18px; }
+            .time-display { font-size: 13px; min-width: 90px; }
+
+            .device-modal h2 { font-size: 26px; }
+            .device-modal p { font-size: 14px; margin-bottom: 30px; }
+            .device-btn { padding: 20px 25px; font-size: 16px; min-width: 140px; }
+            .device-btn .icon { font-size: 32px; }
+            .device-modal-img { width: 130px; height: 130px; }
+        }
+
+        @media (max-width: 480px) {
+            header { padding: 12px 15px; }
+            .logo-circle { width: 45px; height: 45px; margin-right: 15px; }
+            .search-container { width: 140px; padding: 6px 10px; }
+            .search-icon { font-size: 14px; margin-right: 6px; }
+            .search-input { font-size: 12px; }
+
+            .hero-section { height: 70vh; padding: 0 15px 40px 15px; min-height: 400px; }
+            .hero-slide .hero-content { left: 15px; bottom: 40px; max-width: 100%; }
+            .hero-title { font-size: 30px; margin-bottom: 12px; }
+            .hero-desc { font-size: 14px; margin-bottom: 20px; }
+
+            main { padding: 15px; gap: 25px; }
+            .movie-bg-blue, .movie-bg-red { padding: 18px; min-height: 260px; gap: 15px; }
+            .movie-logo { width: 60px; height: 60px; }
+            .movie-logo-large { width: 90px; height: 90px; padding: 6px; }
+            .movie-title { font-size: 17px; }
+            .movie-details { padding-right: 50px; gap: 6px; padding-top: 5px; }
+            .tag-img { width: 85px; height: 85px; }
+            .info-popup { width: 180px; font-size: 11px; padding: 12px; }
+            .watch-btn { font-size: 13px; padding: 10px 18px; width: 100%; justify-content: center; }
+
+            footer { padding: 25px 15px; font-size: 13px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- МОДАЛКА ВЫБОРА УСТРОЙСТВА -->
+    <div class="device-modal" id="deviceModal">
+        <div class="device-modal-content">
+            <h2>С какого устройства вы?</h2>
+            <p>Выберите, чтобы мы настроили интерфейс под вас</p>
+            <div class="device-buttons">
+                <button class="device-btn" onclick="selectDevice('mobile')">
+                    <span class="icon">📱</span>
+                    <span>Телефон</span>
+                </button>
+                <button class="device-btn" onclick="selectDevice('desktop')">
+                    <span class="icon">💻</span>
+                    <span>Компьютер</span>
+                </button>
+            </div>
+            <img src="https://github.com/mayskiyrunway/-/blob/main/%D0%91%D0%B5%D0%B7%20%D0%BD%D0%B0%D0%B7%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F205_20261208184319.png?raw=true" alt="КВАДРАТНЫЕ РЕЙСЫ" class="device-modal-img">
+        </div>
+    </div>
+
+    <!-- Шапка -->
+    <header id="header">
+        <div class="logo-circle" onclick="switchPage('home')">
+            <img src="https://github.com/balovzena9-ops/KRIAP/blob/main/%D0%91%D0%B5%D0%B7%20%D0%BD%D0%B0%D0%B7%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F157_20261106153753.png?raw=true" alt="КРИА" class="company-logo">
+        </div>
+        
+        <div class="nav-links">
+            <a class="active" id="nav-home" onclick="switchPage('home')">Главная</a>
+            <a id="nav-movies" onclick="switchPage('movies')">Фильмы</a>
+            <a id="nav-series" onclick="switchPage('series')">Сериалы</a>
+        </div>
+
+        <div class="search-container">
+            <span class="search-icon">🔍</span>
+            <input type="text" class="search-input" id="searchInput" placeholder="Поиск...">
+        </div>
+    </header>
+
+    <!-- Hero Баннер (Слайдер) -->
+    <section class="hero-section" id="heroSection">
+        <div class="hero-slider" id="heroSlider">
+            <!-- Слайд 1: MayUmshka (с оригинальной фоткой) -->
+            <div class="hero-slide active">
+                <div class="hero-bg" style="background-image: url('https://github.com/balovzena9-ops/mozno-da/blob/main/%D0%91%D0%B5%D0%B7%20%D0%B8%D0%BC%D0%B5%D0%BD%D0%B8.png?raw=true')"></div>
+                <div class="hero-overlay"></div>
+                <div class="hero-content">
+                    <h1 class="hero-title">MayUmshka</h1>
+                    <p class="hero-desc">Коллаб с MYRUNPLAY>_ Хоррор сериал, на 4 серии (4 главы игры). Ожидается в 2027 году.</p>
+                    <div class="hero-buttons">
+                        <button class="btn-primary" onclick="openVideo('https://github.com/balovzena9-ops/KRIAP/releases/download/KRIAP/MayUmshka.mp4', 'https://github.com/balovzena9-ops/KRIAP/blob/main/%D0%91%D0%B5%D0%B7%20%D0%BD%D0%B0%D0%B7%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F128_20261106164158.png?raw=true', 'MayUmshka')">
+                            Смотреть тизер <span style="font-size: 14px;">▶</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <!-- Слайд 2: КВАДРАТНЫЕ РЕЙСЫ (с новой фоткой) -->
+            <div class="hero-slide">
+                <div class="hero-bg" style="background-image: url('https://github.com/balovzena9-ops/KRIAP/blob/main/banner2.png?raw=true')"></div>
+                <div class="hero-overlay"></div>
+                <div class="hero-content">
+                    <h1 class="hero-title">КВАДРАТНЫЕ РЕЙСЫ</h1>
+                    <p class="hero-desc">Скоро</p>
+                </div>
+            </div>
+        </div>
+        <div class="hero-dots" id="heroDots">
+            <span class="dot active" data-slide="0"></span>
+            <span class="dot" data-slide="1"></span>
+        </div>
+    </section>
+
+    <!-- Основной контент -->
+    <main>
+        
+        <!-- СТРАНИЦА 1: ГЛАВНАЯ (сетка 2 колонки) -->
+        <div id="page-home" class="page-section active">
+            <div class="home-grid">
+                
+                <!-- Карточка Баловск 91 -->
+                <div class="movie-card movie-item">
+                    <div class="movie-bg-blue">
+                        <div class="movie-info-row">
+                            <img src="https://github.com/balovzena9-ops/KRIAP/blob/main/IMG_20261106_155146.jpg?raw=true" alt="Баловск 91" class="movie-logo">
+                            <div class="movie-details">
+                                <div class="movie-title">"БАЛОВСК 91"</div>
+                                <div class="movie-time">время: 2:31</div>
+                            </div>
+                            <div class="movie-controls">
+                                <img src="https://github.com/balovzena9-ops/KRIAP/blob/main/%D0%91%D0%B5%D0%B7%20%D0%BD%D0%B0%D0%B7%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F159_20261106161115.png?raw=true" alt="Тег" class="tag-img">
+                                <button class="info-btn" onclick="toggleInfo(event, 'infoPopup1')">i</button>
+                                <div class="info-popup" id="infoPopup1">
+                                    Фильм про Баловск, про провальный самолет, происхождения 1991 года
+                                </div>
+                            </div>
+                        </div>
+                        <button class="watch-btn" onclick="openVideo('https://github.com/balovzena9-ops/KRIAP/releases/download/KRIAP/VID_20261106_153509.mp4', 'https://github.com/balovzena9-ops/KRIAP/blob/main/IMG_20261106_155146.jpg?raw=true', 'БАЛОВСК 91')">
+                            СМОТРЕТЬ <span style="font-size: 12px;">▶</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Карточка КВАДРАТНЫЕ РЕЙСЫ -->
+                <div class="movie-card movie-item">
+                    <div class="movie-bg-blue">
+                        <div class="movie-info-row">
+                            <img src="https://github.com/balovzena9-ops/KRIAP/blob/main/logoserial.png?raw=true" alt="КВАДРАТНЫЕ РЕЙСЫ" class="movie-logo movie-logo-large">
+                            <div class="movie-details">
+                                <div class="movie-title">КВАДРАТНЫЕ РЕЙСЫ</div>
+                                <div class="movie-time" style="color: #b3d9ff;">Скоро</div>
+                            </div>
+                            <div class="movie-controls">
+                                <img src="https://github.com/mayskiyrunway/-/blob/main/%D0%91%D0%B5%D0%B7%20%D0%BD%D0%B0%D0%B7%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F205_20261208184319.png?raw=true" alt="Тег" class="tag-img">
+                                <button class="info-btn" onclick="toggleInfo(event, 'infoPopup3')">i</button>
+                                <div class="info-popup" id="infoPopup3">
+                                    Новый юмористический сериал, где главные герои Женя, Вика и Дима путешествуют по миру с юмором, вместе они отличная команда!
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Карточка MayUmshka (на всю ширину) -->
+                <div class="movie-card movie-item movie-card-full">
+                    <div class="movie-bg-red">
+                        <div class="movie-info-row">
+                            <img src="https://github.com/balovzena9-ops/KRIAP/blob/main/%D0%91%D0%B5%D0%B7%20%D0%BD%D0%B0%D0%B7%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F128_20261106164158.png?raw=true" alt="MayUmshka" class="movie-logo">
+                            <div class="movie-details">
+                                <div class="movie-title">MayUmshka</div>
+                                <div class="movie-time" style="color: #ffb3b3;">Ожидается в 2027</div>
+                            </div>
+                            <div class="movie-controls">
+                                <img src="https://github.com/balovzena9-ops/KRIAP/blob/main/%D0%91%D0%B5%D0%B7%20%D0%BD%D0%B0%D0%B7%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F159_20261106163828.png?raw=true" alt="Тег" class="tag-img">
+                                <button class="info-btn" onclick="toggleInfo(event, 'infoPopup2')">i</button>
+                                <div class="info-popup" id="infoPopup2">
+                                    MayUmshka-сериал колаб с MYRUNPLAY>_ хоррор сериал, на 4 серии (4 главы игры)
+                                </div>
+                            </div>
+                        </div>
+                        <button class="watch-btn" onclick="openVideo('https://github.com/balovzena9-ops/KRIAP/releases/download/KRIAP/MayUmshka.mp4', 'https://github.com/balovzena9-ops/KRIAP/blob/main/%D0%91%D0%B5%D0%B7%20%D0%BD%D0%B0%D0%B7%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F128_20261106164158.png?raw=true', 'MayUmshka')">
+                            СМОТРЕТЬ <span style="font-size: 12px;">▶</span>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- СТРАНИЦА 2: ФИЛЬМЫ (в столбик на всю ширину) -->
+        <div id="page-movies" class="page-section">
+            <div class="list-page">
+                <div class="movie-card movie-item">
+                    <div class="movie-bg-blue">
+                        <div class="movie-info-row">
+                            <img src="https://github.com/balovzena9-ops/KRIAP/blob/main/IMG_20261106_155146.jpg?raw=true" alt="Баловск 91" class="movie-logo">
+                            <div class="movie-details">
+                                <div class="movie-title">"БАЛОВСК 91"</div>
+                                <div class="movie-time">время: 2:31</div>
+                            </div>
+                            <div class="movie-controls">
+                                <img src="https://github.com/balovzena9-ops/KRIAP/blob/main/%D0%91%D0%B5%D0%B7%20%D0%BD%D0%B0%D0%B7%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F159_20261106161115.png?raw=true" alt="Тег" class="tag-img">
+                                <button class="info-btn" onclick="toggleInfo(event, 'infoPopup1-movies')">i</button>
+                                <div class="info-popup" id="infoPopup1-movies">
+                                    Фильм про Баловск, про провальный самолет, происхождения 1991 года
+                                </div>
+                            </div>
+                        </div>
+                        <button class="watch-btn" onclick="openVideo('https://github.com/balovzena9-ops/KRIAP/releases/download/KRIAP/VID_20261106_153509.mp4', 'https://github.com/balovzena9-ops/KRIAP/blob/main/IMG_20261106_155146.jpg?raw=true', 'БАЛОВСК 91')">
+                            СМОТРЕТЬ <span style="font-size: 12px;">▶</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- СТРАНИЦА 3: СЕРИАЛЫ (в столбик на всю ширину) -->
+        <div id="page-series" class="page-section">
+            <div class="list-page">
+                <div class="movie-card movie-item">
+                    <div class="movie-bg-red">
+                        <div class="movie-info-row">
+                            <img src="https://github.com/balovzena9-ops/KRIAP/blob/main/%D0%91%D0%B5%D0%B7%20%D0%BD%D0%B0%D0%B7%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F128_20261106164158.png?raw=true" alt="MayUmshka" class="movie-logo">
+                            <div class="movie-details">
+                                <div class="movie-title">MayUmshka</div>
+                                <div class="movie-time" style="color: #ffb3b3;">Ожидается в 2027</div>
+                            </div>
+                            <div class="movie-controls">
+                                <img src="https://github.com/balovzena9-ops/KRIAP/blob/main/%D0%91%D0%B5%D0%B7%20%D0%BD%D0%B0%D0%B7%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F159_20261106163828.png?raw=true" alt="Тег" class="tag-img">
+                                <button class="info-btn" onclick="toggleInfo(event, 'infoPopup2-series')">i</button>
+                                <div class="info-popup" id="infoPopup2-series">
+                                    MayUmshka-сериал колаб с MYRUNPLAY>_ хоррор сериал, на 4 серии (4 главы игры)
+                                </div>
+                            </div>
+                        </div>
+                        <button class="watch-btn" onclick="openVideo('https://github.com/balovzena9-ops/KRIAP/releases/download/KRIAP/MayUmshka.mp4', 'https://github.com/balovzena9-ops/KRIAP/blob/main/%D0%91%D0%B5%D0%B7%20%D0%BD%D0%B0%D0%B7%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F128_20261106164158.png?raw=true', 'MayUmshka')">
+                            СМОТРЕТЬ <span style="font-size: 12px;">▶</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="movie-card movie-item">
+                    <div class="movie-bg-blue">
+                        <div class="movie-info-row">
+                            <img src="https://github.com/balovzena9-ops/KRIAP/blob/main/logoserial.png?raw=true" alt="КВАДРАТНЫЕ РЕЙСЫ" class="movie-logo movie-logo-large">
+                            <div class="movie-details">
+                                <div class="movie-title">КВАДРАТНЫЕ РЕЙСЫ</div>
+                                <div class="movie-time" style="color: #b3d9ff;">Скоро</div>
+                            </div>
+                            <div class="movie-controls">
+                                <img src="https://github.com/mayskiyrunway/-/blob/main/%D0%91%D0%B5%D0%B7%20%D0%BD%D0%B0%D0%B7%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F205_20261208184319.png?raw=true" alt="Тег" class="tag-img">
+                                <button class="info-btn" onclick="toggleInfo(event, 'infoPopup3-series')">i</button>
+                                <div class="info-popup" id="infoPopup3-series">
+                                    Новый юмористический сериал, где главные герои Женя, Вика и Дима путешествуют по миру с юмором, вместе они отличная команда!
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Подвал -->
+    <footer>
+        <div><span class="brand">Криап-майская компания</span>, по созданию сериалов и фильмов! Хороших и интересных!</div>
+        <div class="copyright">© KRIAP <span id="currentYear"></span></div>
+    </footer>
+
+    <!-- ПОЛНОЭКРАННЫЙ ВИДЕОПЛЕЕР -->
+    <div class="video-overlay" id="videoOverlay">
+        <div class="video-top-info" id="videoTopInfo">
+            <img src="" alt="Обложка" class="video-mini-logo" id="miniLogo">
+            <div class="video-mini-title" id="miniTitle"></div>
+        </div>
+
+        <button class="close-btn" id="closeBtn" onclick="closeVideo()">✖</button>
+        
+        <video id="mainVideo" playsinline></video>
+
+        <div class="custom-controls" id="customControls">
+            <div class="controls-row">
+                <button class="play-pause-btn" id="playPauseBtn" onclick="togglePlay()">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="white" id="playIcon">
+                        <path d="M8 5v14l11-7z"/>
+                    </svg>
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="white" id="pauseIcon" style="display: none;">
+                        <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+                    </svg>
+                </button>
+                
+                <div class="time-display" id="timeDisplay">0:00 / 0:00</div>
+                
+                <div class="seek-container" id="seekContainer">
+                    <input type="range" id="seekBar" min="0" max="100" value="0" step="0.1">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Скрипты -->
+    <script>
+        // --- 0. МОДАЛКА УСТРОЙСТВА ---
+        function selectDevice(device) {
+            try {
+                localStorage.setItem('kriap_device', device);
+            } catch(e) {}
+            
+            const modal = document.getElementById('deviceModal');
+            modal.classList.add('hidden');
+            
+            if (device === 'mobile') {
+                document.body.classList.add('device-mobile');
+            } else {
+                document.body.classList.add('device-desktop');
+            }
+        }
+
+        // Проверяем, был ли уже сделан выбор
+        (function() {
+            try {
+                const saved = localStorage.getItem('kriap_device');
+                if (saved) {
+                    document.getElementById('deviceModal').classList.add('hidden');
+                    document.body.classList.add('device-' + saved);
+                }
+            } catch(e) {}
+        })();
+
+        // --- 1. ДИНАМИЧЕСКИЙ ГОД (автоматически меняется каждый год 1 января) ---
+        document.addEventListener('DOMContentLoaded', () => {
+            const currentYear = new Date().getFullYear();
+            document.getElementById('currentYear').textContent = currentYear;
+        });
+
+        // --- 2. СКРОЛЛ ШАПКИ ---
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        }, { passive: true });
+
+        // --- 3. ПЕРЕКЛЮЧЕНИЕ ВКЛАДОК ---
+        function switchPage(pageId) {
+            document.querySelectorAll('.page-section').forEach(page => {
+                page.classList.remove('active');
+            });
+            document.getElementById('page-' + pageId).classList.add('active');
+
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.classList.remove('active');
+            });
+            document.getElementById('nav-' + pageId).classList.add('active');
+
+            const hero = document.getElementById('heroSection');
+            if (pageId === 'home') {
+                hero.style.display = 'flex';
+            } else {
+                hero.style.display = 'none';
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            document.getElementById('searchInput').value = '';
+            resetSearch();
+        }
+
+        // --- 4. ПОИСК ---
+        const searchInput = document.getElementById('searchInput');
+        
+        function resetSearch() {
+            document.querySelectorAll('.movie-item').forEach(movie => {
+                movie.style.display = '';
+            });
+        }
+
+        searchInput.addEventListener('input', function(e) {
+            const searchText = e.target.value.toLowerCase().trim();
+            const activePage = document.querySelector('.page-section.active');
+            if(!activePage) return;
+
+            const movies = activePage.querySelectorAll('.movie-item');
+
+            movies.forEach(movie => {
+                const title = movie.querySelector('.movie-title').textContent.toLowerCase();
+                if (title.includes(searchText) || searchText === '') {
+                    movie.style.display = '';
+                } else {
+                    movie.style.display = 'none';
+                }
+            });
+        });
+
+        // --- 5. ИНФО (i) ---
+        function toggleInfo(event, popupId) {
+            event.stopPropagation();
+            const popup = document.getElementById(popupId);
+            document.querySelectorAll('.info-popup').forEach(p => {
+                if (p.id !== popupId) p.classList.remove('active');
+            });
+            popup.classList.toggle('active');
+        }
+
+        document.addEventListener('click', function(event) {
+            document.querySelectorAll('.info-popup').forEach(popup => {
+                if (popup.classList.contains('active')) {
+                    const btn = popup.parentElement.querySelector('.info-btn');
+                    if (!btn.contains(event.target) && !popup.contains(event.target)) {
+                        popup.classList.remove('active');
+                    }
+                }
+            });
+        });
+
+        // --- 6. ВИДЕО ---
+        const overlay = document.getElementById('videoOverlay');
+        const video = document.getElementById('mainVideo');
+        const playPauseBtn = document.getElementById('playPauseBtn');
+        const playIcon = document.getElementById('playIcon');
+        const pauseIcon = document.getElementById('pauseIcon');
+        const seekBar = document.getElementById('seekBar');
+        const timeDisplay = document.getElementById('timeDisplay');
+        const customControls = document.getElementById('customControls');
+        const videoTopInfo = document.getElementById('videoTopInfo');
+        const closeBtn = document.getElementById('closeBtn');
+        const miniLogo = document.getElementById('miniLogo');
+        const miniTitle = document.getElementById('miniTitle');
+
+        let hideControlsTimeout;
+
+        function openVideo(url, posterUrl, title) {
+            video.src = url;
+            miniLogo.src = posterUrl;
+            miniTitle.textContent = title;
+            overlay.classList.add('active');
+            video.currentTime = 0;
+            video.play().catch(() => {});
+            updatePlayIcon();
+            showControls();
+            resetHideTimer();
+        }
+
+        function closeVideo() {
+            overlay.classList.remove('active');
+            video.pause();
+            video.src = "";
+        }
+
+        function togglePlay() {
+            if (video.paused) {
+                video.play().catch(() => {});
+            } else {
+                video.pause();
+            }
+            updatePlayIcon();
+            resetHideTimer();
+        }
+
+        function updatePlayIcon() {
+            if (video.paused) {
+                playIcon.style.display = 'block';
+                pauseIcon.style.display = 'none';
+            } else {
+                playIcon.style.display = 'none';
+                pauseIcon.style.display = 'block';
+            }
+        }
+
+        video.addEventListener('timeupdate', () => {
+            if (!isNaN(video.duration)) {
+                const percent = (video.currentTime / video.duration) * 100;
+                seekBar.value = percent;
+                seekBar.style.background = `linear-gradient(to right, #0066ff ${percent}%, rgba(255,255,255,0.1) ${percent}%)`;
+                timeDisplay.textContent = `${formatTime(video.currentTime)} / ${formatTime(video.duration)}`;
+            }
+        });
+
+        seekBar.addEventListener('input', () => {
+            const seekTime = (seekBar.value / 100) * video.duration;
+            video.currentTime = seekTime;
+            resetHideTimer();
+        });
+
+        function formatTime(seconds) {
+            if (isNaN(seconds)) return "0:00";
+            const m = Math.floor(seconds / 60);
+            const s = Math.floor(seconds % 60);
+            return `${m}:${s < 10 ? '0' : ''}${s}`;
+        }
+
+        function showControls() {
+            customControls.classList.remove('hidden');
+            videoTopInfo.classList.remove('hidden');
+            closeBtn.classList.remove('hidden');
+        }
+
+        function hideControls() {
+            if (!video.paused) {
+                customControls.classList.add('hidden');
+                videoTopInfo.classList.add('hidden');
+                closeBtn.classList.add('hidden');
+            }
+        }
+
+        function resetHideTimer() {
+            showControls();
+            clearTimeout(hideControlsTimeout);
+            hideControlsTimeout = setTimeout(hideControls, 3000);
+        }
+
+        overlay.addEventListener('mousemove', resetHideTimer);
+        overlay.addEventListener('touchstart', resetHideTimer, { passive: true });
+        overlay.addEventListener('click', (e) => {
+            if (e.target === video || e.target === overlay) {
+                togglePlay();
+            }
+        });
+
+        video.addEventListener('ended', () => {
+            updatePlayIcon();
+            showControls();
+        });
+
+        // --- 7. СЛАЙДЕР HERO ---
+        const slides = document.querySelectorAll('.hero-slide');
+        const dots = document.querySelectorAll('.dot');
+        let currentSlide = 0;
+        let slideInterval;
+        let isTransitioning = false;
+
+        function goToSlide(index) {
+            if (isTransitioning || index === currentSlide) return;
+            isTransitioning = true;
+            
+            slides[currentSlide].classList.remove('active');
+            dots[currentSlide].classList.remove('active');
+            currentSlide = index;
+            slides[currentSlide].classList.add('active');
+            dots[currentSlide].classList.add('active');
+            
+            setTimeout(() => {
+                isTransitioning = false;
+            }, 1200);
+        }
+
+        function nextSlide() {
+            goToSlide((currentSlide + 1) % slides.length);
+        }
+
+        function startSlider() {
+            stopSlider();
+            slideInterval = setInterval(nextSlide, 6000);
+        }
+
+        function stopSlider() {
+            if (slideInterval) {
+                clearInterval(slideInterval);
+                slideInterval = null;
+            }
+        }
+
+        dots.forEach((dot, index) => {
+            dot.addEventListener('click', () => {
+                stopSlider();
+                goToSlide(index);
+                startSlider();
+            });
+        });
+
+        const heroSection = document.getElementById('heroSection');
+        heroSection.addEventListener('mouseenter', stopSlider);
+        heroSection.addEventListener('mouseleave', startSlider);
+
+        // Свайпы для мобильных
+        let touchStartX = 0;
+        let touchEndX = 0;
+        heroSection.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+        }, { passive: true });
+        heroSection.addEventListener('touchend', (e) => {
+            touchEndX = e.changedTouches[0].screenX;
+            const diff = touchStartX - touchEndX;
+            if (Math.abs(diff) > 50) {
+                stopSlider();
+                if (diff > 0) {
+                    goToSlide((currentSlide + 1) % slides.length);
+                } else {
+                    goToSlide((currentSlide - 1 + slides.length) % slides.length);
+                }
+                startSlider();
+            }
+        }, { passive: true });
+
+        startSlider();
+    </script>
+</body>
+</html>
