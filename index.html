@@ -803,7 +803,7 @@
         }
 
         /* =========================================
-           ПОЛНОЭКРАННЫЙ ВИДЕОПЛЕЕР (только Video.js)
+           ПОЛНОЭКРАННЫЙ ВИДЕОПЛЕЕР (Video.js)
            ========================================= */
         .video-overlay {
             position: fixed;
@@ -827,13 +827,21 @@
             to { opacity: 1; }
         }
 
-        /* Video.js на весь экран */
-        .video-overlay .video-js {
+        /* Контейнер для video.js */
+        #videoPlayerContainer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        #videoPlayerContainer .video-js {
             width: 100% !important;
             height: 100% !important;
         }
 
-        .video-overlay .vjs-tech {
+        #videoPlayerContainer .vjs-tech {
             object-fit: contain !important;
         }
 
@@ -1337,10 +1345,13 @@
     </footer>
 
     <!-- =========================================
-         ПОЛНОЭКРАННЫЙ ВИДЕОПЛЕЕР (только Video.js)
+         ПОЛНОЭКРАННЫЙ ВИДЕОПЛЕЕР (Video.js)
          ========================================= -->
     <div class="video-overlay" id="videoOverlay">
         
+        <!-- Контейнер для Video.js плеера -->
+        <div id="videoPlayerContainer"></div>
+
         <!-- Верхняя плашка: обложка + название -->
         <div class="video-top-info" id="videoTopInfo">
             <img src="" alt="Обложка" class="video-mini-logo" id="miniLogo">
@@ -1355,17 +1366,6 @@
 
         <!-- Кнопка закрытия -->
         <button class="close-btn" id="closeBtn" onclick="closeVideo()">✖</button>
-
-        <!-- Video.js плеер -->
-        <video
-            id="kriap-video"
-            class="video-js vjs-theme-kriap"
-            controls
-            preload="auto"
-            data-setup='{"playbackRates": [0.5, 1, 1.25, 1.5, 2]}'
-        >
-            <source src="" type="video/mp4" />
-        </video>
     </div>
 
     <!-- Video.js -->
@@ -1457,16 +1457,17 @@
             });
         });
 
-        // --- 6. ВИДЕОПЛЕЕР (только Video.js) ---
+        // --- 6. ВИДЕОПЛЕЕР (Video.js) ---
         const overlay = document.getElementById('videoOverlay');
         const miniLogo = document.getElementById('miniLogo');
         const miniTitle = document.getElementById('miniTitle');
         const closeBtn = document.getElementById('closeBtn');
         const videoTopInfo = document.getElementById('videoTopInfo');
         const kriapWatermark = document.getElementById('kriapWatermark');
+        const playerContainer = document.getElementById('videoPlayerContainer');
         
         let kriapPlayer = null;
-        let hideControlsTimeout;
+        let videoCounter = 0;
 
         function openVideo(url, posterUrl, title) {
             // Устанавливаем обложку и название
@@ -1478,53 +1479,89 @@
 
             // Уничтожаем предыдущий плеер если есть
             if (kriapPlayer) {
-                kriapPlayer.dispose();
+                try {
+                    kriapPlayer.pause();
+                    kriapPlayer.dispose();
+                } catch(e) { console.log('Dispose error:', e); }
                 kriapPlayer = null;
             }
 
+            // Очищаем контейнер
+            playerContainer.innerHTML = '';
+
+            // Создаём новый video элемент с уникальным ID
+            videoCounter++;
+            const videoId = 'kriap-video-' + videoCounter;
+            const videoEl = document.createElement('video');
+            videoEl.id = videoId;
+            videoEl.className = 'video-js vjs-theme-kriap';
+            videoEl.setAttribute('controls', '');
+            videoEl.setAttribute('preload', 'auto');
+            videoEl.setAttribute('playsinline', '');
+            playerContainer.appendChild(videoEl);
+
             // Инициализируем Video.js
-            kriapPlayer = videojs('kriap-video', {
-                playbackRates: [0.5, 1, 1.25, 1.5, 2],
-                controls: true,
-                preload: 'auto',
-                poster: posterUrl,
-                sources: [{ src: url, type: 'video/mp4' }]
-            });
+            try {
+                kriapPlayer = videojs(videoId, {
+                    controls: true,
+                    preload: 'auto',
+                    autoplay: true,
+                    poster: posterUrl,
+                    playbackRates: [0.5, 1, 1.25, 1.5, 2],
+                    sources: [{
+                        src: url,
+                        type: 'video/mp4'
+                    }]
+                });
 
-            kriapPlayer.ready(function() {
-                this.play().catch(err => console.log('Autoplay prevented:', err));
-            });
+                kriapPlayer.ready(function() {
+                    this.play().catch(err => console.log('Autoplay prevented:', err));
+                });
 
-            // Скрываем верхнюю плашку при взаимодействии с видео
-            kriapPlayer.on('userinactive', function() {
-                if (!this.paused()) {
-                    videoTopInfo.classList.add('hidden');
-                    kriapWatermark.classList.add('hidden');
-                }
-            });
+                // Обработка ошибок
+                kriapPlayer.on('error', function(e) {
+                    console.error('Video error:', e);
+                });
 
-            kriapPlayer.on('useractive', function() {
-                videoTopInfo.classList.remove('hidden');
-                kriapWatermark.classList.remove('hidden');
-            });
+                // Скрываем плашку при неактивности
+                kriapPlayer.on('userinactive', function() {
+                    if (!this.paused()) {
+                        videoTopInfo.classList.add('hidden');
+                        kriapWatermark.classList.add('hidden');
+                    }
+                });
 
-            showControls();
+                kriapPlayer.on('useractive', function() {
+                    videoTopInfo.classList.remove('hidden');
+                    kriapWatermark.classList.remove('hidden');
+                });
+
+                kriapPlayer.on('pause', function() {
+                    videoTopInfo.classList.remove('hidden');
+                    kriapWatermark.classList.remove('hidden');
+                });
+
+            } catch(e) {
+                console.error('VideoJS init error:', e);
+            }
+
+            // Показываем элементы
+            videoTopInfo.classList.remove('hidden');
+            closeBtn.classList.remove('hidden');
+            kriapWatermark.classList.remove('hidden');
         }
 
         function closeVideo() {
             overlay.classList.remove('active');
             if (kriapPlayer) {
-                kriapPlayer.pause();
-                kriapPlayer.src({ src: '', type: 'video/mp4' });
-                kriapPlayer.poster('');
+                try {
+                    kriapPlayer.pause();
+                    kriapPlayer.dispose();
+                } catch(e) { console.log('Dispose error:', e); }
+                kriapPlayer = null;
             }
-            clearTimeout(hideControlsTimeout);
-        }
-
-        function showControls() {
-            videoTopInfo.classList.remove('hidden');
-            closeBtn.classList.remove('hidden');
-            kriapWatermark.classList.remove('hidden');
+            // Очищаем контейнер
+            playerContainer.innerHTML = '';
         }
 
         // --- 7. СЛАЙДЕР HERO ---
