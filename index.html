@@ -827,7 +827,6 @@
             to { opacity: 1; }
         }
 
-        /* Контейнер для video.js */
         #videoPlayerContainer {
             position: absolute;
             top: 0;
@@ -845,7 +844,7 @@
             object-fit: contain !important;
         }
 
-        /* Верхняя плашка с обложкой + названием */
+        /* Верхняя плашка */
         .video-top-info {
             position: absolute;
             top: 30px;
@@ -901,11 +900,10 @@
             text-shadow: 0 1px 5px rgba(0,0,0,0.8);
         }
 
-        /* Водяной знак КРИАП */
         .kriap-watermark {
             position: absolute;
             top: 30px;
-            right: 100px;
+            right: 160px;
             font-family: 'Inter', sans-serif;
             font-weight: 900;
             font-size: 18px;
@@ -919,6 +917,44 @@
 
         .kriap-watermark.hidden {
             opacity: 0;
+        }
+
+        /* Кнопка PiP (картинка в картинке) */
+        .pip-btn {
+            position: absolute;
+            top: 30px;
+            right: 100px;
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255,255,255,0.2);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+            z-index: 30;
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+        }
+
+        .pip-btn:hover {
+            background: rgba(255, 106, 0, 0.4);
+            border-color: rgba(255, 106, 0, 0.6);
+            transform: scale(1.1);
+            box-shadow: 0 8px 25px rgba(255, 106, 0, 0.3);
+        }
+
+        .pip-btn svg {
+            width: 22px;
+            height: 22px;
+        }
+
+        .pip-btn.active {
+            background: rgba(255, 106, 0, 0.6);
+            border-color: #ff6a00;
         }
 
         .close-btn {
@@ -953,7 +989,7 @@
         }
 
         /* =========================================
-           ТЕМА Video.js — КРИАП (оранжевая)
+           ТЕМА Video.js — КРИАП
            ========================================= */
         .vjs-theme-kriap .vjs-play-progress,
         .vjs-theme-kriap .vjs-volume-level {
@@ -1057,7 +1093,9 @@
             .video-mini-title { font-size: 16px; }
             .video-mini-subtitle { font-size: 10px; letter-spacing: 1.5px; }
             .close-btn { top: 20px; right: 20px; width: 44px; height: 44px; font-size: 18px; }
-            .kriap-watermark { top: 20px; right: 75px; font-size: 14px; }
+            .pip-btn { top: 20px; right: 75px; width: 44px; height: 44px; }
+            .pip-btn svg { width: 18px; height: 18px; }
+            .kriap-watermark { top: 75px; right: 20px; font-size: 14px; }
 
             .device-modal h2 { font-size: 26px; }
             .device-modal p { font-size: 14px; margin-bottom: 30px; }
@@ -1101,12 +1139,14 @@
             .mobile-nav { bottom: 15px; padding: 6px; gap: 3px; border-radius: 18px; }
             .mobile-nav-btn { font-size: 11px; padding: 8px 13px; border-radius: 12px; }
             
-            .kriap-watermark { top: 15px; right: 60px; font-size: 12px; letter-spacing: 1px; }
+            .kriap-watermark { top: 70px; right: 15px; font-size: 12px; letter-spacing: 1px; }
             .video-top-info { top: 15px; left: 15px; gap: 10px; }
             .video-mini-logo { width: 38px; height: 38px; padding: 3px; }
             .video-mini-title { font-size: 14px; }
             .video-mini-subtitle { font-size: 9px; }
             .close-btn { top: 15px; right: 15px; width: 40px; height: 40px; font-size: 16px; }
+            .pip-btn { top: 15px; right: 65px; width: 40px; height: 40px; }
+            .pip-btn svg { width: 16px; height: 16px; }
         }
     </style>
 </head>
@@ -1349,10 +1389,9 @@
          ========================================= -->
     <div class="video-overlay" id="videoOverlay">
         
-        <!-- Контейнер для Video.js плеера -->
         <div id="videoPlayerContainer"></div>
 
-        <!-- Верхняя плашка: обложка + название -->
+        <!-- Верхняя плашка -->
         <div class="video-top-info" id="videoTopInfo">
             <img src="" alt="Обложка" class="video-mini-logo" id="miniLogo">
             <div class="video-title-block">
@@ -1363,6 +1402,14 @@
 
         <!-- Водяной знак КРИАП -->
         <div class="kriap-watermark" id="kriapWatermark">КРИАП</div>
+
+        <!-- Кнопка PiP (картинка в картинке) -->
+        <button class="pip-btn" id="pipBtn" onclick="togglePiP()" title="Картинка в картинке">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                <rect x="12" y="11" width="8" height="7" rx="1" fill="currentColor"></rect>
+            </svg>
+        </button>
 
         <!-- Кнопка закрытия -->
         <button class="close-btn" id="closeBtn" onclick="closeVideo()">✖</button>
@@ -1457,27 +1504,30 @@
             });
         });
 
-        // --- 6. ВИДЕОПЛЕЕР (Video.js) ---
+        // --- 6. ВИДЕОПЛЕЕР (Video.js) + PiP ---
         const overlay = document.getElementById('videoOverlay');
         const miniLogo = document.getElementById('miniLogo');
         const miniTitle = document.getElementById('miniTitle');
         const closeBtn = document.getElementById('closeBtn');
         const videoTopInfo = document.getElementById('videoTopInfo');
         const kriapWatermark = document.getElementById('kriapWatermark');
+        const pipBtn = document.getElementById('pipBtn');
         const playerContainer = document.getElementById('videoPlayerContainer');
         
         let kriapPlayer = null;
         let videoCounter = 0;
+        let currentVideoData = null; // Сохраняем данные текущего видео для возврата из PiP
+        let isPiPActive = false;
 
         function openVideo(url, posterUrl, title) {
-            // Устанавливаем обложку и название
             miniLogo.src = posterUrl;
             miniTitle.textContent = title;
             
-            // Показываем оверлей
+            // Сохраняем данные
+            currentVideoData = { url, posterUrl, title };
+            
             overlay.classList.add('active');
 
-            // Уничтожаем предыдущий плеер если есть
             if (kriapPlayer) {
                 try {
                     kriapPlayer.pause();
@@ -1486,10 +1536,8 @@
                 kriapPlayer = null;
             }
 
-            // Очищаем контейнер
             playerContainer.innerHTML = '';
 
-            // Создаём новый video элемент с уникальным ID
             videoCounter++;
             const videoId = 'kriap-video-' + videoCounter;
             const videoEl = document.createElement('video');
@@ -1500,7 +1548,6 @@
             videoEl.setAttribute('playsinline', '');
             playerContainer.appendChild(videoEl);
 
-            // Инициализируем Video.js
             try {
                 kriapPlayer = videojs(videoId, {
                     controls: true,
@@ -1518,40 +1565,61 @@
                     this.play().catch(err => console.log('Autoplay prevented:', err));
                 });
 
-                // Обработка ошибок
                 kriapPlayer.on('error', function(e) {
                     console.error('Video error:', e);
                 });
 
-                // Скрываем плашку при неактивности
                 kriapPlayer.on('userinactive', function() {
-                    if (!this.paused()) {
+                    if (!this.paused() && !isPiPActive) {
                         videoTopInfo.classList.add('hidden');
                         kriapWatermark.classList.add('hidden');
                     }
                 });
 
                 kriapPlayer.on('useractive', function() {
-                    videoTopInfo.classList.remove('hidden');
-                    kriapWatermark.classList.remove('hidden');
+                    if (!isPiPActive) {
+                        videoTopInfo.classList.remove('hidden');
+                        kriapWatermark.classList.remove('hidden');
+                    }
                 });
 
                 kriapPlayer.on('pause', function() {
-                    videoTopInfo.classList.remove('hidden');
-                    kriapWatermark.classList.remove('hidden');
+                    if (!isPiPActive) {
+                        videoTopInfo.classList.remove('hidden');
+                        kriapWatermark.classList.remove('hidden');
+                    }
                 });
+
+                // Отслеживаем выход из нативного PiP (пользователь закрыл PiP окно)
+                const nativeVideoEl = document.getElementById(videoId);
+                if (nativeVideoEl) {
+                    nativeVideoEl.addEventListener('leavepictureinpicture', () => {
+                        isPiPActive = false;
+                        pipBtn.classList.remove('active');
+                        // Возвращаем плашки
+                        videoTopInfo.classList.remove('hidden');
+                        kriapWatermark.classList.remove('hidden');
+                    });
+                }
 
             } catch(e) {
                 console.error('VideoJS init error:', e);
             }
 
-            // Показываем элементы
             videoTopInfo.classList.remove('hidden');
             closeBtn.classList.remove('hidden');
             kriapWatermark.classList.remove('hidden');
+            pipBtn.classList.remove('hidden');
+            pipBtn.classList.remove('active');
+            isPiPActive = false;
         }
 
         function closeVideo() {
+            // Если активен PiP - сначала выходим из него
+            if (isPiPActive) {
+                exitPiP();
+            }
+            
             overlay.classList.remove('active');
             if (kriapPlayer) {
                 try {
@@ -1560,9 +1628,89 @@
                 } catch(e) { console.log('Dispose error:', e); }
                 kriapPlayer = null;
             }
-            // Очищаем контейнер
             playerContainer.innerHTML = '';
+            currentVideoData = null;
+            isPiPActive = false;
+            pipBtn.classList.remove('active');
         }
+
+        // =========================================
+        // КАРТИНКА В КАРТИНКЕ (как на YouTube)
+        // =========================================
+        async function togglePiP() {
+            if (!kriapPlayer) return;
+            
+            const videoEl = kriapPlayer.tech(true).el();
+            if (!videoEl) return;
+
+            if (isPiPActive) {
+                // Выходим из PiP
+                exitPiP();
+            } else {
+                // Входим в PiP
+                await enterPiP(videoEl);
+            }
+        }
+
+        async function enterPiP(videoEl) {
+            try {
+                // Пробуем нативный PiP API
+                if (document.pictureInPictureEnabled && !videoEl.disablePictureInPicture) {
+                    await videoEl.requestPictureInPicture();
+                    isPiPActive = true;
+                    pipBtn.classList.add('active');
+                    
+                    // Скрываем плашки при входе в PiP
+                    videoTopInfo.classList.add('hidden');
+                    kriapWatermark.classList.add('hidden');
+                    
+                    // Видео продолжает играть в маленьком окне
+                    // Нативный PiP браузера даёт свои контролы: пауза, перемотка, закрытие
+                } else {
+                    // Fallback: показываем уведомление, что PiP не поддерживается
+                    alert('Картинка в картинке не поддерживается в этом браузере');
+                }
+            } catch (err) {
+                console.error('PiP error:', err);
+                // Некоторые браузеры требуют взаимодействие пользователя перед PiP
+                // Повторная попытка
+                try {
+                    await videoEl.requestPictureInPicture();
+                    isPiPActive = true;
+                    pipBtn.classList.add('active');
+                    videoTopInfo.classList.add('hidden');
+                    kriapWatermark.classList.add('hidden');
+                } catch(e2) {
+                    console.error('PiP retry failed:', e2);
+                }
+            }
+        }
+
+        async function exitPiP() {
+            try {
+                if (document.pictureInPictureElement) {
+                    await document.exitPictureInPicture();
+                }
+                isPiPActive = false;
+                pipBtn.classList.remove('active');
+                videoTopInfo.classList.remove('hidden');
+                kriapWatermark.classList.remove('hidden');
+            } catch (err) {
+                console.error('Exit PiP error:', err);
+                isPiPActive = false;
+                pipBtn.classList.remove('active');
+            }
+        }
+
+        // Автоматический вход в PiP при сворачивании вкладки (как на YouTube)
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden && kriapPlayer && !kriapPlayer.paused() && !isPiPActive) {
+                const videoEl = kriapPlayer.tech(true).el();
+                if (videoEl && document.pictureInPictureEnabled && !videoEl.disablePictureInPicture) {
+                    enterPiP(videoEl);
+                }
+            }
+        });
 
         // --- 7. СЛАЙДЕР HERO ---
         const slides = document.querySelectorAll('.hero-slide');
