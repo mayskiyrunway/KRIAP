@@ -8,8 +8,8 @@
 
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://raw.githubusercontent.com" crossorigin>
+<link rel="preconnect" href="https://otlyzhyyfovacyuguiel.supabase.co" crossorigin>
 <link rel="dns-prefetch" href="https://vjs.zencdn.net">
-<link rel="dns-prefetch" href="https://otlyzhyyfovacyuguiel.supabase.co">
 <link href="https://cdn.jsdelivr.net/npm/@fontsource-variable/inter@5.0.17/index.min.css" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/npm/@fontsource/unbounded@5.0.19/900.min.css" rel="stylesheet">
 
@@ -256,7 +256,7 @@ body:not([data-page="home"]) main{padding-top:136px}
 .hcard.done .hbar i{background:linear-gradient(90deg,var(--ok),#7cf0b6)}
 .hist-empty{padding:22px;text-align:center;color:var(--dim);font-size:13px;border:1px dashed rgba(255,255,255,.08);border-radius:14px}
 
-/* ---------- КАРТОЧКИ ФИЛЬМОВ (дизайн сохранён) ---------- */
+/* ---------- КАРТОЧКИ ФИЛЬМОВ ---------- */
 .card{position:relative;border-radius:var(--r-xl);overflow:hidden;border:1px solid var(--line);cursor:pointer;
   background:
     radial-gradient(90% 80% at 12% 8%, var(--accent-soft), transparent 62%),
@@ -371,7 +371,6 @@ body.season-spring .card-inner,body.season-autumn .card-inner{padding-bottom:38p
 .mcard .mc-body{padding:15px 17px 17px;display:flex;flex-direction:column;gap:7px}
 .mcard .mc-t{font-size:16px;font-weight:800;line-height:1.25;overflow-wrap:anywhere}
 .mcard .mc-s{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.mcard .mc-s b{color:#c9b6ff;font-weight:700}
 .mcard .mc-foot{display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--dim);font-variant-numeric:tabular-nums;margin-top:2px}
 .mcard.playing{border-color:rgba(157,255,60,.5);box-shadow:0 0 0 1px rgba(157,255,60,.25),0 22px 50px rgba(0,0,0,.55)}
 .eq{display:inline-flex;align-items:flex-end;gap:2px;height:12px}
@@ -379,7 +378,7 @@ body.season-spring .card-inner,body.season-autumn .card-inner{padding-bottom:38p
 .eq i:nth-child(2){animation-delay:.15s}.eq i:nth-child(3){animation-delay:.3s}.eq i:nth-child(4){animation-delay:.45s}
 @keyframes eqb{0%,100%{height:4px}50%{height:12px}}
 
-/* ---------- МУЗЫКАЛЬНЫЙ ПЛЕЕР ---------- */
+/* ---------- ПЛЕЕР МУЗЫКИ ---------- */
 .mp{position:fixed;inset:0;z-index:9300;display:none;overflow-y:auto;background:#05060b}
 .mp.open{display:block;animation:fadeIn .4s var(--ease)}
 .mp-bg{position:fixed;inset:0;background-size:cover;background-position:center;filter:blur(52px) saturate(150%);opacity:.34;transform:scale(1.25)}
@@ -448,7 +447,6 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border:none;border-ra
 .lyrics.empty-l{color:var(--dim);font-size:13.5px;line-height:1.6}
 .lyrics-head{font-size:11px;letter-spacing:1.6px;text-transform:uppercase;color:var(--dim);font-weight:800;margin-bottom:12px}
 
-/* мини-док */
 .dock{position:fixed;left:22px;bottom:20px;z-index:97;display:none;align-items:center;gap:12px;padding:10px 14px 10px 10px;border-radius:20px;width:min(420px,calc(100vw - 44px));
   background:rgba(16,19,28,.9);border:1px solid var(--line2);backdrop-filter:blur(22px);box-shadow:0 20px 50px rgba(0,0,0,.6);animation:toastIn .4s var(--ease)}
 .dock.on{display:flex}
@@ -751,9 +749,14 @@ body.tv-mode .mobile-nav{display:none!important}
 .cl-status span{font-size:13px;color:var(--muted)}
 .cl-status.online{border-color:rgba(41,209,124,.45);background:linear-gradient(120deg,rgba(41,209,124,.14),rgba(255,255,255,.02))}
 .cl-status.online i{background:var(--ok);box-shadow:0 0 16px var(--ok);animation:pulse 2.4s infinite}
-.cl-status.syncing{border-color:rgba(53,167,255,.45)}.cl-status.syncing i{background:var(--cyan);box-shadow:0 0 16px var(--cyan);animation:pulse .8s infinite}
-.cl-status.setup,.cl-status.pending{border-color:rgba(255,176,32,.45)}.cl-status.setup i,.cl-status.pending i{background:var(--warn);box-shadow:0 0 16px var(--warn)}
-.cl-status.denied,.cl-status.offline{border-color:rgba(255,59,92,.45)}.cl-status.denied i,.cl-status.offline i{background:var(--danger);box-shadow:0 0 16px var(--danger)}
+.cl-status.syncing,.cl-status.waking,.cl-status.retry{border-color:rgba(53,167,255,.45)}
+.cl-status.syncing i,.cl-status.waking i,.cl-status.retry i{background:var(--cyan);box-shadow:0 0 16px var(--cyan);animation:pulse .8s infinite}
+.cl-status.waking{border-color:rgba(255,176,32,.45);background:linear-gradient(120deg,rgba(255,176,32,.12),rgba(255,255,255,.02))}
+.cl-status.waking i{background:var(--warn);box-shadow:0 0 16px var(--warn)}
+.cl-status.setup,.cl-status.pending,.cl-status.ratelimit{border-color:rgba(255,176,32,.45)}
+.cl-status.setup i,.cl-status.pending i,.cl-status.ratelimit i{background:var(--warn);box-shadow:0 0 16px var(--warn)}
+.cl-status.denied,.cl-status.offline{border-color:rgba(255,59,92,.45)}
+.cl-status.denied i,.cl-status.offline i{background:var(--danger);box-shadow:0 0 16px var(--danger)}
 .cl-actions{display:flex;gap:10px;flex-wrap:wrap}
 .cloud-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .cl-card{padding:22px;border-radius:22px;border:1px solid var(--line);background:linear-gradient(150deg,var(--surface),rgba(17,20,29,.5));display:flex;flex-direction:column;gap:14px}
@@ -763,7 +766,7 @@ body.tv-mode .mobile-nav{display:none!important}
 .kv:last-child{border-bottom:none}
 .kv span{color:var(--muted);flex-shrink:0}
 .kv b{font-weight:600;text-align:right;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
-.kv b.ok{color:var(--ok)}.kv b.warn{color:var(--warn)}
+.kv b.ok{color:var(--ok)}.kv b.warn{color:var(--warn)}.kv b.bad{color:#ff97ab}
 .sql-box{max-height:290px;overflow:auto;padding:16px;border-radius:16px;background:#080a10;border:1px solid var(--line);
   font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;line-height:1.6;color:#c8d2e6;white-space:pre;margin:0}
 .cl-log{display:flex;flex-direction:column;gap:7px;max-height:230px;overflow:auto;font-size:12.5px}
@@ -771,6 +774,21 @@ body.tv-mode .mobile-nav{display:none!important}
 .cl-log time{color:var(--dim);font-variant-numeric:tabular-nums;flex-shrink:0}
 .cl-log .ok{color:#8ce7bb}.cl-log .warn{color:#ffd489}.cl-log .bad{color:#ff97ab}.cl-log .info{color:#9ad4ff}
 .badge-uid{display:inline-block;padding:4px 10px;border-radius:8px;background:rgba(139,92,246,.18);border:1px solid rgba(139,92,246,.45);color:#c9b6ff;font-size:11.5px;font-family:ui-monospace,monospace}
+.diag{display:flex;flex-direction:column;gap:8px}
+.diag-row{display:flex;align-items:flex-start;gap:12px;padding:11px 14px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
+.diag-row .di{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:11px;flex-shrink:0;font-weight:900}
+.diag-row.ok .di{background:rgba(41,209,124,.2);color:#8ce7bb;border:1px solid rgba(41,209,124,.45)}
+.diag-row.bad .di{background:rgba(255,59,92,.2);color:#ff97ab;border:1px solid rgba(255,59,92,.45)}
+.diag-row.warn .di{background:rgba(255,176,32,.2);color:#ffd489;border:1px solid rgba(255,176,32,.45)}
+.diag-row.wait .di{background:rgba(53,167,255,.2);color:#9ad4ff;border:1px solid rgba(53,167,255,.45)}
+.diag-row .db{flex:1;min-width:0}
+.diag-row .db b{display:block;font-size:13.5px;font-weight:700}
+.diag-row .db span{font-size:11.5px;color:var(--muted);overflow-wrap:anywhere;line-height:1.45}
+.diag-row .dm{font-size:11.5px;color:var(--dim);font-variant-numeric:tabular-nums;white-space:nowrap}
+.why{display:flex;flex-direction:column;gap:9px}
+.why div{display:flex;gap:11px;font-size:12.8px;color:#c3cadb;line-height:1.5}
+.why div b{color:#fff;font-weight:700}
+.why div i{font-style:normal;flex-shrink:0}
 
 /* ---------- КОД / ВХОД ---------- */
 .pin,.auth{position:fixed;inset:0;z-index:9800;display:none;place-items:center;background:rgba(4,5,9,.92);backdrop-filter:blur(20px);padding:20px;overflow-y:auto}
@@ -1229,6 +1247,7 @@ const $$=(s,r=document)=>Array.prototype.slice.call(r.querySelectorAll(s));
 const uid=()=>Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 function plural(n,f){n=Math.abs(n)%100;const d=n%10;if(n>10&&n<20)return f[2];if(d>1&&d<5)return f[1];if(d===1)return f[0];return f[2];}
 function hex2rgb(h){h=String(h||'#ff6a00').replace('#','');if(h.length===3)h=h.split('').map(c=>c+c).join('');const n=parseInt(h,16);if(isNaN(n))return[255,106,0];return[(n>>16)&255,(n>>8)&255,n&255];}
 function rgba(h,a){const c=hex2rgb(h);return'rgba('+c[0]+','+c[1]+','+c[2]+','+a+')';}
@@ -1290,7 +1309,7 @@ const AGE_DESC={'0+':'Для самых маленьких — добрые ис
   '16+':'Напряжённые истории, драмы и хорроры для старших подростков.',
   '18+':'Только для взрослых: жёсткие сцены, хоррор и тяжёлые темы.'};
 
-/* ============ СЕТЬ ============ */
+/* ============ СЕТЬ / ПРОИЗВОДИТЕЛЬНОСТЬ ============ */
 const conn=navigator.connection||navigator.mozConnection||navigator.webkitConnection||{};
 const saveData=!!conn.saveData;
 const slowNet=/(^|-)2g$/.test(conn.effectiveType||'')||saveData;
@@ -1301,7 +1320,8 @@ if(LITE)document.body.classList.add('lite');
 const idle=(fn,ms)=>{if('requestIdleCallback' in window)requestIdleCallback(fn,{timeout:ms||2000});else setTimeout(fn,ms||600);};
 const VJS_CSS='https://vjs.zencdn.net/8.10.0/video-js.css';
 const VJS_JS='https://vjs.zencdn.net/8.10.0/video.min.js';
-const SB_JS='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js';
+const SDK_A='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js';
+const SDK_B='https://unpkg.com/@supabase/supabase-js@2.45.4/dist/umd/supabase.js';
 function loadCss(href){return new Promise(function(res){
   if(document.querySelector('link[href="'+href+'"]'))return res();
   const l=document.createElement('link');l.rel='stylesheet';l.href=href;l.onload=res;l.onerror=res;document.head.appendChild(l);});}
@@ -1494,91 +1514,176 @@ function toast(msg,kind,action){
   setTimeout(()=>{el.style.transition='opacity .4s,transform .4s';el.style.opacity='0';el.style.transform='translateY(14px)';setTimeout(()=>el.remove(),420);},action?7000:3200);
 }
 
-/* ============ ОБЛАКО ============ */
+/* ============================================================
+   ОБЛАКО · устойчивое соединение
+   ============================================================ */
 const SB_URL='https://otlyzhyyfovacyuguiel.supabase.co';
 const SB_KEY='sb_publishable_OChFBvpkbua05krx-2wa7A_KGhOxv3c';
 const SB_ID='otlyzhyyfovacyuguiel';
 const ADMIN_UID='25bfa955-d010-4a0f-8968-9fa0d5192739';
 const TABLE='kriap_content';
-let sbClient=null, sqlMode='admin', flushing=false, pullTimer=null, rtChannel=null, pulling=false;
+let sbClient=null,sbPromise=null,sqlMode='admin',flushing=false,pullTimer=null,rtChannel=null;
+let pulling=false,pendingPull=false,retryTimer=null,hbTimer=null;
 const cloud={status:'init',msg:'Подключение к облаку…',user:null,lastSync:null,pending:[],log:[]};
+const NET={attempt:0,latency:0,lastError:'',nextRetry:0,fails:0,gen:0,online:navigator.onLine!==false,diag:[],diagBusy:false,wasDown:false};
 try{const q=localStorage.getItem(QKEY);if(q)cloud.pending=JSON.parse(q)||[];}catch(e){}
 function saveQueue(){try{localStorage.setItem(QKEY,JSON.stringify(cloud.pending));}catch(e){}}
 const STATUS_TEXT={
   init:['Подключение','Проверяем облако Supabase'],
   syncing:['Синхронизация','Обмениваемся данными с облаком'],
+  waking:['Пробуждаем облако','Проект «спал» — первый ответ может идти до 30 секунд'],
+  retry:['Переподключение','Сеть моргнула — повторяем запрос автоматически'],
+  ratelimit:['Слишком много запросов','Supabase просит паузу, повторим сами'],
   online:['Облако подключено','Каталог общий для всех зрителей'],
-  setup:['Нужна таблица','Создайте таблицу SQL из вкладки «Облако»'],
+  setup:['Нужна таблица','Создайте таблицу SQL из блока ниже'],
   pending:['Есть несинхронизированное','Изменения сохранены локально и ждут отправки'],
-  denied:['Нет прав на запись','Проверьте вход и политики RLS'],
-  offline:['Оффлайн-режим','Работаем на локальной копии каталога']
+  denied:['Нет прав','Политики RLS или ключ не пускают — проверьте вход и SQL'],
+  offline:['Оффлайн-режим','Работаем на локальной копии, переподключимся сами']
 };
 function setCloud(status,msg){cloud.status=status;if(msg)cloud.msg=msg;paintCloud();}
-function clog(kind,msg){cloud.log.unshift({t:Date.now(),kind:kind,msg:msg});cloud.log=cloud.log.slice(0,40);paintCloud();}
+function clog(kind,msg){cloud.log.unshift({t:Date.now(),kind:kind,msg:msg});cloud.log=cloud.log.slice(0,50);paintCloud();}
 function paintCloud(){
   const box=$('[data-cloud-status]');
   if(box){const st=STATUS_TEXT[cloud.status]||STATUS_TEXT.init;
     box.className='cl-status '+cloud.status;
     box.innerHTML='<i></i><div><b>'+esc(st[0])+'</b><span>'+esc(cloud.msg||st[1])+'</span></div>';}
-  const p=$('[data-cloud-pending]');if(p)p.textContent=String(cloud.pending.length);
-  const ls=$('[data-cloud-last]');if(ls)ls.textContent=cloud.lastSync?hhmm(cloud.lastSync):'—';
+  const set=(sel,val)=>{const el=$(sel);if(el)el.textContent=val;};
+  set('[data-cloud-pending]',String(cloud.pending.length));
+  set('[data-cloud-last]',cloud.lastSync?hhmm(cloud.lastSync):'—');
+  set('[data-net-latency]',NET.latency?NET.latency+' мс':'—');
+  set('[data-net-attempt]',String(NET.attempt));
+  set('[data-net-error]',NET.lastError||'нет');
+  set('[data-net-online]',NET.online?'в сети':'нет сети');
+  const nx=$('[data-net-next]');
+  if(nx){const left=NET.nextRetry-Date.now();nx.textContent=left>0?Math.ceil(left/1000)+' с':'—';}
   const lg=$('#cloudLog');
   if(lg)lg.innerHTML=cloud.log.length?cloud.log.map(l=>'<div><time>'+hhmm(l.t)+'</time><span class="'+l.kind+'">'+esc(l.msg)+'</span></div>').join(''):'<div><span class="info">Журнал пуст — действий пока не было.</span></div>';
+  const dg=$('#diagList');
+  if(dg)dg.innerHTML=NET.diag.length?NET.diag.map(d=>
+    '<div class="diag-row '+d.state+'"><span class="di">'+(d.state==='ok'?'✓':d.state==='bad'?'✕':d.state==='warn'?'!':'…')+'</span>'+
+    '<span class="db"><b>'+esc(d.label)+'</b><span>'+esc(d.detail)+'</span></span>'+
+    '<span class="dm">'+(d.ms!=null?d.ms+' мс':'')+'</span></div>').join('')
+    :'<div class="hist-empty">Нажмите «Диагностика соединения» — проверим сеть, проект, таблицу, политики и запись.</div>';
   const sess=$('[data-cloud-session]');
   if(sess)sess.innerHTML=cloud.user?'<b class="ok">'+esc(cloud.user.email||'администратор')+'</b>':'<b class="warn">не выполнен</b>';
 }
 function withTimeout(promise,ms){
-  return Promise.race([Promise.resolve(promise),new Promise((_,rej)=>setTimeout(()=>rej(new Error('timeout')),ms||12000))]);
+  return Promise.race([Promise.resolve(promise),new Promise((_,rej)=>setTimeout(()=>rej(new Error('timeout')),ms||15000))]);
 }
 async function ensureSb(){
   if(sbClient)return sbClient;
-  try{
-    if(!window.supabase)await loadScript(SB_JS);
-    if(!window.supabase||!window.supabase.createClient)return null;
-    sbClient=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
-    sbClient.auth.onAuthStateChange(function(_e,session){cloud.user=(session&&session.user)||null;paintCloud();});
-    const r=await sbClient.auth.getSession();
-    cloud.user=(r&&r.data&&r.data.session&&r.data.session.user)||null;
-    subscribeRealtime();
-  }catch(e){sbClient=null;}
-  return sbClient;
+  if(sbPromise)return sbPromise;
+  sbPromise=(async function(){
+    try{
+      if(!window.supabase){
+        try{await loadScript(SDK_A);}catch(e){await loadScript(SDK_B);}
+      }
+      if(!window.supabase||!window.supabase.createClient)throw new Error('SDK недоступен');
+      sbClient=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
+      sbClient.auth.onAuthStateChange(function(_e,session){cloud.user=(session&&session.user)||null;paintCloud();});
+      const r=await sbClient.auth.getSession();
+      cloud.user=(r&&r.data&&r.data.session&&r.data.session.user)||null;
+      subscribeRealtime();
+      return sbClient;
+    }catch(e){sbClient=null;return null;}
+    finally{sbPromise=null;}
+  })();
+  return sbPromise;
 }
-async function restRead(){
-  const ctrl=new AbortController();const to=setTimeout(()=>ctrl.abort(),12000);
+/* один запрос с таймаутом и классификацией причины */
+async function restRequest(path,opts,ms){
+  const ctrl=new AbortController();
+  const to=setTimeout(()=>ctrl.abort(),ms||12000);
+  const t0=performance.now();
   try{
-    const r=await fetch(SB_URL+'/rest/v1/'+TABLE+'?select=*&order=position.asc',{
-      headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY},cache:'no-store',signal:ctrl.signal});
-    if(!r.ok){let j=null;try{j=await r.json();}catch(_){}
-      const e=new Error((j&&j.message)||('HTTP '+r.status));e.code=(j&&j.code)||'';throw e;}
-    return await r.json();
+    const r=await fetch(SB_URL+path,Object.assign({
+      headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY},cache:'no-store',signal:ctrl.signal
+    },opts||{}));
+    NET.latency=Math.round(performance.now()-t0);
+    if(!r.ok){
+      let j=null;try{j=await r.json();}catch(_){}
+      const e=new Error((j&&(j.message||j.hint))||('HTTP '+r.status));
+      e.code=(j&&j.code)||'';e.http=r.status;
+      if(r.status===429)e.kind='ratelimit';
+      else if(r.status===401||r.status===403)e.kind='denied';
+      else if(r.status===404||e.code==='PGRST205')e.kind='setup';
+      else if(r.status>=500||r.status===540)e.kind='waking';
+      else e.kind='net';
+      throw e;
+    }
+    return r.status===204?null:await r.json();
+  }catch(err){
+    if(err&&err.kind)throw err;
+    const e=new Error(err&&err.name==='AbortError'?'Таймаут запроса':(err&&err.message)||'Сеть недоступна');
+    e.kind='net';throw e;
   }finally{clearTimeout(to);}
 }
+const restRead=ms=>restRequest('/rest/v1/'+TABLE+'?select=*&order=position.asc',null,ms);
+function classify(err){
+  if(err&&err.kind)return err.kind;
+  const code=(err&&err.code)||'',msg=String((err&&err.message)||err||'');
+  if(code==='42P01'||code==='PGRST205'||/does not exist|schema cache/i.test(msg))return'setup';
+  if(code==='42501'||/row-level security|permission denied/i.test(msg))return'denied';
+  if(/429|too many/i.test(msg))return'ratelimit';
+  return'net';
+}
+const BACKOFF=[0,1500,4000,9000];
 async function pullCloud(initial){
-  if(pulling)return;pulling=true;
-  setCloud('syncing','Загружаем каталог из облака…');
-  try{
-    let rows;
-    if(sbClient){const res=await withTimeout(sbClient.from(TABLE).select('*').order('position',{ascending:true}));if(res.error)throw res.error;rows=res.data||[];}
-    else rows=await restRead();
-    applyRows(rows,initial);
-    cloud.lastSync=Date.now();
-    setCloud(cloud.pending.length?'pending':'online',cloud.pending.length?'Часть изменений ещё в очереди':'Каталог загружен из облака');
-    clog('ok','Загружено записей: '+rows.length);
-    if(cloud.pending.length&&adminUnlocked)flushQueue();
-  }catch(err){
-    const code=(err&&err.code)||'',msg=(err&&err.message)||'';
-    if(code==='42P01'||code==='PGRST205'||/relation .* does not exist/i.test(msg)){setCloud('setup','Таблица '+TABLE+' не создана — выполните SQL во вкладке «Облако»');clog('warn','Таблица не найдена');}
-    else if(code==='42501'||/row-level security/i.test(msg)){setCloud('denied','Политики RLS запрещают чтение');clog('bad','Чтение запрещено RLS');}
-    else{setCloud('offline','Облако недоступно — показываем локальную копию');clog('bad','Загрузка: '+(msg||'сеть'));}
-  }finally{pulling=false;}
+  if(pulling){pendingPull=true;return;}
+  pulling=true;const gen=++NET.gen;let ok=false;
+  clearTimeout(retryTimer);NET.nextRetry=0;
+  for(let attempt=0;attempt<4;attempt++){
+    if(gen!==NET.gen)break;
+    NET.attempt=attempt+1;
+    if(!NET.online){setCloud('offline','Нет сети — показываем локальную копию');break;}
+    setCloud(attempt?'retry':'syncing',attempt?('Повтор '+(attempt+1)+' из 4 · '+ (NET.lastError||'сеть моргнула')):'Загружаем каталог из облака…');
+    try{
+      let rows;
+      if(sbClient){
+        const res=await withTimeout(sbClient.from(TABLE).select('*').order('position',{ascending:true}),12000+attempt*6000);
+        if(res.error)throw res.error;rows=res.data||[];
+      }else rows=await restRead(11000+attempt*7000);
+      if(gen!==NET.gen)break;
+      applyRows(rows,initial);
+      cloud.lastSync=Date.now();NET.fails=0;NET.attempt=0;NET.lastError='';
+      setCloud(cloud.pending.length?'pending':'online',cloud.pending.length?'Часть изменений ещё в очереди':'Каталог загружен из облака');
+      clog('ok','Загружено записей: '+rows.length+' · '+NET.latency+' мс');
+      if(NET.wasDown){NET.wasDown=false;toast('Связь с облаком восстановлена','ok');}
+      ok=true;
+      if(cloud.pending.length&&adminUnlocked)flushQueue();
+      break;
+    }catch(err){
+      const kind=classify(err);
+      NET.lastError=(err&&err.message)||'ошибка';
+      if(kind==='setup'){setCloud('setup','Таблица '+TABLE+' не создана — выполните SQL ниже');clog('warn','Таблица не найдена');break;}
+      if(kind==='denied'){setCloud('denied','Чтение запрещено политиками RLS или ключом');clog('bad','Отказ доступа при чтении');break;}
+      if(kind==='waking'){setCloud('waking','Проект просыпается — ждём ответ и повторяем');clog('warn','Холодный старт проекта');}
+      else if(kind==='ratelimit'){setCloud('ratelimit','Слишком много запросов — делаем паузу');clog('warn','429 · пауза');}
+      else clog('warn','Попытка '+(attempt+1)+': '+NET.lastError);
+      if(attempt<3)await sleep(BACKOFF[attempt+1]+Math.random()*400);
+    }
+  }
+  pulling=false;
+  if(!ok&&gen===NET.gen){
+    NET.fails++;NET.wasDown=true;
+    if(cloud.status!=='setup'&&cloud.status!=='denied'){
+      const delay=Math.min(240000,Math.round(15000*Math.pow(1.6,NET.fails-1)));
+      NET.nextRetry=Date.now()+delay;
+      setCloud(NET.online?'offline':'offline',NET.online?('Не удалось ответить · повтор через '+Math.round(delay/1000)+' с'):'Нет сети — ждём подключения');
+      clearTimeout(retryTimer);retryTimer=setTimeout(()=>pullCloud(false),delay);
+    }
+  }
+  if(pendingPull){pendingPull=false;pullCloud(false);}
+  paintCloud();
 }
 function applyRows(rows,initial){
-  if(!rows.length&&(DB.items.length||DB.banners.length||DB.tracks.length)){
+  const clean=(rows||[]).filter(r=>!(r.payload&&r.payload.__k==='diag'));
+  if(!clean.length&&(DB.items.length||DB.banners.length||DB.tracks.length)){
     clog('info','Облако пустое — переносим локальный каталог');if(adminUnlocked)pushAll(true);return;}
-  const itemRows=rows.filter(r=>r.kind==='item');
+  const itemRows=clean.filter(r=>r.kind==='item');
   DB.items=itemRows.filter(r=>!r.payload||r.payload.__k!=='track').map(r=>normalizeItem(Object.assign({},r.payload,{id:r.id})));
   DB.tracks=itemRows.filter(r=>r.payload&&r.payload.__k==='track').map(r=>normalizeTrack(Object.assign({},r.payload,{id:r.id})));
-  DB.banners=rows.filter(r=>r.kind==='banner').map(r=>normalizeBanner(Object.assign({},r.payload,{id:r.id})));
+  DB.banners=clean.filter(r=>r.kind==='banner').map(r=>normalizeBanner(Object.assign({},r.payload,{id:r.id})));
   saveLocal();renderCatalog();renderHero();renderHistory();renderMusic();renderAge();
   if(!initial)toast('Каталог обновлён из облака','ok');
 }
@@ -1589,31 +1694,36 @@ function queueOp(op){
   cloud.pending.push(op);saveQueue();paintCloud();flushQueue();
 }
 function writeError(err){
-  const code=(err&&err.code)||'',msg=(err&&err.message)||'ошибка';
-  if(code==='42P01'||code==='PGRST205')setCloud('setup','Таблица не создана — выполните SQL во вкладке «Облако»');
-  else if(code==='42501'||/row-level security|permission denied/i.test(msg)){
+  const kind=classify(err),msg=(err&&err.message)||'ошибка';
+  if(kind==='setup')setCloud('setup','Таблица не создана — выполните SQL ниже');
+  else if(kind==='denied'){
     setCloud('denied','Запись запрещена политиками — проверьте вход и SQL');
     toast('Облако отклонило запись. Откройте вкладку «Облако».','danger',{label:'Открыть',fn:function(){adTab='cloud';renderAdmin();}});
-  }else setCloud('pending','Изменения в очереди — повторим при подключении');
-  clog('bad','Запись: '+msg);
+  }else{
+    const delay=Math.min(180000,10000*Math.pow(1.7,NET.fails));
+    NET.nextRetry=Date.now()+delay;
+    setCloud('pending','Изменения в очереди · повтор через '+Math.round(delay/1000)+' с');
+    clearTimeout(retryTimer);retryTimer=setTimeout(function(){flushQueue();pullCloud(false);},delay);
+  }
+  NET.lastError=msg;clog('bad','Запись: '+msg);
 }
 async function flushQueue(){
-  if(flushing||!cloud.pending.length)return;
+  if(flushing||!cloud.pending.length||!NET.online)return;
   if(!await ensureSb())return;
   flushing=true;setCloud('syncing','Отправляем изменения…');
   while(cloud.pending.length){
     const op=cloud.pending[0];
     try{
       const res=op.op==='upsert'
-        ? await withTimeout(sbClient.from(TABLE).upsert(op.row,{onConflict:'id'}))
-        : await withTimeout(sbClient.from(TABLE).delete().eq('id',op.id));
+        ? await withTimeout(sbClient.from(TABLE).upsert(op.row,{onConflict:'id'}),20000)
+        : await withTimeout(sbClient.from(TABLE).delete().eq('id',op.id),20000);
       if(res.error)throw res.error;
       cloud.pending.shift();saveQueue();
       clog('ok',(op.op==='upsert'?'Сохранено: ':'Удалено: ')+(op.label||op.id));
     }catch(err){writeError(err);break;}
   }
   flushing=false;
-  if(!cloud.pending.length){cloud.lastSync=Date.now();setCloud('online','Все изменения в облаке');}
+  if(!cloud.pending.length){cloud.lastSync=Date.now();NET.fails=0;setCloud('online','Все изменения в облаке');}
   paintCloud();
 }
 async function pushAll(silent){
@@ -1623,13 +1733,13 @@ async function pushAll(silent){
     const rows=DB.items.map((it,i)=>rowOf('item',it,i))
       .concat(DB.tracks.map((t,i)=>trackRow(t,1000+i)))
       .concat(DB.banners.map((b,i)=>rowOf('banner',b,i)));
-    if(rows.length){const r=await withTimeout(sbClient.from(TABLE).upsert(rows,{onConflict:'id'}));if(r.error)throw r.error;}
+    if(rows.length){const r=await withTimeout(sbClient.from(TABLE).upsert(rows,{onConflict:'id'}),25000);if(r.error)throw r.error;}
     const keep=new Set(rows.map(r=>r.id));
-    const cur=await withTimeout(sbClient.from(TABLE).select('id'));
+    const cur=await withTimeout(sbClient.from(TABLE).select('id'),20000);
     if(cur.error)throw cur.error;
     const extra=(cur.data||[]).map(r=>r.id).filter(id=>!keep.has(id));
-    if(extra.length){const d=await withTimeout(sbClient.from(TABLE).delete().in('id',extra));if(d.error)throw d.error;}
-    cloud.pending=[];saveQueue();cloud.lastSync=Date.now();
+    if(extra.length){const d=await withTimeout(sbClient.from(TABLE).delete().in('id',extra),20000);if(d.error)throw d.error;}
+    cloud.pending=[];saveQueue();cloud.lastSync=Date.now();NET.fails=0;
     setCloud('online','Каталог полностью синхронизирован');
     clog('ok','Отправлено записей: '+rows.length);
     if(!silent)toast('Каталог отправлен в облако','ok');
@@ -1652,6 +1762,56 @@ async function cloudLogout(){
   try{await sbClient.auth.signOut();}catch(e){}
   cloud.user=null;clog('info','Выход из аккаунта');renderAdmin();toast('Сессия закрыта','ok');
 }
+/* ---- диагностика ---- */
+function diagPush(state,label,detail,ms){NET.diag.push({state:state,label:label,detail:detail,ms:ms==null?null:ms});paintCloud();}
+async function runDiag(withWrite){
+  if(NET.diagBusy)return;
+  NET.diagBusy=true;NET.diag=[];paintCloud();
+  diagPush(NET.online?'ok':'bad','Сеть браузера',NET.online?'navigator.onLine = true, запросы разрешены':'Браузер сообщает, что сети нет');
+  let t0=performance.now();
+  try{
+    await restRequest('/rest/v1/',null,15000);
+    diagPush('ok','Проект Supabase отвечает','REST доступен, проект не спит',Math.round(performance.now()-t0));
+  }catch(e){
+    const k=classify(e);
+    diagPush(k==='waking'?'warn':'bad','Проект Supabase',
+      k==='waking'?'Холодный старт или 5xx — проект просыпается, это временно':
+      k==='denied'?'Ключ отклонён (401/403) — проверьте publishable-ключ':
+      'Запрос не дошёл: DNS, блокировщик, оператор или таймаут · '+(e.message||''),Math.round(performance.now()-t0));
+  }
+  t0=performance.now();
+  try{
+    const rows=await restRead(20000);
+    diagPush('ok','Чтение каталога','Строк получено: '+rows.length+' — политика kriap_read работает',Math.round(performance.now()-t0));
+  }catch(e){
+    const k=classify(e);
+    diagPush('bad','Чтение каталога',
+      k==='setup'?'Таблицы нет или схема не обновлена (PGRST205) — выполните SQL':
+      k==='denied'?'RLS запрещает SELECT — нужна политика kriap_read':
+      'Ошибка чтения: '+(e.message||''),Math.round(performance.now()-t0));
+  }
+  const cl=await ensureSb();
+  diagPush(cl?'ok':'warn','SDK Supabase',cl?'Загружен — доступны вход и запись':'CDN не отдал SDK; чтение всё равно работает через REST');
+  if(cl){
+    diagPush(cloud.user?'ok':'warn','Сессия администратора',cloud.user?(cloud.user.email||'вошли')+(cloud.user.id===ADMIN_UID?' · UID совпадает':' · UID отличается от админского'):'Вход не выполнен — запись при политике «Только админ» будет отклонена');
+    if(withWrite){
+      const id='__diag_'+uid();
+      t0=performance.now();
+      try{
+        const ins=await withTimeout(cl.from(TABLE).upsert({id:id,kind:'item',payload:{__k:'diag'},position:9999,updated_at:new Date().toISOString()},{onConflict:'id'}),20000);
+        if(ins.error)throw ins.error;
+        await withTimeout(cl.from(TABLE).delete().eq('id',id),15000);
+        diagPush('ok','Пробная запись','Запись и удаление прошли — политики записи в порядке',Math.round(performance.now()-t0));
+      }catch(e){
+        try{await cl.from(TABLE).delete().eq('id',id);}catch(_){}
+        diagPush('bad','Пробная запись',classify(e)==='denied'?'RLS отклонил запись: войдите как админ или включите открытую политику':'Ошибка записи: '+(e.message||''),Math.round(performance.now()-t0));
+      }
+    }
+  }
+  diagPush(cloud.pending.length?'warn':'ok','Очередь изменений',cloud.pending.length?('Ждут отправки: '+cloud.pending.length+' — уйдут автоматически'):'Пусто, всё синхронизировано');
+  NET.diagBusy=false;paintCloud();
+  toast('Диагностика завершена','ok');
+}
 function sqlScript(mode){
   return '-- КРИАП · облачный каталог (проект '+SB_ID+')\n'+
 'create table if not exists public.'+TABLE+' (\n'+
@@ -1672,8 +1832,8 @@ function sqlScript(mode){
 'grant select, insert, update, delete on public.'+TABLE+' to anon, authenticated;\n\n'+
 'alter table public.'+TABLE+' replica identity full;\n'+
 'do $$ begin\n  alter publication supabase_realtime add table public.'+TABLE+';\nexception when duplicate_object then null; end $$;\n\n'+
-'-- Музыка хранится в тех же строках kind=item с пометкой payload.__k = track,\n'+
-'-- поэтому менять структуру таблицы не нужно.';
+'notify pgrst, \'reload schema\';\n\n'+
+'-- Музыка хранится в тех же строках kind=item с пометкой payload.__k = track.';
 }
 async function copyText(txt){
   try{await navigator.clipboard.writeText(txt);toast('Скопировано в буфер обмена','ok');}
@@ -1790,7 +1950,7 @@ function watchState(it){
 function cardHTML(it,variant,i,preview){
   const h=preview?null:itemHistory(it);
   const ws=watchState(it);
-  const soon=preview?soonInfo(it):soonInfo(it);
+  const soon=soonInfo(it);
   const meta=it.type==='movie'?'Фильм · '+(it.duration?fmtTime(it.duration):(it.teaserOnly?'скоро':'—'))
     :it.seasons.length+' '+plural(it.seasons.length,['сезон','сезона','сезонов'])+' · '+epCount(it)+' '+plural(epCount(it),['серия','серии','серий']);
   const tv=preview?'':'data-tv tabindex="0"';
@@ -2306,9 +2466,7 @@ function musicCardHTML(t,i){
       '<div class="mc-foot">'+(playing?'<span class="eq"><i></i><i></i><i></i><i></i></span> играет':'<span>'+fmtTime(t.duration)+'</span>')+
       (t.lyrics?'<span>· текст есть</span>':'')+'</div></div></article>';
 }
-function filteredTracks(){
-  return DB.tracks.filter(t=>musicFilter==='all'||t.kind===musicFilter);
-}
+function filteredTracks(){return DB.tracks.filter(t=>musicFilter==='all'||t.kind===musicFilter);}
 function renderMusic(){
   const list=filteredTracks();
   $('#musicCount').textContent=DB.tracks.length+' '+plural(DB.tracks.length,['трек','трека','треков']);
@@ -2379,7 +2537,7 @@ function renderPane(){
   $('#mpTabQueue').classList.toggle('on',mpTab==='queue');
   $('#mpTabLyrics').classList.toggle('on',mpTab==='lyrics');
   if(mpTab==='queue'){
-    mpPane.innerHTML=queue.length?queue.map(function(t,i){
+    mpPane.innerHTML=queue.length?queue.map(function(t){
       return '<button class="qrow '+(curTrack&&t.id===curTrack.id?'on':'')+'" data-tv data-action="play-track" data-id="'+esc(t.id)+'">'+
         (t.cover?'<img src="'+esc(t.cover)+'" alt="" loading="lazy" decoding="async">':'<img alt="" style="background:'+esc(t.color)+'">')+
         '<span class="qb"><span class="qt">'+esc(t.title)+'</span><span class="qs">'+esc(trackSub(t))+'</span></span>'+
@@ -2494,9 +2652,9 @@ function startViz(){
       const x1=cx+Math.cos(a)*base,y1=cy+Math.sin(a)*base;
       const x2=cx+Math.cos(a)*(base+len),y2=cy+Math.sin(a)*(base+len);
       const mix=i/bars;
-      const r=Math.round(c1[0]*(1-mix)+ (mix<.5?c2[0]:c3[0])*mix);
-      const g=Math.round(c1[1]*(1-mix)+ (mix<.5?c2[1]:c3[1])*mix);
-      const b=Math.round(c1[2]*(1-mix)+ (mix<.5?c2[2]:c3[2])*mix);
+      const r=Math.round(c1[0]*(1-mix)+(mix<.5?c2[0]:c3[0])*mix);
+      const g=Math.round(c1[1]*(1-mix)+(mix<.5?c2[1]:c3[1])*mix);
+      const b=Math.round(c1[2]*(1-mix)+(mix<.5?c2[2]:c3[2])*mix);
       ctx.strokeStyle='rgba('+r+','+g+','+b+','+(0.35+v*0.65)+')';
       ctx.lineWidth=Math.max(2,(w/bars)*0.30);
       ctx.lineCap='round';
@@ -2509,7 +2667,7 @@ function startViz(){
 }
 function stopViz(){if(vizRaf){cancelAnimationFrame(vizRaf);vizRaf=null;}}
 function updateSeek(){
-  const d=audio.duration||curTrack&&curTrack.duration||0;
+  const d=audio.duration||(curTrack&&curTrack.duration)||0;
   const c=audio.currentTime||0;
   $('#mpCur').textContent=fmtTime(c);
   $('#mpDur').textContent=fmtTime(d);
@@ -2775,19 +2933,38 @@ function cloudHTML(){
   return '<div class="cloud-wrap">'+
     '<div class="cl-status '+cloud.status+'" data-cloud-status><i></i><div><b>'+esc(st[0])+'</b><span>'+esc(cloud.msg||st[1])+'</span></div></div>'+
     '<div class="cl-actions">'+
-      '<button class="btn-primary btn-cool btn-sm" data-tv data-action="cloud-check">⟳ Проверить подключение</button>'+
+      '<button class="btn-primary btn-cool btn-sm" data-tv data-action="diag">🩺 Диагностика соединения</button>'+
+      '<button class="btn-ghost btn-sm" data-tv data-action="diag-write">Проверить запись</button>'+
       '<button class="btn-ghost btn-sm" data-tv data-action="cloud-pull">⭳ Загрузить из облака</button>'+
       '<button class="btn-ghost btn-sm" data-tv data-action="cloud-push">⭱ Отправить всё в облако</button>'+
       '<button class="btn-ghost btn-sm" data-tv data-action="cloud-flush">↻ Очередь (<span data-cloud-pending>'+cloud.pending.length+'</span>)</button></div>'+
+    '<div class="cl-card"><h4><em>🩺</em>Результаты диагностики</h4><div class="diag" id="diagList"></div></div>'+
+    '<div class="cloud-grid">'+
+      '<div class="cl-card"><h4><em>📶</em>Состояние связи</h4>'+
+        '<div class="kv"><span>Сеть браузера</span><b data-net-online>'+(NET.online?'в сети':'нет сети')+'</b></div>'+
+        '<div class="kv"><span>Задержка ответа</span><b data-net-latency>'+(NET.latency?NET.latency+' мс':'—')+'</b></div>'+
+        '<div class="kv"><span>Попытка подряд</span><b data-net-attempt>'+NET.attempt+'</b></div>'+
+        '<div class="kv"><span>Автоповтор через</span><b data-net-next>—</b></div>'+
+        '<div class="kv"><span>Последняя ошибка</span><b class="'+(NET.lastError?'bad':'ok')+'" data-net-error>'+esc(NET.lastError||'нет')+'</b></div>'+
+        '<div class="kv"><span>Синхронизация</span><b data-cloud-last>'+(cloud.lastSync?hhmm(cloud.lastSync):'—')+'</b></div>'+
+        '<div class="kv"><span>Режим сети</span><b>'+(LITE?'экономный (мобильный)':'обычный')+'</b></div></div>'+
+      '<div class="cl-card"><h4><em>❓</em>Почему связь иногда рвётся</h4>'+
+        '<div class="why">'+
+        '<div><i>🥶</i><span><b>Холодный старт.</b> Бесплатный проект Supabase засыпает после простоя: первый ответ идёт 10–30 секунд. Теперь сайт ждёт и повторяет, а не сдаётся.</span></div>'+
+        '<div><i>📱</i><span><b>Мобильная сеть.</b> Переход Wi‑Fi↔LTE, смена DNS, энергосбережение обрывают запрос. Ловим это и переподключаемся сразу при возврате сети.</span></div>'+
+        '<div><i>😴</i><span><b>Фоновая вкладка.</b> Браузер замораживает таймеры и соединения. При возврате на вкладку каталог обновляется сам.</span></div>'+
+        '<div><i>🚦</i><span><b>Лимиты и 5xx.</b> Ответы 429/502/540 — это пауза, а не поломка: делаем нарастающую задержку и пробуем снова.</span></div>'+
+        '<div><i>🔐</i><span><b>Права, а не сеть.</b> 401/403 и RLS — постоянная ошибка: тут нужен вход админа или политика из SQL ниже.</span></div>'+
+        '<div><i>🧱</i><span><b>Блокировщики.</b> AdBlock/приватный DNS/корпоративный прокси могут резать домен supabase.co — диагностика покажет это как «запрос не дошёл».</span></div>'+
+        '</div></div>'+
+    '</div>'+
     '<div class="cloud-grid">'+
       '<div class="cl-card"><h4><em>☁️</em>Проект Supabase</h4>'+
         '<div class="kv"><span>URL</span><b>'+esc(SB_URL)+'</b></div>'+
         '<div class="kv"><span>Project ID</span><b>'+esc(SB_ID)+'</b></div>'+
         '<div class="kv"><span>Таблица</span><b>public.'+TABLE+'</b></div>'+
         '<div class="kv"><span>Администратор</span><b><span class="badge-uid">'+esc(ADMIN_UID)+'</span></b></div>'+
-        '<div class="kv"><span>Синхронизация</span><b data-cloud-last>'+(cloud.lastSync?hhmm(cloud.lastSync):'—')+'</b></div>'+
         '<div class="kv"><span>Тайтлов / треков / баннеров</span><b>'+DB.items.length+' / '+DB.tracks.length+' / '+DB.banners.length+'</b></div>'+
-        '<div class="kv"><span>Режим сети</span><b>'+(LITE?'экономный (мобильный)':'обычный')+'</b></div>'+
         '<button class="btn-ghost btn-sm" data-tv data-action="copy-key" style="width:fit-content">Скопировать ключ</button></div>'+
       '<div class="cl-card"><h4><em>🔐</em>Сессия администратора</h4>'+
         '<div class="kv"><span>Вход</span><span data-cloud-session>'+(cloud.user?'<b class="ok">'+esc(cloud.user.email||'администратор')+'</b>':'<b class="warn">не выполнен</b>')+'</span></div>'+
@@ -2800,7 +2977,7 @@ function cloudHTML(){
         '<button class="'+(sqlMode==='open'?'on':'')+'" data-tv data-action="sql-mode" data-m="open">Открытая запись</button></div>'+
       '<pre class="sql-box">'+esc(sqlScript(sqlMode))+'</pre>'+
       '<div class="cl-actions"><button class="btn-primary btn-accent btn-sm" data-tv data-action="copy-sql">Скопировать SQL</button>'+
-        '<button class="btn-ghost btn-sm" data-tv data-action="cloud-check">Проверить снова</button></div>'+
+        '<button class="btn-ghost btn-sm" data-tv data-action="cloud-pull">Проверить снова</button></div>'+
       '<p class="hint">Выполните скрипт в Supabase → SQL Editor один раз. Музыка хранится в тех же строках — менять таблицу не нужно.</p></div>'+
     '<div class="cl-card"><h4><em>📡</em>Журнал синхронизации</h4><div class="cl-log" id="cloudLog"></div></div></div>';
 }
@@ -2943,7 +3120,7 @@ async function submitAuth(){
   const cl=await ensureSb();
   if(!cl){authLoading(false);authError('Облако недоступно — повторите попытку позже');return;}
   try{
-    const r=await withTimeout(cl.auth.signInWithPassword({email:email,password:pass}),20000);
+    const r=await withTimeout(cl.auth.signInWithPassword({email:email,password:pass}),25000);
     if(r.error)throw r.error;
     cloud.user=r.data.user;authLoading(false);
     adminUnlocked=true;closeAuth();openAdmin();
@@ -3105,7 +3282,7 @@ document.addEventListener('click',function(e){
   if(a==='save-item'){saveItem();return;}
   if(a==='new-track'){editTrack=newTrack();adTab='music';renderAdmin();setTimeout(focusFirst,80);return;}
   if(a==='edit-track'){const tr=getTrack(id);if(tr){editTrack=JSON.parse(JSON.stringify(tr));adTab='music';renderAdmin();setTimeout(focusFirst,80);}return;}
-  if(a==='track-kind'){editTrack.kind=t.dataset.k;if(editTrack.kind==='collab')editTrack.itemId='';else editTrack.itemId='';renderAdmin();setTimeout(focusFirst,80);return;}
+  if(a==='track-kind'){editTrack.kind=t.dataset.k;editTrack.itemId='';renderAdmin();setTimeout(focusFirst,80);return;}
   if(a==='save-track'){saveTrack();return;}
   if(a==='del-track'){
     const i=DB.tracks.findIndex(x=>x.id===id);if(i<0)return;const copy=DB.tracks[i];
@@ -3129,6 +3306,8 @@ document.addEventListener('click',function(e){
       queueOp({op:'upsert',id:copy.id,label:'Баннер «'+copy.title+'»',row:rowOf('banner',copy,i)});}});
     return;}
   if(a==='save-banner'){saveBanner();return;}
+  if(a==='diag'){runDiag(false);return;}
+  if(a==='diag-write'){runDiag(true);return;}
   if(a==='cloud-check'||a==='cloud-pull'){pullCloud(false);return;}
   if(a==='cloud-push'){pushAll(false);return;}
   if(a==='cloud-flush'){if(!cloud.pending.length)toast('Очередь пуста — всё синхронизировано','ok');else flushQueue();return;}
@@ -3205,7 +3384,18 @@ sheet.addEventListener('scroll',function(){
 },{passive:true});
 let rsT=null;
 addEventListener('resize',function(){clearTimeout(rsT);rsT=setTimeout(function(){sizeFx();if(mpEl.classList.contains('open'))sizeViz();},180);},{passive:true});
-addEventListener('online',function(){clog('info','Сеть восстановлена');pullCloud(false);});
+/* --- реакция на сеть: мгновенное переподключение --- */
+addEventListener('online',function(){
+  NET.online=true;NET.fails=0;NET.nextRetry=0;clearTimeout(retryTimer);
+  clog('info','Сеть появилась — переподключаемся');
+  pullCloud(false);if(cloud.pending.length)flushQueue();paintCloud();
+});
+addEventListener('offline',function(){
+  NET.online=false;setCloud('offline','Нет сети — работаем на локальной копии');clog('warn','Сеть пропала');paintCloud();
+});
+if(conn&&conn.addEventListener)conn.addEventListener('change',function(){
+  if(/wifi|4g|5g/.test(conn.effectiveType||'')&&cloud.status!=='online')pullCloud(false);
+});
 addEventListener('pagehide',function(){flushProgress();try{localStorage.setItem(HKEY,JSON.stringify(HIST));}catch(e){}});
 document.addEventListener('visibilitychange',function(){
   if(document.hidden){
@@ -3214,7 +3404,11 @@ document.addEventListener('visibilitychange',function(){
       const v=playerBox.querySelector('video');
       if(v&&!v.paused)v.requestPictureInPicture().catch(function(){});
     }
-  }else if(Date.now()-(cloud.lastSync||0)>60000&&!adminEl.classList.contains('open')){pullCloud(false);}
+  }else{
+    NET.online=navigator.onLine!==false;
+    if(cloud.status!=='online'||Date.now()-(cloud.lastSync||0)>45000)pullCloud(false);
+    if(cloud.pending.length)flushQueue();
+  }
 });
 addEventListener('pointerdown',function once(){warmVjs();removeEventListener('pointerdown',once);},{passive:true,once:true});
 addEventListener('keydown',function(e){
@@ -3275,10 +3469,11 @@ addEventListener('keydown',function(e){
 });
 addEventListener('mousemove',function(){if(!document.body.classList.contains('tv-mode'))document.body.classList.remove('kbd-nav');},{passive:true});
 
-/* ============ ТАЙМЕР ============ */
+/* ============ ТАЙМЕРЫ ============ */
 setInterval(function(){
   if(document.hidden)return;
   if(premId)updatePrem();
+  if(adminEl.classList.contains('open')&&adTab==='cloud')paintCloud();
   const nodes=$$('[data-cd]');
   if(!nodes.length)return;
   let refresh=false;
@@ -3289,6 +3484,16 @@ setInterval(function(){
   });
   if(refresh){renderCatalog();renderHero();renderHistory();renderMusic();if(detailId)renderDetail();toast('Премьера состоялась — уже можно смотреть','ok');}
 },1000);
+/* сердцебиение соединения */
+hbTimer=setInterval(function(){
+  if(document.hidden||!NET.online)return;
+  if(pulling||flushing)return;
+  if(cloud.status==='setup'||cloud.status==='denied')return;
+  const stale=Date.now()-(cloud.lastSync||0);
+  if(cloud.status==='online'&&stale>(LITE?180000:90000))pullCloud(false);
+  else if(cloud.status!=='online'&&NET.nextRetry&&Date.now()>=NET.nextRetry)pullCloud(false);
+  if(cloud.pending.length&&!flushing)flushQueue();
+},20000);
 
 /* ============ СТАРТ ============ */
 $('#pinPad').innerHTML=[1,2,3,4,5,6,7,8,9,'C',0,'⌫'].map(k=>'<button data-tv data-action="pin-key" data-k="'+k+'">'+k+'</button>').join('');
@@ -3303,11 +3508,7 @@ if(savedDevice&&DEV_LABEL[savedDevice])setDevice(savedDevice,false);
 else devChip.textContent='Устройство: не выбрано';
 markNav();syncLock();updatePlayIcons();
 setTimeout(function(){revealCards();focusFirst();},200);
-idle(function(){pullCloud(true);},1200);
-setInterval(function(){
-  if(document.hidden||adminEl.classList.contains('open')||overlay.classList.contains('active'))return;
-  if(Date.now()-(cloud.lastSync||0)>(LITE?300000:120000))pullCloud(false);
-},60000);
+idle(function(){pullCloud(true);},900);
 })();
 </script>
 </body>
