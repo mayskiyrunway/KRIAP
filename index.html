@@ -65,6 +65,14 @@ body.lite .mp-disc{animation:none}
 ::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,var(--orange-2),var(--magenta))}
 ::-webkit-scrollbar-corner{background:#0b0d14}
 
+/* ---------- МСК ---------- */
+.msk-now{display:inline-flex;align-items:center;gap:9px;padding:8px 15px;border-radius:999px;margin-bottom:14px;
+  background:rgba(53,167,255,.12);border:1px solid rgba(53,167,255,.36);font-size:12px;font-weight:700;color:#9ad4ff}
+.msk-now i{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan);font-style:normal;animation:pulse 2s infinite}
+.msk-now b{font-variant-numeric:tabular-nums;color:#fff;letter-spacing:.4px}
+.rb-msk{font-size:11.5px;color:#9ad4ff;margin-top:7px;font-weight:700}
+.rb-msk b{color:#fff;font-variant-numeric:tabular-nums}
+
 /* ---------- СЕЗОНЫ ---------- */
 #fx{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:90;display:none}
 body.season-on #fx{display:block}
@@ -637,7 +645,7 @@ body.tv-mode .mobile-nav{display:none!important}
 .prem-badge.tent{background:rgba(139,92,246,.18);border:1px dashed rgba(139,92,246,.65);color:#d6c7ff}
 .prem-badge i{width:8px;height:8px;border-radius:50%;background:currentColor;box-shadow:0 0 12px currentColor;font-style:normal;animation:pulse 1.8s infinite}
 .prem-title{font-family:'Unbounded','Inter Variable',sans-serif;font-size:clamp(24px,4.6vw,42px);font-weight:900;letter-spacing:-1.4px;line-height:1.06;margin-bottom:6px}
-.prem-sub{font-size:13px;color:var(--muted);margin-bottom:22px;font-weight:600}
+.prem-sub{font-size:13px;color:var(--muted);margin-bottom:18px;font-weight:600}
 .prem-ring{position:relative;width:min(370px,86vw);aspect-ratio:1;margin:0 auto 22px}
 .prem-cover{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:48%;aspect-ratio:1;border-radius:50%;overflow:hidden;
   background:#0c0e15;border:1px solid var(--line2);box-shadow:0 26px 70px rgba(0,0,0,.8),inset 0 0 50px rgba(0,0,0,.5)}
@@ -1116,7 +1124,7 @@ footer .fine{color:var(--dim);font-size:12.5px;letter-spacing:.6px}
     </div>
     <div class="music-intro">
       <h3><span>🎧</span> Официальная музыка студии</h3>
-      <p>Здесь собраны официальные музыкальные треки, созданные для фильмов и сериалов КРИАП, а также официальные коллаборации с группой <b>MAYSKIIIY Zh&amp;Vc</b> и другими артистами. Каждый трек можно слушать прямо на сайте: с обложкой, живым визуализатором и текстом песни. Трек, привязанный к фильму или сериалу, всегда ведёт к своему тайтлу — а коллабы живут отдельной веткой.</p>
+      <p>Здесь собраны официальные музыкальные треки, созданные для фильмов и сериалов КРИАП, а также официальные коллаборации с <b>MAYSKIIIY Zh&amp;Vc</b>. Каждый трек можно слушать прямо на сайте: с обложкой, живым визуализатором и текстом песни. Трек, привязанный к фильму или сериалу, всегда ведёт к своему тайтлу — а коллабы живут отдельной веткой.</p>
       <div class="mi-partner"><i>🤝</i><span>Официальный коллаб-партнёр по трекам:</span><b>MAYSKIIIY Zh&amp;Vc</b></div>
       <div class="mi-tags"><span class="mi-tag">САУНДТРЕКИ ФИЛЬМОВ</span><span class="mi-tag">ТЕМЫ СЕРИАЛОВ</span><span class="mi-tag hot">КРИАП × MAYSKIIIY Zh&amp;Vc</span><span class="mi-tag">ОФИЦИАЛЬНЫЕ КОЛЛАБЫ</span><span class="mi-tag">ТЕКСТЫ ПЕСЕН</span></div>
     </div>
@@ -1149,7 +1157,7 @@ footer .fine{color:var(--dim);font-size:12.5px;letter-spacing:.6px}
 <footer>
   <div class="f-brand"><span class="brand">Криап-майская компания</span> — по созданию сериалов и фильмов! Хороших и интересных!</div>
   <button class="dev-chip" data-tv data-action="change-device" id="devChip">Устройство: —</button>
-  <div class="fine">© KRIAP <span id="year"></span></div>
+  <div class="fine">© KRIAP <span id="year"></span> · время МСК</div>
 </footer>
 
 <div class="sheet" id="sheet">
@@ -1363,41 +1371,40 @@ function fmtLeft(s){if(!isFinite(s)||s<=0)return'';s=Math.round(s);
 function initials(t){return String(t||'?').trim().slice(0,2).toUpperCase();}
 function getPath(o,p){return p.split('.').reduce((a,k)=>a==null?a:a[k],o);}
 function setPath(o,p,v){const k=p.split('.');let c=o;for(let i=0;i<k.length-1;i++)c=c[k[i]];c[k[k.length-1]]=v;}
-function hhmm(d){return new Date(d).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit',second:'2-digit'});}
-function normalizeUrl(input){
-  let u=String(input||'').trim();if(!u)return'';
-  if(!/^https?:\/\//i.test(u))u='https://'+u;
-  try{
-    const url=new URL(u),host=url.hostname.replace(/^www\./,'');
-    if(host==='raw.githubusercontent.com'||host==='media.githubusercontent.com')return url.href;
-    if(host==='github.com'){
-      const parts=url.pathname.split('/').filter(Boolean);
-      const i=parts.findIndex(p=>p==='blob'||p==='raw');
-      if(i>1){let rest=parts.slice(i+1);
-        if(rest[0]==='refs'&&(rest[1]==='heads'||rest[1]==='tags'))rest=rest.slice(2);
-        if(rest.length>=2)return'https://raw.githubusercontent.com/'+parts[0]+'/'+parts[1]+'/'+rest.join('/');}
-      return url.href;
-    }
-    url.searchParams.delete('raw');return url.href;
-  }catch(e){return u;}
+
+/* ============================================================
+   ВРЕМЯ ТОЛЬКО ПО МОСКВЕ (МСК, UTC+3) — без часового пояса устройства
+   ============================================================ */
+const MSK_OFF=3*3600000;
+function mskParts(t){const s=new Date((t==null?Date.now():t)+MSK_OFF);
+  return{y:s.getUTCFullYear(),mo:s.getUTCMonth(),d:s.getUTCDate(),h:s.getUTCHours(),mi:s.getUTCMinutes(),s:s.getUTCSeconds()};}
+function mskYear(){return mskParts().y;}
+function mskClock(){const p=mskParts(),z=v=>String(v).padStart(2,'0');return z(p.h)+':'+z(p.mi)+':'+z(p.s);}
+/* любая запись даты трактуется как МСК, если зона не указана явно */
+function parseMsk(v){
+  if(!v)return NaN;
+  const s=String(v).trim();
+  if(/(Z|[+-]\d{2}:?\d{2})$/i.test(s))return Date.parse(s);
+  const m=s.match(/^(\d{4})-(\d{2})-(\d{2})(?:[T ](\d{2}):(\d{2})(?::(\d{2}))?)?/);
+  if(m)return Date.UTC(+m[1],+m[2]-1,+m[3],+(m[4]||0),+(m[5]||0),+(m[6]||0))-MSK_OFF;
+  const t=Date.parse(s);return isNaN(t)?NaN:t;
 }
-function isoToMskInput(iso){if(!iso)return'';const d=new Date(iso);if(isNaN(d.getTime()))return'';
-  return new Date(d.getTime()+3*3600000).toISOString().slice(0,16);}
-function mskInputToIso(v){if(!v)return'';const d=new Date(v.length===16?v+':00+03:00':v+'+03:00');
-  return isNaN(d.getTime())?'':d.toISOString();}
-function isReleased(iso){if(!iso)return true;const t=Date.parse(iso);return isNaN(t)?true:t<=Date.now();}
+function toMskIso(v){const t=parseMsk(v);if(isNaN(t))return'';return new Date(t+MSK_OFF).toISOString().replace('Z','+03:00');}
+function isoToMskInput(v){const t=parseMsk(v);if(isNaN(t))return'';return new Date(t+MSK_OFF).toISOString().slice(0,16);}
+function mskInputToIso(v){if(!v)return'';return toMskIso(v);}
+function isReleased(iso){if(!iso)return true;const t=parseMsk(iso);return isNaN(t)?true:t<=Date.now();}
 function relOf(o){if(!o)return null;if(o.release)return{iso:o.release,tent:false,announce:o.announce};
   if(o.releaseTentative)return{iso:o.releaseTentative,tent:true,announce:o.announce};return null;}
-function upcoming(o){const r=relOf(o);if(!r)return null;return Date.parse(r.iso)>Date.now()?r:null;}
+function upcoming(o){const r=relOf(o);if(!r)return null;const t=parseMsk(r.iso);return(!isNaN(t)&&t>Date.now())?r:null;}
+const MONTHS_RU=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
 function fmtRelease(iso,tent){
-  const d=new Date(iso);if(isNaN(d.getTime()))return'';
-  const opt={timeZone:'Europe/Moscow'};
-  const sameYear=d.toLocaleDateString('ru-RU',Object.assign({year:'numeric'},opt))===new Date().toLocaleDateString('ru-RU',Object.assign({year:'numeric'},opt));
-  const dp=d.toLocaleDateString('ru-RU',Object.assign({day:'numeric',month:'long'},sameYear?{}:{year:'numeric'},opt));
+  const t=parseMsk(iso);if(isNaN(t))return'';
+  const p=mskParts(t),z=v=>String(v).padStart(2,'0');
+  const dp=p.d+' '+MONTHS_RU[p.mo]+(p.y===mskYear()?'':' '+p.y);
   if(tent)return dp+' · предварительный выход';
-  const tp=d.toLocaleTimeString('ru-RU',Object.assign({hour:'2-digit',minute:'2-digit'},opt));
-  return dp+' в '+tp+' МСК';
+  return dp+' в '+z(p.h)+':'+z(p.mi)+' МСК';
 }
+function hhmm(t){const p=mskParts(t),z=v=>String(v).padStart(2,'0');return z(p.h)+':'+z(p.mi)+':'+z(p.s);}
 function cdParts(ms){const s=Math.max(0,Math.floor(ms/1000));
   return{d:Math.floor(s/86400),h:Math.floor(s%86400/3600),m:Math.floor(s%3600/60),s:s%60};}
 function cdText(ms){if(ms<=0)return'Уже доступно';const p=cdParts(ms),z=v=>String(v).padStart(2,'0');
@@ -1478,12 +1485,12 @@ function normalizeItem(it){
     poster:normalizeUrl(it.poster||''), tag:normalizeUrl(it.tag||''),
     desc:it.desc||'', video:normalizeUrl(it.video||''), duration:Number(it.duration)||0,
     teaser:normalizeUrl(it.teaser||''), teaserOnly:!!it.teaserOnly,
-    release:it.release||'', releaseTentative:it.releaseTentative||'', announce:it.announce||'',
+    release:toMskIso(it.release), releaseTentative:toMskIso(it.releaseTentative), announce:it.announce||'',
     seasons:(Array.isArray(it.seasons)?it.seasons:[]).map(s=>({
       id:s.id||uid(), title:s.title||'Сезон',
       episodes:(Array.isArray(s.episodes)?s.episodes:[]).map(e=>({
         id:e.id||uid(), title:e.title||'Серия', video:normalizeUrl(e.video||''), duration:Number(e.duration)||0,
-        teaser:normalizeUrl(e.teaser||''), release:e.release||'', releaseTentative:e.releaseTentative||'', announce:e.announce||''}))
+        teaser:normalizeUrl(e.teaser||''), release:toMskIso(e.release), releaseTentative:toMskIso(e.releaseTentative), announce:e.announce||''}))
     }))
   };
 }
@@ -1494,6 +1501,23 @@ function normalizeTrack(t){
   return{id:t.id||uid(),title:t.title||'Без названия',artist:t.artist||'',kind:kind,
     itemId:kind==='collab'?'':(t.itemId||''),cover:normalizeUrl(t.cover||''),audio:normalizeUrl(t.audio||''),
     lyrics:t.lyrics||'',color:t.color||'#8b5cf6',duration:Number(t.duration)||0};
+}
+function normalizeUrl(input){
+  let u=String(input||'').trim();if(!u)return'';
+  if(!/^https?:\/\//i.test(u))u='https://'+u;
+  try{
+    const url=new URL(u),host=url.hostname.replace(/^www\./,'');
+    if(host==='raw.githubusercontent.com'||host==='media.githubusercontent.com')return url.href;
+    if(host==='github.com'){
+      const parts=url.pathname.split('/').filter(Boolean);
+      const i=parts.findIndex(p=>p==='blob'||p==='raw');
+      if(i>1){let rest=parts.slice(i+1);
+        if(rest[0]==='refs'&&(rest[1]==='heads'||rest[1]==='tags'))rest=rest.slice(2);
+        if(rest.length>=2)return'https://raw.githubusercontent.com/'+parts[0]+'/'+parts[1]+'/'+rest.join('/');}
+      return url.href;
+    }
+    url.searchParams.delete('raw');return url.href;
+  }catch(e){return u;}
 }
 function loadLocal(){
   try{
@@ -1519,8 +1543,8 @@ function soonInfo(it){
   it.seasons.forEach(function(s,si){s.episodes.forEach(function(ep,ei){
     const u=upcoming(ep);if(!u)return;
     const rec={iso:u.iso,tent:u.tent,announce:u.announce,label:(s.title||('Сезон '+(si+1)))+' · '+(ep.title||('Серия '+(ei+1)))};
-    if(!u.tent){if(!exact||Date.parse(u.iso)<Date.parse(exact.iso))exact=rec;}
-    else if(!tent||Date.parse(u.iso)<Date.parse(tent.iso))tent=rec;
+    if(!u.tent){if(!exact||parseMsk(u.iso)<parseMsk(exact.iso))exact=rec;}
+    else if(!tent||parseMsk(u.iso)<parseMsk(tent.iso))tent=rec;
   });});
   return exact||tent||null;
 }
@@ -1651,7 +1675,7 @@ function paintCloud(){
     box.innerHTML='<i></i><div><b>'+esc(st[0])+'</b><span>'+esc(cloud.msg||st[1])+'</span></div>';}
   const set=(sel,val)=>{const el=$(sel);if(el)el.textContent=val;};
   set('[data-cloud-pending]',String(cloud.pending.length));
-  set('[data-cloud-last]',cloud.lastSync?hhmm(cloud.lastSync):'—');
+  set('[data-cloud-last]',cloud.lastSync?hhmm(cloud.lastSync)+' МСК':'—');
   set('[data-net-latency]',NET.latency?NET.latency+' мс':'—');
   set('[data-net-attempt]',String(NET.attempt));
   set('[data-net-error]',NET.lastError||'нет');
@@ -1867,6 +1891,7 @@ async function runDiag(withWrite){
   if(NET.diagBusy)return;
   NET.diagBusy=true;NET.diag=[];paintCloud();
   diagPush(NET.online?'ok':'bad','Сеть браузера',NET.online?'navigator.onLine = true, запросы разрешены':'Браузер сообщает, что сети нет');
+  diagPush('ok','Время отсчёта','Все даты считаются по МСК (UTC+3). Сейчас '+mskClock()+' МСК');
   let t0=performance.now();
   try{
     await restRequest('/rest/v1/',null,15000);
@@ -1932,6 +1957,7 @@ function sqlScript(mode){
 'alter table public.'+TABLE+' replica identity full;\n'+
 'do $$ begin\n  alter publication supabase_realtime add table public.'+TABLE+';\nexception when duplicate_object then null; end $$;\n\n'+
 'notify pgrst, \'reload schema\';\n\n'+
+'-- Даты премьер хранятся строкой с явным смещением +03:00 (МСК).\n'+
 '-- Музыка хранится в тех же строках kind=item с пометкой payload.__k = track.';
 }
 async function copyText(txt){
@@ -1944,8 +1970,8 @@ async function copyText(txt){
   }
 }
 
-/* ============ СЕЗОНЫ ============ */
-const month=new Date().getMonth();
+/* ============ СЕЗОНЫ (по МСК) ============ */
+const month=mskParts().mo;
 const SEASON=(month===11||month<=1)?'winter':(month<=4)?'spring':(month<=7)?'summer':'autumn';
 function sizeFx(){fx.width=Math.min(innerWidth,1400);fx.height=Math.min(innerHeight,1000);}
 function mkPart(type,init){
@@ -2058,7 +2084,7 @@ function cardHTML(it,variant,i,preview){
   const tv=preview?'':'data-tv tabindex="0"';
   let note='';
   if(h&&!h.done&&h.entry.t>15)note='<div class="card-note resume">▶ Продолжить'+(h.label?' · '+esc(h.label):'')+' · '+fmtTime(h.entry.t)+'</div>';
-  else if(soon)note='<div class="card-note'+(soon.tent?' tent':'')+'">'+(soon.tent?'Предварительный выход: ':'Выход ')+esc(fmtRelease(soon.iso,soon.tent))+' · <b data-cd="'+esc(soon.iso)+'">'+cdText(Date.parse(soon.iso)-Date.now())+'</b></div>';
+  else if(soon)note='<div class="card-note'+(soon.tent?' tent':'')+'">'+(soon.tent?'Предварительный выход: ':'Выход ')+esc(fmtRelease(soon.iso,soon.tent))+' · <b data-cd="'+esc(soon.iso)+'">'+cdText(parseMsk(soon.iso)-Date.now())+'</b></div>';
   const seenChip=h&&((it.type==='movie'&&h.done)||h.allDone)?'<span class="chip seen">✓ ПРОСМОТРЕНО</span>':'';
   const soonChip=soon?(soon.tent?'<span class="chip tent">ПРЕДВ. ВЫХОД</span>':'<span class="chip soon">СКОРО</span>'):(it.teaserOnly?'<span class="chip teaser">ТИЗЕР</span>':'');
   const prog=(h&&h.entry.t>15&&!h.done)?'<span class="card-prog"><i style="width:'+h.pct+'%"></i></span>':'';
@@ -2148,7 +2174,7 @@ function bannerSlide(b,on){
       '<div class="hero-eyebrow">'+(it?(it.type==='series'?'СЕРИАЛ КРИАП':'ФИЛЬМ КРИАП'):'КРИАП ПРЕМЬЕРА')+'</div>'+
       '<h1 class="hero-title">'+esc(b.title||'Без названия')+'</h1>'+
       '<p class="hero-desc">'+esc(b.subtitle||'')+'</p>'+
-      (soon?'<div class="hero-soon'+(soon.tent?' tent':'')+'">'+(soon.tent?'Предварительный выход: ':'Выход ')+esc(fmtRelease(soon.iso,soon.tent))+' · <b data-cd="'+esc(soon.iso)+'">'+cdText(Date.parse(soon.iso)-Date.now())+'</b></div>':'')+
+      (soon?'<div class="hero-soon'+(soon.tent?' tent':'')+'">'+(soon.tent?'Предварительный выход: ':'Выход ')+esc(fmtRelease(soon.iso,soon.tent))+' · <b data-cd="'+esc(soon.iso)+'">'+cdText(parseMsk(soon.iso)-Date.now())+'</b></div>':'')+
       '<div class="hero-actions">'+
         (it?'<button class="btn-primary'+(ws.cls==='soon'?' btn-accent':'')+'" data-tv data-action="play-item" data-id="'+esc(it.id)+'">'+
               (ws.label==='СКОРО'?'Скоро':ws.label==='ТИЗЕР'?'Смотреть тизер':ws.label==='ПРОДОЛЖИТЬ'?'Продолжить':'Смотреть')+' <span style="font-size:13px">▶</span></button>'+
@@ -2224,8 +2250,9 @@ function renderDetail(){
   if(soon){
     release='<div class="dt-release'+(soon.tent?' tent':'')+'"><div class="rb-ico">'+(soon.tent?'🗓':'🎬')+'</div>'+
       '<div class="rb-t"><b>'+(soon.tent?'Предварительный выход: ':'Премьера ')+esc(fmtRelease(soon.iso,soon.tent))+'</b>'+
-      '<span>'+(soon.label?esc(soon.label)+' · ':'')+(soon.tent?'Возможная дата — она может измениться. Отсчёт уже идёт.':'Откроется автоматически, как только наступит время.')+'</span></div>'+
-      '<div class="rb-cd" data-cd="'+esc(soon.iso)+'">'+cdText(Date.parse(soon.iso)-Date.now())+'</div>'+
+      '<span>'+(soon.label?esc(soon.label)+' · ':'')+(soon.tent?'Возможная дата — она может измениться. Отсчёт уже идёт по МСК.':'Откроется автоматически по московскому времени.')+'</span>'+
+      '<div class="rb-msk">Сейчас по МСК: <b data-msknow>'+mskClock()+'</b></div></div>'+
+      '<div class="rb-cd" data-cd="'+esc(soon.iso)+'">'+cdText(parseMsk(soon.iso)-Date.now())+'</div>'+
       '<button class="rb-btn" data-tv data-action="open-prem" data-id="'+esc(it.id)+'">Часы премьеры</button></div>';
   }
   let body='';
@@ -2264,7 +2291,7 @@ function renderDetail(){
       const sub=locked&&u?((u.tent?'Предварительный выход: ':'Выйдет ')+fmtRelease(u.iso,u.tent))
         :(he&&he.t>15&&!he.done?'Продолжить с '+fmtTime(he.t):'Серия '+(ei+1));
       const action=ready?'play-ep':(ep.teaser?'play-ep-teaser':'ep-locked');
-      const cd=locked&&u?'<b data-cd="'+esc(u.iso)+'">'+cdText(Date.parse(u.iso)-Date.now())+'</b>':'';
+      const cd=locked&&u?'<b data-cd="'+esc(u.iso)+'">'+cdText(parseMsk(u.iso)-Date.now())+'</b>':'';
       return '<button class="epc '+(locked?'locked':'')+' '+(he&&he.done?'done':'')+'" data-tv data-action="'+action+'" data-id="'+esc(it.id)+'" data-s="'+detailSeason+'" data-e="'+ei+'"'+
         ' style="--accent:'+accent+';--accent-deep:'+deep+';animation-delay:'+Math.min(ei*55,440)+'ms">'+
         '<span class="epc-n">'+(locked&&!ep.teaser?'🔒':(ei+1))+'<em>▶</em></span>'+
@@ -2310,7 +2337,7 @@ function renderDetail(){
   revealCards();
 }
 
-/* ============ ПРЕМЬЕРА · СТРЕЛОЧНЫЕ ЧАСЫ ============ */
+/* ============ ПРЕМЬЕРА · СТРЕЛОЧНЫЕ ЧАСЫ (МСК) ============ */
 const RING_R=152, RING_C=2*Math.PI*RING_R;
 function clockSVG(tent){
   let ticks='',nums='';
@@ -2365,6 +2392,7 @@ function openPremiere(id){
     '<div class="prem-badge'+(tent?' tent':'')+'"><i></i>'+(tent?'ПРЕДВАРИТЕЛЬНЫЙ ВЫХОД':'ПРЕМЬЕРА')+'</div>'+
     '<h2 class="prem-title">'+esc(it.title)+'</h2>'+
     '<div class="prem-sub">'+esc(soon.label||(it.type==='movie'?'Фильм КРИАП':'Сериал КРИАП'))+'</div>'+
+    '<div class="msk-now"><i></i>Сейчас по МСК <b data-msknow>'+mskClock()+'</b></div>'+
     '<div class="prem-ring">'+
       '<div class="prem-cover '+(it.poster?'':'no-img')+'" style="background:linear-gradient(140deg,'+esc(it.color)+','+shade(it.color,-60)+')">'+
         (it.poster?'<img src="'+esc(it.poster)+'" alt="" decoding="async" onerror="this.parentNode.classList.add(\'no-img\')">':'')+
@@ -2381,7 +2409,7 @@ function openPremiere(id){
         return '<div class="prem-unit'+(i===3?' sec':'')+'" style="--uc:'+u[1]+'"><b data-u="'+i+'">00</b><span>'+u[0]+'</span></div>';}).join('')+
     '</div>'+
     '<div class="prem-date">'+(tent?'Возможная дата: ':'Точно: ')+esc(fmtRelease(soon.iso,false))+'</div>'+
-    '<div class="prem-note">'+(tent?'Это предварительный выход — дата может измениться. Стрелки идут по часовой стрелке, а когда появится точная дата, часы обновятся автоматически.':'Стрелки идут по часовой стрелке. Как только они дойдут до нуля, кнопка «Смотреть» станет активной.')+'</div>'+
+    '<div class="prem-note">Отсчёт идёт строго по московскому времени (МСК, UTC+3) — часовой пояс вашего устройства на него не влияет. '+(tent?'Дата предварительная и может измениться.':'Как только стрелки дойдут до нуля, кнопка «Смотреть» станет активной.')+'</div>'+
     '<div class="prem-actions">'+
       (it.teaser?'<button class="btn-primary btn-violet" data-tv data-action="play-teaser" data-id="'+esc(it.id)+'">Смотреть тизер ▶</button>':'')+
       '<button class="btn-ghost" data-tv data-action="prem-detail" data-id="'+esc(it.id)+'">Подробнее'+(it.type==='series'?' о сериале':' о фильме')+'</button>'+
@@ -2398,7 +2426,7 @@ function startPremClock(){
   function frame(){
     premRaf=requestAnimationFrame(frame);
     if(!premId||!premRel||document.hidden)return;
-    const left=Date.parse(premRel.iso)-Date.now();
+    const left=parseMsk(premRel.iso)-Date.now();
     if(left<=0)return;
     const hH=$('#premHour'),hM=$('#premMin'),hS=$('#premSec');
     if(!hH||!hM||!hS)return;
@@ -2416,7 +2444,7 @@ function stopPremClock(){if(premRaf){cancelAnimationFrame(premRaf);premRaf=null;
 function updatePrem(){
   if(!premId||!premRel)return;
   const it=getItem(premId);if(!it){closePremiere();return;}
-  const target=Date.parse(premRel.iso), left=target-Date.now();
+  const target=parseMsk(premRel.iso), left=target-Date.now();
   const arc=$('#premArc'), hands=$('#premHands');
   if(left<=0){
     const cnt=$('#premCount');
@@ -2437,7 +2465,7 @@ function updatePrem(){
   const p=cdParts(left), z=v=>String(v).padStart(2,'0');
   const units=$$('[data-u]',premInner);
   if(units.length===4){units[0].textContent=String(p.d);units[1].textContent=z(p.h);units[2].textContent=z(p.m);units[3].textContent=z(p.s);}
-  const start=Date.parse(premRel.announce||it.announce||'')||(target-30*86400000);
+  const start=parseMsk(premRel.announce||it.announce||'')||(target-30*86400000);
   const total=Math.max(target-start,1);
   const prog=clamp(1-left/total,0,1);
   if(arc)arc.style.strokeDashoffset=String(RING_C*(1-prog));
@@ -3095,10 +3123,10 @@ function editorHTML(){
       '<div class="grid2">'+
         '<div class="field"><label>Точная дата выхода · МСК</label>'+
           '<input type="datetime-local" data-tv data-bind="release" value="'+esc(isoToMskInput(e.release))+'">'+
-          '<div class="hint">Например: 12 декабря, 15:00 по Москве. Отсчёт и премьера считаются по ней.</div></div>'+
+          '<div class="hint">Например: 12 декабря, 15:00 по Москве. Отсчёт и премьера считаются строго по МСК (UTC+3).</div></div>'+
         '<div class="field"><label>Предварительный выход · МСК</label>'+
           '<input type="datetime-local" data-tv data-bind="releaseTentative" value="'+esc(isoToMskInput(e.releaseTentative))+'">'+
-          '<div class="hint tent">Возможная дата. Зритель увидит «Предварительный выход» и живые часы. Когда дата станет точной — очистите это поле и заполните точную.</div></div>'+
+          '<div class="hint tent">Возможная дата. Зритель увидит «Предварительный выход» и живые часы по МСК. Когда дата станет точной — очистите это поле и заполните точную.</div></div>'+
       '</div>'+
       '<div class="field"><label>Режим публикации</label>'+
         '<label class="toggle" data-tv><input type="checkbox" data-bind="teaserOnly" '+(e.teaserOnly?'checked':'')+'><span class="tk"></span>'+
@@ -3209,11 +3237,12 @@ function cloudHTML(){
     '<div class="cloud-grid">'+
       '<div class="cl-card"><h4><em>📶</em>Состояние связи</h4>'+
         '<div class="kv"><span>Сеть браузера</span><b data-net-online>'+(NET.online?'в сети':'нет сети')+'</b></div>'+
+        '<div class="kv"><span>Время МСК</span><b data-msknow>'+mskClock()+'</b></div>'+
         '<div class="kv"><span>Задержка ответа</span><b data-net-latency>'+(NET.latency?NET.latency+' мс':'—')+'</b></div>'+
         '<div class="kv"><span>Попытка подряд</span><b data-net-attempt>'+NET.attempt+'</b></div>'+
         '<div class="kv"><span>Автоповтор через</span><b data-net-next>—</b></div>'+
         '<div class="kv"><span>Последняя ошибка</span><b class="'+(NET.lastError?'bad':'ok')+'" data-net-error>'+esc(NET.lastError||'нет')+'</b></div>'+
-        '<div class="kv"><span>Синхронизация</span><b data-cloud-last>'+(cloud.lastSync?hhmm(cloud.lastSync):'—')+'</b></div>'+
+        '<div class="kv"><span>Синхронизация</span><b data-cloud-last>'+(cloud.lastSync?hhmm(cloud.lastSync)+' МСК':'—')+'</b></div>'+
         '<div class="kv"><span>Режим сети</span><b>'+(LITE?'экономный (мобильный)':'обычный')+'</b></div></div>'+
       '<div class="cl-card"><h4><em>❓</em>Почему связь иногда рвётся</h4>'+
         '<div class="why">'+
@@ -3246,7 +3275,7 @@ function cloudHTML(){
       '<div class="cl-actions"><button class="btn-primary btn-accent btn-sm" data-tv data-action="copy-sql">Скопировать SQL</button>'+
         '<button class="btn-ghost btn-sm" data-tv data-action="cloud-pull">Проверить снова</button></div>'+
       '<p class="hint">Выполните скрипт в Supabase → SQL Editor один раз. Музыка хранится в тех же строках — менять таблицу не нужно.</p></div>'+
-    '<div class="cl-card"><h4><em>📡</em>Журнал синхронизации</h4><div class="cl-log" id="cloudLog"></div></div></div>';
+    '<div class="cl-card"><h4><em>📡</em>Журнал синхронизации · время МСК</h4><div class="cl-log" id="cloudLog"></div></div></div>';
 }
 function updatePreview(){
   if(editing&&$('#previewSlot')){
@@ -3305,8 +3334,13 @@ function saveItem(){
   const e=editing;
   if(!e.title.trim()){toast('Укажите название','warn');return;}
   e.poster=normalizeUrl(e.poster);e.tag=normalizeUrl(e.tag);e.video=normalizeUrl(e.video);e.teaser=normalizeUrl(e.teaser);
+  e.release=toMskIso(e.release);e.releaseTentative=toMskIso(e.releaseTentative);
   stampAnnounce(e);
-  e.seasons.forEach(s=>s.episodes.forEach(ep=>{ep.video=normalizeUrl(ep.video);ep.teaser=normalizeUrl(ep.teaser);stampAnnounce(ep);}));
+  e.seasons.forEach(s=>s.episodes.forEach(ep=>{
+    ep.video=normalizeUrl(ep.video);ep.teaser=normalizeUrl(ep.teaser);
+    ep.release=toMskIso(ep.release);ep.releaseTentative=toMskIso(ep.releaseTentative);
+    stampAnnounce(ep);
+  }));
   if(e.type==='movie'){
     if(!e.video&&!e.teaser&&!e.release&&!e.releaseTentative&&!e.teaserOnly){toast('Добавьте видео, тизер или дату выхода','warn');return;}
   }else{
@@ -3752,17 +3786,19 @@ addEventListener('keydown',function(e){
 });
 addEventListener('mousemove',function(){if(!document.body.classList.contains('tv-mode'))document.body.classList.remove('kbd-nav');},{passive:true});
 
-/* ============ ТАЙМЕРЫ ============ */
+/* ============ ТАЙМЕРЫ (всё по МСК) ============ */
 setInterval(function(){
   if(document.hidden)return;
-  const y=$('#year');if(y&&y.textContent!==String(new Date().getFullYear()))y.textContent=new Date().getFullYear();
+  const y=$('#year'),yy=String(mskYear());if(y&&y.textContent!==yy)y.textContent=yy;
+  const clock=mskClock();
+  $$('[data-msknow]').forEach(function(el){if(el.textContent!==clock)el.textContent=clock;});
   if(premId)updatePrem();
   if(adminEl.classList.contains('open')&&adTab==='cloud')paintCloud();
   const nodes=$$('[data-cd]');
   if(!nodes.length)return;
   let refresh=false;
   nodes.forEach(function(el){
-    const iso=el.getAttribute('data-cd'),left=Date.parse(iso)-Date.now();
+    const iso=el.getAttribute('data-cd'),left=parseMsk(iso)-Date.now();
     if(left<=0){el.textContent='Уже доступно';el.removeAttribute('data-cd');refresh=true;}
     else el.textContent=cdText(left);
   });
@@ -3779,7 +3815,7 @@ setInterval(function(){
 
 /* ============ СТАРТ ============ */
 $('#pinPad').innerHTML=[1,2,3,4,5,6,7,8,9,'C',0,'⌫'].map(k=>'<button data-tv data-action="pin-key" data-k="'+k+'">'+k+'</button>').join('');
-$('#year').textContent=new Date().getFullYear();
+$('#year').textContent=mskYear();
 buildAgeNav();
 loadLocal();loadHist();
 renderCatalog();renderHero();renderHistory();renderMusic();
