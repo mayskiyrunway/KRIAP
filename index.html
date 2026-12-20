@@ -112,17 +112,13 @@ header.scrolled{background:rgba(8,9,14,.86);backdrop-filter:blur(22px) saturate(
 .island button{padding:9px 17px;border-radius:11px;font-size:13.5px;font-weight:600;color:var(--muted);white-space:nowrap;transition:all .3s var(--ease)}
 .island button:hover{color:#fff;background:rgba(255,255,255,.07)}
 .island button.on{background:linear-gradient(135deg,#fff,#ffe6d2);color:#12141d;box-shadow:0 4px 16px rgba(255,150,80,.32)}
-.search{margin-left:auto;display:flex;align-items:center;gap:10px;width:290px;min-width:130px;padding:9px 15px;border-radius:14px;
+.search{margin-left:auto;display:flex;align-items:center;gap:10px;width:300px;min-width:130px;padding:9px 15px;border-radius:14px;
   background:rgba(255,255,255,.08);border:1px solid transparent;transition:all .3s;position:relative;z-index:102}
 .search:focus-within{background:rgba(255,255,255,.14);border-color:rgba(255,106,0,.55);box-shadow:0 0 0 4px rgba(255,106,0,.12)}
 .search svg{width:18px;height:18px;color:var(--muted);flex-shrink:0;transition:color .3s}
 .search:focus-within svg{color:var(--orange-2)}
 .search input{background:none;border:none;outline:none;width:100%;font-size:14px}
 .search input::placeholder{color:var(--dim)}
-.gear{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:rgba(255,255,255,.07);border:1px solid var(--line);
-  color:var(--muted);transition:all .35s var(--ease);position:relative;z-index:102;flex-shrink:0}
-.gear:hover{color:var(--orange);border-color:rgba(255,106,0,.5);transform:rotate(45deg)}
-.gear svg{width:20px;height:20px}
 .mobile-nav{display:none;position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:96;gap:4px;padding:7px;border-radius:20px;
   background:rgba(18,21,30,.82);border:1px solid var(--line);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);box-shadow:0 14px 44px rgba(0,0,0,.65)}
 .mobile-nav button{padding:10px 17px;border-radius:14px;font-size:12.5px;font-weight:700;color:var(--muted);white-space:nowrap;transition:all .3s var(--ease)}
@@ -149,7 +145,7 @@ header.scrolled{background:rgba(8,9,14,.86);backdrop-filter:blur(22px) saturate(
 .hero-dots{position:absolute;right:44px;bottom:44px;display:flex;gap:9px;z-index:6}
 .hero-dots button{width:11px;height:11px;border-radius:50%;background:rgba(255,255,255,.32);transition:all .4s var(--ease)}
 .hero-dots button.on{background:#fff;width:30px;border-radius:6px;box-shadow:0 0 16px rgba(255,255,255,.6)}
-.hero-fallback{position:absolute;inset:0;overflow:hidden;
+.hero-studio{position:absolute;inset:0;overflow:hidden;
   background:radial-gradient(60% 60% at 20% 20%,rgba(255,106,0,.42),transparent 60%),
              radial-gradient(55% 55% at 82% 30%,rgba(47,107,255,.38),transparent 62%),
              radial-gradient(60% 60% at 60% 95%,rgba(255,45,155,.32),transparent 60%),
@@ -165,11 +161,15 @@ header.scrolled{background:rgba(8,9,14,.86);backdrop-filter:blur(22px) saturate(
 .filmstrip span:nth-child(2){animation-delay:.8s;margin-left:34px}
 .filmstrip span:nth-child(3){animation-delay:1.6s;margin-left:12px}
 @keyframes stripFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+.studio-badge{display:inline-flex;align-items:center;gap:10px;padding:8px 16px;border-radius:999px;margin-bottom:18px;
+  background:rgba(255,255,255,.07);border:1px solid var(--line2);backdrop-filter:blur(12px);font-size:12px;font-weight:700;letter-spacing:1.6px;color:#ffd9bd}
+.studio-badge i{width:8px;height:8px;border-radius:50%;background:var(--orange);box-shadow:0 0 12px var(--orange);font-style:normal;animation:pulse 2.2s infinite}
 
 /* ===================== КНОПКИ ===================== */
 .btn-primary{display:inline-flex;align-items:center;gap:10px;padding:15px 30px;border-radius:15px;font-weight:800;font-size:16px;color:#140b04;
   background:linear-gradient(135deg,#fff 0%,#ffd9b8 100%);box-shadow:0 10px 30px rgba(255,140,60,.28);transition:all .35s var(--ease)}
 .btn-primary:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 18px 44px rgba(255,140,60,.42)}
+.btn-primary[disabled]{opacity:.6;pointer-events:none}
 .btn-accent{background:linear-gradient(135deg,var(--orange),#ff3d7f);color:#fff;box-shadow:0 10px 30px rgba(255,106,0,.35)}
 .btn-accent:hover{box-shadow:0 18px 46px rgba(255,61,127,.45)}
 .btn-cool{background:linear-gradient(135deg,var(--blue),var(--cyan));color:#fff;box-shadow:0 10px 30px rgba(47,107,255,.35)}
@@ -182,7 +182,7 @@ header.scrolled{background:rgba(8,9,14,.86);backdrop-filter:blur(22px) saturate(
 .icon-btn.danger:hover{background:rgba(255,59,92,.22);border-color:rgba(255,59,92,.5);color:#ff8fa3}
 
 /* ===================== КОНТЕНТ ===================== */
-main{position:relative;z-index:4;padding:46px 34px 90px;background:linear-gradient(to bottom,rgba(6,7,11,.4),var(--bg) 22%)}
+main{position:relative;z-index:4;padding:52px 34px 90px;background:linear-gradient(to bottom,rgba(6,7,11,.4),var(--bg) 22%)}
 .page{display:none;flex-direction:column;gap:26px;animation:pageIn .55s var(--ease)}
 .page.on{display:flex}
 @keyframes pageIn{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
@@ -190,14 +190,6 @@ main{position:relative;z-index:4;padding:46px 34px 90px;background:linear-gradie
 .sec-head h2{font-family:'Unbounded',sans-serif;font-size:clamp(21px,2.6vw,31px);font-weight:700;letter-spacing:-.8px}
 .sec-head p{color:var(--muted);font-size:14px;margin-top:6px}
 .sec-count{padding:7px 15px;border-radius:999px;background:rgba(255,106,0,.14);border:1px solid rgba(255,106,0,.34);color:var(--orange-2);font-size:12.5px;font-weight:700;white-space:nowrap}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.stat{padding:18px 20px;border-radius:var(--r-lg);background:linear-gradient(150deg,var(--surface),rgba(17,20,29,.4));border:1px solid var(--line);position:relative;overflow:hidden}
-.stat::after{content:'';position:absolute;right:-30px;top:-30px;width:110px;height:110px;border-radius:50%;background:var(--sc,var(--orange));opacity:.16;filter:blur(18px)}
-.stat b{display:block;font-family:'Unbounded',sans-serif;font-size:29px;font-weight:900;line-height:1.1;color:var(--sc,var(--orange))}
-.stat span{font-size:12.5px;color:var(--muted);letter-spacing:.5px}
-.stat.action{display:flex;flex-direction:column;justify-content:center;gap:6px;text-align:left;transition:all .35s var(--ease);cursor:pointer}
-.stat.action:hover{transform:translateY(-4px);border-color:rgba(255,106,0,.45)}
-.stat.action b{font-size:17px;font-family:'Inter';font-weight:800;color:var(--text)}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
 .list{display:flex;flex-direction:column;gap:20px}
 .card{position:relative;border-radius:var(--r-xl);overflow:hidden;border:1px solid var(--line);cursor:pointer;
@@ -246,23 +238,25 @@ body.season-spring .card-inner,body.season-autumn .card-inner{padding-bottom:36p
 .card.row .card-title{font-size:30px}
 .card.row .card-desc{-webkit-line-clamp:3;font-size:14.5px}
 .card.row .poster .ph{font-size:44px}
-.empty{padding:60px 30px;border-radius:var(--r-xl);border:1px dashed var(--line2);text-align:center;background:linear-gradient(160deg,rgba(255,255,255,.035),rgba(255,255,255,.01))}
-.empty svg{width:78px;height:78px;margin:0 auto 20px;color:var(--orange);opacity:.85}
-.empty h3{font-family:'Unbounded',sans-serif;font-size:22px;font-weight:700;margin-bottom:10px}
-.empty p{color:var(--muted);max-width:460px;margin:0 auto 24px;font-size:14.5px}
+
+/* Пустой каталог */
+.empty{position:relative;overflow:hidden;padding:78px 30px;border-radius:var(--r-xl);border:1px dashed var(--line2);text-align:center;
+  background:linear-gradient(160deg,rgba(255,255,255,.04),rgba(255,255,255,.01))}
+.empty::before{content:'';position:absolute;left:50%;top:-140px;width:420px;height:420px;transform:translateX(-50%);border-radius:50%;
+  background:radial-gradient(circle,rgba(255,106,0,.18),transparent 65%);filter:blur(12px);animation:breathe 7s ease-in-out infinite}
+@keyframes breathe{0%,100%{opacity:.55;transform:translateX(-50%) scale(1)}50%{opacity:1;transform:translateX(-50%) scale(1.12)}}
+.empty svg{position:relative;width:82px;height:82px;margin:0 auto 22px;color:var(--orange);opacity:.9;animation:tilt 6s ease-in-out infinite}
+@keyframes tilt{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+.empty h3{position:relative;font-family:'Unbounded',sans-serif;font-size:clamp(20px,2.6vw,27px);font-weight:700;letter-spacing:-.6px}
+.empty .rule{position:relative;width:120px;height:3px;margin:20px auto 0;border-radius:3px;background:linear-gradient(90deg,transparent,var(--orange),var(--magenta),transparent);opacity:.85}
 .noresult{display:none;padding:34px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:var(--r-lg)}
 .noresult.on{display:block}
+
 footer{position:relative;z-index:4;padding:38px 34px 46px;text-align:center;border-top:1px solid var(--line);background:rgba(6,7,11,.7);display:flex;flex-direction:column;gap:12px;align-items:center}
 footer .brand{font-family:'Unbounded',sans-serif;font-weight:700;color:#fff}
 footer .fine{color:var(--dim);font-size:13px}
-.foot-chips{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
 .dev-chip{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.05);font-size:12.5px;color:var(--muted);transition:all .3s var(--ease)}
 .dev-chip:hover{border-color:rgba(255,106,0,.5);color:#fff}
-.dev-chip i{width:8px;height:8px;border-radius:50%;background:var(--dim);font-style:normal;flex-shrink:0}
-.dev-chip[data-s="online"] i{background:var(--ok);box-shadow:0 0 10px var(--ok);animation:pulse 2.4s infinite}
-.dev-chip[data-s="syncing"] i{background:var(--cyan);box-shadow:0 0 10px var(--cyan);animation:pulse .9s infinite}
-.dev-chip[data-s="setup"] i,.dev-chip[data-s="pending"] i{background:var(--warn);box-shadow:0 0 10px var(--warn)}
-.dev-chip[data-s="denied"] i,.dev-chip[data-s="offline"] i{background:var(--danger);box-shadow:0 0 10px var(--danger)}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
 
 /* ===================== ТВ-ФОКУС ===================== */
@@ -410,6 +404,9 @@ body.tv-mode .mobile-nav{display:none!important}
 .banner-prev .bp-tx{position:absolute;left:20px;bottom:18px;right:20px}
 .banner-prev .bp-tx b{font-family:'Unbounded';font-size:19px;font-weight:900;display:block;line-height:1.1}
 .banner-prev .bp-tx span{font-size:12.5px;color:#c3cadb}
+.ad-empty{padding:56px 26px;border-radius:22px;border:1px dashed var(--line2);text-align:center;background:rgba(255,255,255,.025)}
+.ad-empty h3{font-family:'Unbounded';font-size:18px;font-weight:700;margin-bottom:8px}
+.ad-empty p{color:var(--muted);font-size:14px}
 
 /* ===================== ОБЛАКО ===================== */
 .cloud-wrap{max-width:1100px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
@@ -442,12 +439,26 @@ body.tv-mode .mobile-nav{display:none!important}
 .cl-log .ok{color:#8ce7bb}.cl-log .warn{color:#ffd489}.cl-log .bad{color:#ff97ab}.cl-log .info{color:#9ad4ff}
 .badge-uid{display:inline-block;padding:4px 10px;border-radius:8px;background:rgba(139,92,246,.18);border:1px solid rgba(139,92,246,.45);color:#c9b6ff;font-size:11.5px;font-family:ui-monospace,monospace}
 
-/* ===================== PIN / ТОСТЫ ===================== */
-.pin{position:fixed;inset:0;z-index:9800;display:none;place-items:center;background:rgba(4,5,9,.9);backdrop-filter:blur(18px);padding:20px}
-.pin.open{display:grid;animation:fadeIn .3s var(--ease)}
-.pin-card{width:min(360px,100%);padding:30px;border-radius:26px;background:linear-gradient(160deg,var(--surface2),var(--surface));border:1px solid var(--line2);text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.7)}
-.pin-card h3{font-family:'Unbounded';font-size:19px;font-weight:700;margin-bottom:8px}
-.pin-card p{color:var(--muted);font-size:13px;margin-bottom:20px}
+/* ===================== КОД / ВХОД ===================== */
+.pin,.auth{position:fixed;inset:0;z-index:9800;display:none;place-items:center;background:rgba(4,5,9,.92);backdrop-filter:blur(20px);padding:20px}
+.pin.open,.auth.open{display:grid;animation:fadeIn .3s var(--ease)}
+.pin-card,.auth-card{width:min(390px,100%);padding:32px;border-radius:28px;position:relative;overflow:hidden;
+  background:linear-gradient(160deg,var(--surface2),var(--surface));border:1px solid var(--line2);text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.75);animation:popIn .5s var(--ease)}
+.pin-card::before,.auth-card::before{content:'';position:absolute;left:50%;top:-120px;width:320px;height:320px;transform:translateX(-50%);border-radius:50%;
+  background:radial-gradient(circle,rgba(255,106,0,.24),transparent 65%);pointer-events:none}
+.pin-card>*,.auth-card>*{position:relative}
+.pin-card h3,.auth-card h3{font-family:'Unbounded';font-size:19px;font-weight:700;margin-bottom:8px}
+.pin-card p,.auth-card p{color:var(--muted);font-size:13px;margin-bottom:20px}
+.auth-mark{display:inline-flex;align-items:center;gap:9px;padding:7px 15px;border-radius:999px;margin-bottom:16px;
+  background:rgba(255,106,0,.16);border:1px solid rgba(255,106,0,.45);font-family:'Unbounded';font-weight:900;font-size:12px;letter-spacing:2.4px;color:#ffb98a}
+.auth-card .field{text-align:left;margin-bottom:14px}
+.pass-wrap{position:relative;display:flex;align-items:center}
+.pass-wrap input{padding-right:52px!important}
+.pass-eye{position:absolute;right:8px;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-size:15px;color:var(--muted);transition:all .25s}
+.pass-eye:hover{background:rgba(255,255,255,.1);color:#fff}
+.auth-err{min-height:20px;font-size:12.5px;font-weight:600;color:#ff97ab;margin-bottom:12px;text-align:left}
+.auth-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.auth-card.bad{animation:shake .4s}
 .pin-dots{display:flex;gap:12px;justify-content:center;margin-bottom:22px}
 .pin-dots i{width:15px;height:15px;border-radius:50%;background:rgba(255,255,255,.16);border:1px solid var(--line2);transition:all .25s}
 .pin-dots i.f{background:var(--orange);box-shadow:0 0 14px rgba(255,106,0,.7);transform:scale(1.14)}
@@ -456,6 +467,9 @@ body.tv-mode .mobile-nav{display:none!important}
 .pin-pad button:hover{background:rgba(255,106,0,.22);border-color:rgba(255,106,0,.5)}
 .pin-card.bad{animation:shake .4s}
 @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-9px)}75%{transform:translateX(9px)}}
+.spin{width:16px;height:16px;border-radius:50%;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;animation:spin .7s linear infinite;display:inline-block}
+
+/* ===================== ТОСТЫ ===================== */
 #toasts{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:99000;display:flex;flex-direction:column;gap:10px;align-items:center;pointer-events:none;max-width:calc(100vw - 24px)}
 .toast{pointer-events:auto;display:flex;align-items:center;gap:14px;padding:14px 20px;border-radius:16px;font-size:14px;font-weight:600;
   background:rgba(20,23,33,.95);border:1px solid var(--line2);backdrop-filter:blur(18px);box-shadow:0 18px 50px rgba(0,0,0,.6);animation:toastIn .4s var(--ease)}
@@ -467,11 +481,11 @@ body.tv-mode .mobile-nav{display:none!important}
 
 /* ===================== АДАПТИВ ===================== */
 @media(max-width:1180px){.editor{grid-template-columns:1fr}.ed-side{position:static}.cloud-grid{grid-template-columns:1fr}}
-@media(max-width:1080px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:1080px){.grid{grid-template-columns:1fr}}
 @media(max-width:900px){
   header{padding:12px 18px;gap:12px}
   .island{display:none}.mobile-nav{display:flex}
-  main{padding:32px 18px 118px}
+  main{padding:34px 18px 118px}
   .logo-circle{width:48px;height:48px}
   .hero-content{left:22px;bottom:78px;max-width:calc(100% - 44px)}
   .hero-dots{right:22px;bottom:30px}.filmstrip{display:none}
@@ -484,13 +498,12 @@ body.tv-mode .mobile-nav{display:none!important}
   body.tv-mode .mobile-nav{display:none}
 }
 @media(max-width:700px){
-  .search{width:170px;padding:8px 12px}.gear{width:40px;height:40px}
+  .search{width:190px;padding:8px 12px}
   .hero{height:74vh;min-height:460px}.hero-title{letter-spacing:-1px}
   .card-inner{padding:18px;gap:16px}
   .poster{width:88px;height:88px;border-radius:18px;padding:7px}
   .card-title{font-size:18px}.card-desc{-webkit-line-clamp:2;font-size:12.5px}
   .card.row .poster{width:96px;height:96px}.card.row .card-title{font-size:19px}.card.row .card-inner{padding:18px}
-  .stats{grid-template-columns:repeat(2,1fr);gap:10px}.stat{padding:14px 16px}.stat b{font-size:23px}
   .grid2{grid-template-columns:1fr}
   .ep-edit{grid-template-columns:34px 1fr;gap:8px}.ep-edit .tools{grid-column:1/-1;justify-content:flex-end}
   .admin-body{padding:18px 14px 60px}.admin-head{padding:14px}
@@ -504,12 +517,12 @@ body.tv-mode .mobile-nav{display:none!important}
   .device-btn{min-width:140px;padding:18px 20px;font-size:15px}.device-art{width:130px;height:130px}
   footer{padding:28px 16px 40px}
   .cl-status{flex-direction:column;align-items:flex-start;gap:12px}
+  .empty{padding:58px 22px}
 }
 @media(max-width:430px){
   header{padding:9px 12px;gap:9px}.logo-circle{width:40px;height:40px}
-  .search{width:132px;padding:7px 10px;gap:7px}.search input{font-size:12.5px}.search svg{width:15px;height:15px}
-  .gear{width:36px;height:36px;border-radius:11px}.gear svg{width:17px;height:17px}
-  main{padding:24px 12px 116px}
+  .search{width:168px;padding:7px 10px;gap:7px}.search input{font-size:12.5px}.search svg{width:15px;height:15px}
+  main{padding:26px 12px 116px}
   .hero{height:70vh;min-height:410px}.hero-content{left:14px;bottom:64px}
   .hero-desc{font-size:13px;margin-bottom:20px}
   .btn-primary{padding:13px 22px;font-size:14.5px}.btn-ghost{padding:12px 18px;font-size:13.5px}
@@ -517,6 +530,7 @@ body.tv-mode .mobile-nav{display:none!important}
   .card.row .poster{width:80px;height:80px}.watch{padding:9px 16px;font-size:12.5px}
   .mobile-nav{bottom:12px;padding:6px}.mobile-nav button{padding:9px 13px;font-size:11.5px}
   .sec-head h2{font-size:20px}
+  .pin-card,.auth-card{padding:24px 20px}
 }
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.06s!important}}
 </style>
@@ -579,9 +593,6 @@ body.tv-mode .mobile-nav{display:none!important}
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg>
     <input id="search" type="text" placeholder="Поиск…" data-tv autocomplete="off">
   </div>
-  <button class="gear" data-tv data-action="pin-open" aria-label="Панель управления">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.6 1.6 0 00.33 1.76l.06.06a2 2 0 11-2.83 2.83l-.06-.06A1.6 1.6 0 0015 19.4a1.6 1.6 0 00-1 1.47V21a2 2 0 11-4 0v-.09A1.6 1.6 0 009 19.4a1.6 1.6 0 00-1.76.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06A1.6 1.6 0 004.6 15a1.6 1.6 0 00-1.47-1H3a2 2 0 110-4h.09A1.6 1.6 0 004.6 9a1.6 1.6 0 00-.33-1.76l-.06-.06a2 2 0 112.83-2.83l.06.06A1.6 1.6 0 009 4.6a1.6 1.6 0 001-1.47V3a2 2 0 114 0v.09A1.6 1.6 0 0015 4.6a1.6 1.6 0 001.76-.33l.06-.06a2 2 0 112.83 2.83l-.06.06A1.6 1.6 0 0019.4 9a1.6 1.6 0 001.47 1H21a2 2 0 110 4h-.09a1.6 1.6 0 00-1.51 1z"/></svg>
-  </button>
 </header>
 
 <nav class="mobile-nav" id="mobNav">
@@ -599,7 +610,6 @@ body.tv-mode .mobile-nav{display:none!important}
 
 <main>
   <section class="page on" id="page-home">
-    <div class="stats" id="stats"></div>
     <div class="sec-head">
       <div><h2>Каталог КРИАП</h2><p>Фильмы и сериалы студии — всё в одном месте</p></div>
       <div class="sec-count" id="homeCount">0 тайтлов</div>
@@ -629,10 +639,7 @@ body.tv-mode .mobile-nav{display:none!important}
 
 <footer>
   <div><span class="brand">Криап-майская компания</span> — по созданию сериалов и фильмов! Хороших и интересных!</div>
-  <div class="foot-chips">
-    <button class="dev-chip" data-tv data-action="change-device" id="devChip">Устройство: —</button>
-    <button class="dev-chip" data-tv data-action="cloud-open" id="cloudChip" data-s="init"><i></i><span>Облако: подключение…</span></button>
-  </div>
+  <button class="dev-chip" data-tv data-action="change-device" id="devChip">Устройство: —</button>
   <div class="fine">© KRIAP <span id="year"></span></div>
 </footer>
 
@@ -674,13 +681,35 @@ body.tv-mode .mobile-nav{display:none!important}
 </div>
 <input type="file" id="importFile" accept="application/json" hidden>
 
+<!-- ШАГ 2: повторный код -->
 <div class="pin" id="pin">
   <div class="pin-card" id="pinCard">
-    <h3>Код доступа</h3>
-    <p>Введите 4 цифры, чтобы открыть панель</p>
+    <h3>Подтвердите код</h3>
+    <p>Введите код ещё раз, чтобы продолжить</p>
     <div class="pin-dots" id="pinDots"><i></i><i></i><i></i><i></i></div>
     <div class="pin-pad" id="pinPad"></div>
     <div style="margin-top:16px"><button class="btn-ghost btn-sm" data-tv data-action="pin-close">Отмена</button></div>
+  </div>
+</div>
+
+<!-- ШАГ 3: почта и пароль -->
+<div class="auth" id="auth">
+  <div class="auth-card" id="authCard">
+    <div class="auth-mark">КРИАП · ДОСТУП</div>
+    <h3>Вход администратора</h3>
+    <p>Почта и пароль, которые знаете только вы</p>
+    <div class="field"><label>Почта</label>
+      <input id="authEmail" type="email" data-tv placeholder="admin@kriap.ru" autocomplete="username" spellcheck="false"></div>
+    <div class="field"><label>Пароль</label>
+      <div class="pass-wrap">
+        <input id="authPass" type="password" data-tv placeholder="••••••••" autocomplete="current-password">
+        <button class="pass-eye" data-tv data-action="auth-eye" aria-label="Показать пароль">👁</button>
+      </div></div>
+    <div class="auth-err" id="authErr"></div>
+    <div class="auth-actions">
+      <button class="btn-primary btn-accent" id="authSubmit" data-tv data-action="auth-submit">Войти</button>
+      <button class="btn-ghost" data-tv data-action="auth-cancel">Отмена</button>
+    </div>
   </div>
 </div>
 
@@ -726,7 +755,7 @@ function normalizeUrl(input){
 }
 
 /* ============================================================
-   ЛОКАЛЬНОЕ ХРАНИЛИЩЕ
+   ЛОКАЛЬНАЯ КОПИЯ КАТАЛОГА
    ============================================================ */
 const KEY='kriap.catalog.v3',QKEY='kriap.queue.v1';
 let DB={items:[],banners:[]};
@@ -762,7 +791,7 @@ function toast(msg,kind='ok',action){
 }
 
 /* ============================================================
-   SUPABASE — ОБЛАЧНЫЙ КАТАЛОГ
+   SUPABASE
    ============================================================ */
 const SB_URL='https://otlyzhyyfovacyuguiel.supabase.co';
 const SB_KEY='sb_publishable_OChFBvpkbua05krx-2wa7A_KGhOxv3c';
@@ -782,20 +811,9 @@ const STATUS_TEXT={
   pending:['Есть несинхронизированное','Изменения сохранены локально и ждут отправки'],
   denied:['Нет прав на запись','Войдите как администратор или обновите политики'],
   offline:['Оффлайн-режим','Работаем на локальной копии каталога'],
-  local:['Локальный каталог','Облако недоступно, данные保存在 браузере']
+  local:['Локальный каталог','Облако недоступно, данные хранятся в браузере']
 };
-STATUS_TEXT.local[1]='Облако недоступно, данные хранятся в браузере';
-function setCloud(status,msg){
-  cloud.status=status;if(msg)cloud.msg=msg;
-  updateCloudChip();paintCloud();
-}
-function updateCloudChip(){
-  const chip=$('#cloudChip');if(!chip)return;
-  const map={init:'init',syncing:'syncing',online:'online',setup:'setup',pending:'pending',denied:'denied',offline:'offline',local:'offline'};
-  chip.dataset.s=map[cloud.status]||'init';
-  const short={init:'подключение…',syncing:'синхронизация…',online:'подключено',setup:'нужна настройка',pending:`очередь: ${cloud.pending.length}`,denied:'нет прав',offline:'оффлайн',local:'локально'}[cloud.status];
-  chip.querySelector('span').textContent='Облако: '+short;
-}
+function setCloud(status,msg){cloud.status=status;if(msg)cloud.msg=msg;paintCloud();}
 function paintCloud(){
   const box=$('[data-cloud-status]');
   if(box){
@@ -813,22 +831,27 @@ function paintCloud(){
 function withTimeout(promise,ms=14000){
   return Promise.race([promise,new Promise((_,rej)=>setTimeout(()=>rej(new Error('timeout')),ms))]);
 }
-async function initCloud(){
-  if(!window.supabase||!window.supabase.createClient){
-    setCloud('offline','Библиотека Supabase не загрузилась — работаем локально');clog('warn','Supabase SDK недоступен');return;
-  }
+function ensureClient(){
+  if(sbClient)return sbClient;
+  if(!window.supabase||!window.supabase.createClient)return null;
   try{
     sbClient=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
     sbClient.auth.onAuthStateChange((_e,session)=>{cloud.user=session?.user||null;paintCloud();});
+  }catch(e){sbClient=null;}
+  return sbClient;
+}
+async function initCloud(){
+  if(!ensureClient()){setCloud('offline','Библиотека Supabase не загрузилась — работаем локально');clog('warn','Supabase SDK недоступен');return;}
+  try{
     const {data}=await sbClient.auth.getSession();
     cloud.user=data?.session?.user||null;
     clog('info','Клиент Supabase инициализирован · '+SB_ID);
-  }catch(e){setCloud('offline','Не удалось создать клиент облака');clog('bad','Ошибка инициализации: '+e.message);return;}
+  }catch(e){clog('warn','Сессия не прочитана: '+e.message);}
   await pullCloud(true);
   subscribeRealtime();
 }
 async function pullCloud(initial=false){
-  if(!sbClient)return;
+  if(!ensureClient())return;
   setCloud('syncing','Загружаем каталог из облака…');
   try{
     const res=await withTimeout(sbClient.from(TABLE).select('*').order('position',{ascending:true}));
@@ -841,8 +864,7 @@ async function pullCloud(initial=false){
   }catch(err){
     const code=err?.code||'';
     if(code==='42P01'||/relation .* does not exist/i.test(err?.message||'')){
-      setCloud('setup','Таблица '+TABLE+' не создана — откройте вкладку «Облако» и выполните SQL');
-      clog('warn','Таблица не найдена (42P01)');
+      setCloud('setup','Таблица '+TABLE+' не создана — откройте вкладку «Облако» и выполните SQL');clog('warn','Таблица не найдена (42P01)');
     }else if(code==='42501'||/row-level security/i.test(err?.message||'')){
       setCloud('denied','Политики RLS запрещают чтение');clog('bad','Чтение запрещено RLS');
     }else{
@@ -853,30 +875,26 @@ async function pullCloud(initial=false){
 function applyRows(rows,initial){
   const items=rows.filter(r=>r.kind==='item').map(r=>normalizeItem({...r.payload,id:r.id}));
   const banners=rows.filter(r=>r.kind==='banner').map(r=>normalizeBanner({...r.payload,id:r.id}));
-  if(!rows.length&&(DB.items.length||DB.banners.length)){
-    clog('info','Облако пустое — переносим локальный каталог');
-    pushAll(true);return;
-  }
-  DB.items=items;DB.banners=banners;saveLocal();
-  renderCatalog();renderHero();
+  if(!rows.length&&(DB.items.length||DB.banners.length)){clog('info','Облако пустое — переносим локальный каталог');pushAll(true);return;}
+  DB.items=items;DB.banners=banners;saveLocal();renderCatalog();renderHero();
   if(!initial)toast('Каталог обновлён из облака','ok');
 }
-function rowOf(kind,obj,pos){return{id:obj.id,kind,payload:obj,position:pos||0,updated_at:new Date().toISOString()};}
+const rowOf=(kind,obj,pos)=>({id:obj.id,kind,payload:obj,position:pos||0,updated_at:new Date().toISOString()});
 function queueOp(op){
   cloud.pending=cloud.pending.filter(o=>!(o.id===op.id&&o.op==='upsert'&&op.op==='upsert'));
-  cloud.pending.push(op);saveQueue();updateCloudChip();paintCloud();flushQueue();
+  cloud.pending.push(op);saveQueue();paintCloud();flushQueue();
 }
 function writeError(err){
   const code=err?.code||'',msg=err?.message||'ошибка';
-  if(code==='42P01'){setCloud('setup','Таблица не создана — выполните SQL во вкладке «Облако»');}
+  if(code==='42P01')setCloud('setup','Таблица не создана — выполните SQL во вкладке «Облако»');
   else if(code==='42501'||/row-level security|permission denied/i.test(msg)){
-    setCloud('denied','Запись запрещена: войдите как администратор или включите открытые политики');
-    toast('Облако отклонило запись. Откройте вкладку «Облако».','danger',{label:'Открыть',fn:()=>{openAdmin();adTab='cloud';renderAdmin();}});
-  }else{setCloud('pending','Изменения в очереди — повторим при подключении');}
+    setCloud('denied','Запись запрещена политиками — проверьте вход и SQL-политики');
+    toast('Облако отклонило запись. Откройте вкладку «Облако».','danger',{label:'Открыть',fn:()=>{adTab='cloud';renderAdmin();}});
+  }else setCloud('pending','Изменения в очереди — повторим при подключении');
   clog('bad','Запись: '+msg);
 }
 async function flushQueue(){
-  if(flushing||!sbClient||!cloud.pending.length)return;
+  if(flushing||!ensureClient()||!cloud.pending.length)return;
   flushing=true;setCloud('syncing','Отправляем изменения…');
   while(cloud.pending.length){
     const op=cloud.pending[0];
@@ -891,17 +909,14 @@ async function flushQueue(){
   }
   flushing=false;
   if(!cloud.pending.length){cloud.lastSync=Date.now();setCloud('online','Все изменения в облаке');}
-  updateCloudChip();paintCloud();
+  paintCloud();
 }
 async function pushAll(silent=false){
-  if(!sbClient){toast('Облако не подключено','warn');return;}
+  if(!ensureClient()){toast('Облако не подключено','warn');return;}
   setCloud('syncing','Отправляем весь каталог…');
   try{
     const rows=[...DB.items.map((it,i)=>rowOf('item',it,i)),...DB.banners.map((b,i)=>rowOf('banner',b,i))];
-    if(rows.length){
-      const r=await withTimeout(sbClient.from(TABLE).upsert(rows,{onConflict:'id'}));
-      if(r.error)throw r.error;
-    }
+    if(rows.length){const r=await withTimeout(sbClient.from(TABLE).upsert(rows,{onConflict:'id'}));if(r.error)throw r.error;}
     const keep=new Set(rows.map(r=>r.id));
     const cur=await withTimeout(sbClient.from(TABLE).select('id'));
     if(cur.error)throw cur.error;
@@ -926,20 +941,6 @@ function subscribeRealtime(){
       }).subscribe(st=>{if(st==='SUBSCRIBED')clog('info','Realtime-подписка активна');});
   }catch(e){clog('warn','Realtime недоступен — обновление вручную');}
 }
-async function cloudLogin(){
-  if(!sbClient){toast('Облако не подключено','warn');return;}
-  const email=($('#clEmail')?.value||'').trim(),password=$('#clPass')?.value||'';
-  if(!email||!password){toast('Введите e-mail и пароль администратора','warn');return;}
-  setCloud('syncing','Входим в аккаунт…');
-  try{
-    const {data,error}=await sbClient.auth.signInWithPassword({email,password});
-    if(error)throw error;
-    cloud.user=data.user;
-    if(data.user?.id===ADMIN_UID){toast('Вы вошли как администратор КРИАП','ok');clog('ok','Вход администратора: '+email);}
-    else{toast('Вход выполнен, но это не админский аккаунт','warn');clog('warn','Вход под другим UID: '+data.user?.id);}
-    setCloud('online','Сессия активна');renderAdmin();flushQueue();
-  }catch(err){setCloud('denied','Не удалось войти: '+(err?.message||'ошибка'));toast('Ошибка входа: '+(err?.message||''),'danger');}
-}
 async function cloudLogout(){
   if(!sbClient)return;
   try{await sbClient.auth.signOut();}catch(e){}
@@ -951,7 +952,7 @@ create table if not exists public.${TABLE} (
   id text primary key,
   kind text not null check (kind in ('item','banner')),
   payload jsonb not null default '{}'::jsonb,
-  position integer not null default 0,
+  "position" integer not null default 0,
   updated_at timestamptz not null default now()
 );
 
@@ -974,7 +975,7 @@ create policy kriap_write on public.${TABLE}
   for all to anon, authenticated
   using (true) with check (true);`}
 
--- живые обновления каталога у всех зрителей (необязательно)
+-- живые обновления каталога у всех зрителей
 alter publication supabase_realtime add table public.${TABLE};`;
 }
 async function copyText(txt){
@@ -1071,7 +1072,7 @@ function applySearch(){
 }
 $('#search').addEventListener('input',e=>{
   query=e.target.value;
-  if(query.trim()==='1988'){e.target.value='';query='';openAdmin();return;}
+  if(query.trim()==='1988'){e.target.value='';query='';applySearch();startUnlock();return;}
   applySearch();
 });
 
@@ -1105,28 +1106,25 @@ function cardHTML(it,variant='grid',i=0,preview=false){
       </div>
     </div></article>`;
 }
-function emptyHTML(title,text){
+function emptyHTML(){
   return `<div class="empty">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round">
       <path d="M3 8.5h18V20a1.5 1.5 0 01-1.5 1.5h-15A1.5 1.5 0 013 20V8.5z"/>
-      <path d="M3 8.5L5 3l4 1.2L7 9.7M9 4.2l4 1.2-2 5.5M13 5.4l4 1.2-2 5.5M17 6.6l4 1.2-1.6 4.4"/></svg>
-    <h3>${esc(title)}</h3><p>${esc(text)}</p>
-    <button class="btn-primary btn-accent" data-tv data-action="pin-open">Открыть панель управления</button></div>`;
+      <path d="M3 8.5L5 3l4 1.2L7 9.7M9 4.2l4 1.2-2 5.5M13 5.4l4 1.2-2 5.5M17 6.6l4 1.2-1.6 4.4"/>
+      <path d="M8.6 14.4l6.2 3.1-6.2 3.1z" fill="currentColor" stroke="none" opacity=".55"/>
+    </svg>
+    <h3>Каталог пуст</h3>
+    <div class="rule"></div>
+  </div>`;
 }
 function renderCatalog(){
   const movies=DB.items.filter(i=>i.type==='movie'),series=DB.items.filter(i=>i.type==='series');
-  $('#homeGrid').innerHTML=DB.items.length?DB.items.map((it,i)=>cardHTML(it,'grid',i)).join(''):emptyHTML('Каталог пока пуст','Добавьте первый фильм или сериал в панели управления — карточка появится здесь и в облаке Supabase.');
-  $('#moviesList').innerHTML=movies.length?movies.map((it,i)=>cardHTML(it,'row',i)).join(''):emptyHTML('Фильмов ещё нет','Создайте карточку типа «Фильм», укажите ссылку на видео — длительность определится сама.');
-  $('#seriesList').innerHTML=series.length?series.map((it,i)=>cardHTML(it,'row',i)).join(''):emptyHTML('Сериалов ещё нет','Создайте сериал, добавьте сезоны и серии с собственными названиями.');
+  $('#homeGrid').innerHTML=DB.items.length?DB.items.map((it,i)=>cardHTML(it,'grid',i)).join(''):emptyHTML();
+  $('#moviesList').innerHTML=movies.length?movies.map((it,i)=>cardHTML(it,'row',i)).join(''):emptyHTML();
+  $('#seriesList').innerHTML=series.length?series.map((it,i)=>cardHTML(it,'row',i)).join(''):emptyHTML();
   $('#homeCount').textContent=`${DB.items.length} ${plural(DB.items.length,['тайтл','тайтла','тайтлов'])}`;
   $('#moviesCount').textContent=`${movies.length} ${plural(movies.length,['фильм','фильма','фильмов'])}`;
   $('#seriesCount').textContent=`${series.length} ${plural(series.length,['сериал','сериала','сериалов'])}`;
-  const eps=DB.items.reduce((a,i)=>a+epCount(i),0);
-  $('#stats').innerHTML=`
-    <div class="stat" style="--sc:var(--orange)"><b>${movies.length}</b><span>ФИЛЬМОВ</span></div>
-    <div class="stat" style="--sc:var(--cyan)"><b>${series.length}</b><span>СЕРИАЛОВ</span></div>
-    <div class="stat" style="--sc:var(--magenta)"><b>${eps}</b><span>СЕРИЙ</span></div>
-    <button class="stat action" data-tv data-action="pin-open" style="--sc:var(--acid)"><b>Панель управления ↗</b><span>СОЗДАТЬ КАРТОЧКУ</span></button>`;
   applySearch();revealCards();
 }
 let io=null;
@@ -1139,49 +1137,52 @@ function revealCards(){
 }
 
 /* ============================================================
-   HERO
+   HERO — карточка КРИАП всегда первая + баннеры
    ============================================================ */
 let slideIdx=0,slideTimer=null,slideLock=false;
-function fallbackSlide(){
-  return `<div class="hero-slide on">
-    <div class="hero-fallback"><span class="hero-orb a"></span><span class="hero-orb b"></span><span class="hero-orb c"></span>
+function studioSlide(on){
+  return `<div class="hero-slide ${on?'on':''}">
+    <div class="hero-studio"><span class="hero-orb a"></span><span class="hero-orb b"></span><span class="hero-orb c"></span>
       <div class="filmstrip"><span></span><span></span><span></span></div></div>
     <div class="hero-scrim"></div>
     <div class="hero-content">
-      <div class="hero-eyebrow">ВИРТУАЛЬНАЯ КИНОСТУДИЯ</div>
+      <div class="studio-badge"><i></i>СТУДИЯ КРИАП</div>
       <h1 class="hero-title">КРИАП</h1>
-      <p class="hero-desc">Фильмы и сериалы, которые рождаются здесь. Каталог хранится в облаке Supabase — добавьте первый тайтл, и он появится у всех зрителей.</p>
+      <p class="hero-desc">Фильмы и сериалы, которые рождаются здесь.</p>
       <div class="hero-actions">
-        <button class="btn-primary btn-accent" data-tv data-action="pin-open">Создать карточку</button>
         <button class="btn-ghost" data-tv data-action="scroll-cat">Открыть каталог</button>
-      </div></div></div>`;
+      </div>
+    </div></div>`;
+}
+function bannerSlide(b,on){
+  const it=getItem(b.itemId);
+  return `<div class="hero-slide ${on?'on':''}">
+    <div class="hero-bg" style="background-image:url('${esc(b.image)}')"></div><div class="hero-scrim"></div>
+    <div class="hero-content">
+      <div class="hero-eyebrow">${it?(it.type==='series'?'СЕРИАЛ КРИАП':'ФИЛЬМ КРИАП'):'КРИАП ПРЕМЬЕРА'}</div>
+      <h1 class="hero-title">${esc(b.title||'Без названия')}</h1>
+      <p class="hero-desc">${esc(b.subtitle||'')}</p>
+      <div class="hero-actions">
+        ${it?`<button class="btn-primary" data-tv data-action="play-item" data-id="${it.id}">Смотреть <span style="font-size:13px">▶</span></button>
+              <button class="btn-ghost" data-tv data-action="open-item" data-id="${it.id}">Подробнее</button>`
+            :`<button class="btn-ghost" data-tv data-action="scroll-cat">Открыть каталог</button>`}
+      </div>
+    </div></div>`;
 }
 function renderHero(){
-  const bs=DB.banners;
-  $('#heroSlider').innerHTML=bs.length?bs.map((b,i)=>{
-    const it=getItem(b.itemId);
-    return `<div class="hero-slide ${i===0?'on':''}">
-      <div class="hero-bg" style="background-image:url('${esc(b.image)}')"></div><div class="hero-scrim"></div>
-      <div class="hero-content">
-        <div class="hero-eyebrow">${it?(it.type==='series'?'СЕРИАЛ КРИАП':'ФИЛЬМ КРИАП'):'КРИАП ПРЕМЬЕРА'}</div>
-        <h1 class="hero-title">${esc(b.title||'Без названия')}</h1>
-        <p class="hero-desc">${esc(b.subtitle||'')}</p>
-        <div class="hero-actions">
-          ${it?`<button class="btn-primary" data-tv data-action="play-item" data-id="${it.id}">Смотреть <span style="font-size:13px">▶</span></button>
-                <button class="btn-ghost" data-tv data-action="open-item" data-id="${it.id}">Подробнее</button>`
-              :`<button class="btn-ghost" data-tv data-action="scroll-cat">Открыть каталог</button>`}
-        </div></div></div>`;
-  }).join(''):fallbackSlide();
-  const n=bs.length||1;
-  $('#heroDots').innerHTML=n>1?Array.from({length:n},(_,i)=>`<button class="${i===0?'on':''}" data-tv data-action="slide" data-i="${i}" aria-label="Слайд ${i+1}"></button>`).join(''):'';
+  const slides=[studioSlide(true),...DB.banners.map(b=>bannerSlide(b,false))];
+  $('#heroSlider').innerHTML=slides.join('');
+  $('#heroDots').innerHTML=slides.length>1?slides.map((_,i)=>`<button class="${i===0?'on':''}" data-tv data-action="slide" data-i="${i}" aria-label="Слайд ${i+1}"></button>`).join(''):'';
   slideIdx=0;restartSlider();
 }
 function goSlide(i){
   const sl=$$('#heroSlider .hero-slide'),dt=$$('#heroDots button');
-  if(sl.length<2||slideLock||i===slideIdx)return;
+  if(sl.length<2||slideLock)return;
+  const next=(i+sl.length)%sl.length;
+  if(next===slideIdx)return;
   slideLock=true;
   sl[slideIdx]?.classList.remove('on');dt[slideIdx]?.classList.remove('on');
-  slideIdx=(i+sl.length)%sl.length;
+  slideIdx=next;
   sl[slideIdx].classList.add('on');dt[slideIdx]?.classList.add('on');
   setTimeout(()=>slideLock=false,1100);
 }
@@ -1219,7 +1220,7 @@ function renderDetail(){
       <span class="ep-num">▶</span><span class="ep-main"><span class="ep-title">Смотреть фильм</span><span class="ep-sub">Полная версия</span></span>
       <span class="ep-time">${fmtTime(it.duration)}</span><span class="ep-play">▶</span></button></div>`;
   }else if(!it.seasons.length){
-    body=`<div class="noresult on">У сериала пока нет сезонов. Добавьте их в панели управления.</div>`;
+    body=`<div class="noresult on">У сериала пока нет сезонов.</div>`;
   }else{
     detailSeason=clamp(detailSeason,0,it.seasons.length-1);
     const s=it.seasons[detailSeason];
@@ -1318,9 +1319,16 @@ function playEp(id,s,e){
    АДМИН
    ============================================================ */
 const adminEl=$('#admin'),adminBody=$('#adminBody');
-let adTab='catalog',editing=null,editBanner=null;
-function openAdmin(){adminEl.classList.add('open');document.body.classList.add('admin-open');syncLock();$('#pin').classList.remove('open');renderAdmin();setTimeout(()=>focusFirst(),150);}
-function closeAdmin(){adminEl.classList.remove('open');document.body.classList.remove('admin-open');editing=null;editBanner=null;syncLock();setTimeout(()=>focusFirst(),120);}
+let adTab='catalog',editing=null,editBanner=null,adminUnlocked=false;
+function openAdmin(){
+  if(!adminUnlocked){startUnlock();return;}
+  adminEl.classList.add('open');document.body.classList.add('admin-open');syncLock();
+  renderAdmin();setTimeout(()=>focusFirst(),150);
+}
+function closeAdmin(){
+  adminEl.classList.remove('open');document.body.classList.remove('admin-open');
+  editing=null;editBanner=null;adminUnlocked=false;syncLock();setTimeout(()=>focusFirst(),120);
+}
 const newItem=()=>({id:'',type:'movie',title:'',age:'12+',color:'#ff6a00',poster:'',desc:'',video:'',duration:0,seasons:[]});
 function renderAdmin(){
   $$('.admin-tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===adTab));
@@ -1338,7 +1346,7 @@ function catalogAdminHTML(){
         <div class="ad-actions">
           <button class="icon-btn" data-tv data-action="edit-item" data-id="${it.id}" title="Изменить">✎</button>
           <button class="icon-btn danger" data-tv data-action="del-item" data-id="${it.id}" title="Удалить">🗑</button>
-        </div></div>`).join(''):`<div class="empty"><h3>Пока ни одной карточки</h3><p>Создайте фильм или сериал — он появится на сайте и в облаке.</p></div>`}</div>`;
+        </div></div>`).join(''):`<div class="ad-empty"><h3>Пока ни одной карточки</h3><p>Создайте фильм или сериал — он появится на сайте и в облаке.</p></div>`}</div>`;
 }
 const durBadge=(path,val)=>`<span class="dur-badge" data-durfor="${path}">${fmtTime(val)}</span>`;
 function movieFields(e){
@@ -1409,7 +1417,7 @@ function bannersAdminHTML(){
         <div class="ad-actions">
           <button class="icon-btn" data-tv data-action="edit-banner" data-id="${b.id}">✎</button>
           <button class="icon-btn danger" data-tv data-action="del-banner" data-id="${b.id}">🗑</button>
-        </div></div>`;}).join(''):`<div class="empty"><h3>Баннеров пока нет</h3><p>Добавьте фоновое изображение, название и мини-описание — баннер появится сверху на главной.</p></div>`}</div>`;
+        </div></div>`;}).join(''):`<div class="ad-empty"><h3>Баннеров пока нет</h3><p>Карточка КРИАП на главной остаётся всегда. Добавьте баннер — он встанет следующим слайдом.</p></div>`}</div>`;
 }
 function bannerEditorHTML(){
   const b=editBanner;
@@ -1429,7 +1437,7 @@ function bannerEditorHTML(){
         <button class="btn-ghost" data-tv data-action="cancel-edit">Отмена</button></div>
     </div>
     <aside class="ed-side"><div class="side-label">Предпросмотр баннера</div><div id="bannerPreview"></div>
-      <div class="hint">Баннеры листаются автоматически, их можно переключать точками и свайпом.</div></aside></div>`;
+      <div class="hint">Первым слайдом всегда идёт карточка КРИАП, дальше — ваши баннеры.</div></aside></div>`;
 }
 function cloudHTML(){
   const [t,s]=STATUS_TEXT[cloud.status]||STATUS_TEXT.init;
@@ -1455,16 +1463,11 @@ function cloudHTML(){
         <button class="btn-ghost btn-sm" data-tv data-action="copy-key" style="width:fit-content">Скопировать ключ</button>
       </div>
       <div class="cl-card">
-        <h4><em>🔐</em>Вход администратора</h4>
-        <div class="kv"><span>Сессия</span><span data-cloud-session>${cloud.user?`<b class="ok">${esc(cloud.user.email||'администратор')}</b>`:'<b class="warn">не выполнен</b>'}</span></div>
+        <h4><em>🔐</em>Сессия администратора</h4>
+        <div class="kv"><span>Вход</span><span data-cloud-session>${cloud.user?`<b class="ok">${esc(cloud.user.email||'администратор')}</b>`:'<b class="warn">не выполнен</b>'}</span></div>
         <div class="kv"><span>Совпадает с UID админа</span><b class="${isAdmin?'ok':'warn'}">${isAdmin?'да':'нет'}</b></div>
-        ${cloud.user?`
-          <p class="hint">Вы вошли в аккаунт Supabase. Запись каталога идёт от имени этой сессии.</p>
-          <button class="btn-ghost btn-sm" data-tv data-action="cloud-logout" style="width:fit-content">Выйти</button>`
-        :`<div class="field"><label>E-mail</label><input type="email" id="clEmail" data-tv placeholder="admin@kriap.ru" autocomplete="username"></div>
-          <div class="field"><label>Пароль</label><input type="password" id="clPass" data-tv placeholder="••••••••" autocomplete="current-password"></div>
-          <button class="btn-primary btn-accent btn-sm" data-tv data-action="cloud-login" style="width:fit-content">Войти как администратор</button>
-          <p class="hint">Нужно, если политики разрешают запись только админскому UID. Для открытой записи вход не требуется.</p>`}
+        <p class="hint">Панель открывается только после кода 1988, повторного кода и входа по почте с паролем. Запись в облако идёт от имени этой сессии.</p>
+        <button class="btn-ghost btn-sm" data-tv data-action="cloud-logout" style="width:fit-content">Выйти из аккаунта</button>
       </div>
     </div>
     <div class="cl-card">
@@ -1478,7 +1481,7 @@ function cloudHTML(){
         <button class="btn-primary btn-accent btn-sm" data-tv data-action="copy-sql">Скопировать SQL</button>
         <button class="btn-ghost btn-sm" data-tv data-action="cloud-check">Проверить снова</button>
       </div>
-      <p class="hint">Выполните скрипт в Supabase → SQL Editor один раз. «Открытая запись» позволяет сохранять карточки без входа, «Только админ» — лишь под UID ${esc(ADMIN_UID)}.</p>
+      <p class="hint">Выполните скрипт в Supabase → SQL Editor один раз. Режим «Только админ» разрешает запись лишь под UID ${esc(ADMIN_UID)}.</p>
     </div>
     <div class="cl-card">
       <h4><em>📡</em>Журнал синхронизации</h4>
@@ -1560,25 +1563,82 @@ function saveBanner(){
 }
 
 /* ============================================================
-   PIN
+   ДОСТУП: 1988 → код 1988 → почта и пароль
    ============================================================ */
 let pinVal='';
 $('#pinPad').innerHTML=[1,2,3,4,5,6,7,8,9,'C',0,'⌫'].map(k=>`<button data-tv data-action="pin-key" data-k="${k}">${k}</button>`).join('');
 function pinRender(){$$('#pinDots i').forEach((d,i)=>d.classList.toggle('f',i<pinVal.length));}
+function startUnlock(){
+  if(adminEl.classList.contains('open'))return;
+  pinVal='';pinRender();
+  $('#auth').classList.remove('open');
+  $('#pin').classList.add('open');syncLock();setTimeout(()=>focusFirst(),120);
+}
+function closePin(){$('#pin').classList.remove('open');pinVal='';pinRender();syncLock();setTimeout(()=>focusFirst(),120);}
 function pinPress(k){
   if(k==='C'){pinVal='';pinRender();return;}
   if(k==='⌫'){pinVal=pinVal.slice(0,-1);pinRender();return;}
   if(pinVal.length>=4)return;
   pinVal+=k;pinRender();
   if(pinVal.length===4){
-    if(pinVal==='1988'){pinVal='';pinRender();openAdmin();}
+    if(pinVal==='1988'){pinVal='';pinRender();$('#pin').classList.remove('open');openAuth();}
     else{$('#pinCard').classList.add('bad');setTimeout(()=>$('#pinCard').classList.remove('bad'),420);pinVal='';pinRender();toast('Неверный код','danger');}
   }
 }
-function openPin(){pinVal='';pinRender();$('#pin').classList.add('open');syncLock();setTimeout(()=>focusFirst(),120);}
-function closePin(){$('#pin').classList.remove('open');pinVal='';pinRender();syncLock();setTimeout(()=>focusFirst(),120);}
+function openAuth(){
+  $('#authErr').textContent='';
+  $('#authPass').value='';$('#authPass').type='password';
+  $('#authEmail').value=cloud.user?.email||'';
+  $('#auth').classList.add('open');syncLock();
+  setTimeout(()=>{focusFirst();const f=cloud.user?.email?$('#authPass'):$('#authEmail');f.focus({preventScroll:true});},140);
+}
+function closeAuth(){$('#auth').classList.remove('open');$('#authPass').value='';syncLock();setTimeout(()=>focusFirst(),120);}
+function authError(msg){
+  $('#authErr').textContent=msg;
+  $('#authCard').classList.add('bad');setTimeout(()=>$('#authCard').classList.remove('bad'),420);
+}
+function authLoading(on){
+  const b=$('#authSubmit');
+  b.disabled=on;
+  b.innerHTML=on?'<span class="spin"></span> Проверяем…':'Войти';
+}
+function ruAuthError(m){
+  const s=String(m||'');
+  if(/invalid login credentials/i.test(s))return'Неверная почта или пароль';
+  if(/email not confirmed/i.test(s))return'Почта не подтверждена в Supabase';
+  if(/rate limit|too many/i.test(s))return'Слишком много попыток. Подождите минуту';
+  if(/fetch|network|timeout|Failed to fetch/i.test(s))return'Нет связи с облаком. Проверьте интернет';
+  return'Не удалось войти: '+s;
+}
+async function submitAuth(){
+  const email=$('#authEmail').value.trim(),pass=$('#authPass').value;
+  if(!email||!pass){authError('Введите почту и пароль');return;}
+  if(!ensureClient()){authError('Облако недоступно — повторите попытку позже');return;}
+  authLoading(true);$('#authErr').textContent='';
+  try{
+    const {data,error}=await withTimeout(sbClient.auth.signInWithPassword({email,password:pass}),20000);
+    if(error)throw error;
+    cloud.user=data.user;
+    authLoading(false);
+    adminUnlocked=true;closeAuth();openAdmin();
+    clog('ok','Вход администратора: '+email);
+    toast('Доступ подтверждён','ok');
+    if(cloud.pending.length)flushQueue();
+  }catch(err){
+    authLoading(false);
+    const saved=cloud.user;
+    const netFail=/fetch|network|timeout|Failed to fetch/i.test(err?.message||'');
+    if(netFail&&saved&&String(saved.email||'').toLowerCase()===email.toLowerCase()){
+      adminUnlocked=true;closeAuth();openAdmin();
+      toast('Оффлайн-доступ по сохранённой сессии','warn');return;
+    }
+    authError(ruAuthError(err?.message));
+    clog('bad','Отказ во входе: '+(err?.message||''));
+  }
+}
 function syncLock(){
-  const lock=$('#sheet').classList.contains('open')||overlay.classList.contains('active')||adminEl.classList.contains('open')||$('#pin').classList.contains('open')||!$('#deviceModal').classList.contains('hidden');
+  const lock=$('#sheet').classList.contains('open')||overlay.classList.contains('active')||adminEl.classList.contains('open')
+    ||$('#pin').classList.contains('open')||$('#auth').classList.contains('open')||!$('#deviceModal').classList.contains('hidden');
   document.body.classList.toggle('locked',lock);
 }
 
@@ -1601,13 +1661,11 @@ document.addEventListener('click',e=>{
     case'close-detail':closeDetail();break;
     case'close-video':closeVideo();break;
     case'pip':togglePip();break;
-    case'pin-open':openPin();break;
     case'pin-close':closePin();break;
     case'pin-key':pinPress(t.dataset.k);break;
-    case'cloud-open':
-      if(adminEl.classList.contains('open')){adTab='cloud';renderAdmin();}
-      else{openPin();toast('Введите код доступа, чтобы открыть настройки облака','warn');}
-      break;
+    case'auth-submit':submitAuth();break;
+    case'auth-cancel':closeAuth();break;
+    case'auth-eye':{const p=$('#authPass');p.type=p.type==='password'?'text':'password';t.textContent=p.type==='password'?'👁':'🙈';break;}
     case'close-admin':closeAdmin();break;
     case'ad-tab':adTab=t.dataset.tab;editing=null;editBanner=null;renderAdmin();setTimeout(()=>focusFirst(),80);break;
     case'new-item':editing=newItem();renderAdmin();setTimeout(()=>focusFirst(),80);break;
@@ -1615,7 +1673,7 @@ document.addEventListener('click',e=>{
     case'del-item':{
       const i=DB.items.findIndex(x=>x.id===id);if(i<0)break;const copy=DB.items[i];
       DB.items=DB.items.filter(x=>x.id!==id);
-      const orphan=DB.banners.filter(b=>b.itemId===id);orphan.forEach(b=>{b.itemId='';queueOp({op:'upsert',id:b.id,label:'Баннер «'+b.title+'»',row:rowOf('banner',b,DB.banners.indexOf(b))});});
+      DB.banners.filter(b=>b.itemId===id).forEach(b=>{b.itemId='';queueOp({op:'upsert',id:b.id,label:'Баннер «'+b.title+'»',row:rowOf('banner',b,DB.banners.indexOf(b))});});
       saveLocal();renderCatalog();renderHero();renderAdmin();
       queueOp({op:'delete',id,label:copy.title});
       toast('Карточка удалена','warn',{label:'Отменить',fn:()=>{
@@ -1642,11 +1700,9 @@ document.addEventListener('click',e=>{
         queueOp({op:'upsert',id:copy.id,label:'Баннер «'+copy.title+'»',row:rowOf('banner',copy,i)});}});
       break;}
     case'save-banner':saveBanner();break;
-    case'cloud-check':pullCloud();break;
-    case'cloud-pull':pullCloud();break;
+    case'cloud-check':case'cloud-pull':pullCloud();break;
     case'cloud-push':pushAll();break;
     case'cloud-flush':if(!cloud.pending.length)toast('Очередь пуста — всё синхронизировано','ok');else flushQueue();break;
-    case'cloud-login':cloudLogin();break;
     case'cloud-logout':cloudLogout();break;
     case'sql-mode':sqlMode=t.dataset.m;renderAdmin();break;
     case'copy-sql':copyText(sqlScript(sqlMode));break;
@@ -1666,8 +1722,7 @@ $('#importFile').addEventListener('change',e=>{
       if(!p||!Array.isArray(p.items))throw 0;
       DB.items=p.items.map(normalizeItem);
       DB.banners=(Array.isArray(p.banners)?p.banners:[]).map(normalizeBanner);
-      saveLocal();renderCatalog();renderHero();renderAdmin();toast('Каталог импортирован','ok');
-      pushAll(true);
+      saveLocal();renderCatalog();renderHero();renderAdmin();toast('Каталог импортирован','ok');pushAll(true);
     }catch(err){toast('Файл повреждён или неверного формата','danger');}};
   r.readAsText(f);e.target.value='';
 });
@@ -1677,6 +1732,7 @@ $('#importFile').addEventListener('change',e=>{
    ============================================================ */
 function activeLayer(){
   if(!$('#deviceModal').classList.contains('hidden'))return $('#deviceModal');
+  if($('#auth').classList.contains('open'))return $('#auth');
   if($('#pin').classList.contains('open'))return $('#pin');
   if(adminEl.classList.contains('open'))return adminEl;
   if(overlay.classList.contains('active'))return overlay;
@@ -1704,7 +1760,6 @@ function setFocus(el){
     const r=el.getBoundingClientRect();
     if(r.top<110||r.bottom>innerHeight-90)el.scrollIntoView({block:'center',behavior:'smooth'});
   }
-  if(el.tagName==='INPUT'&&el.type==='text'&&document.body.classList.contains('tv-mode'))el.focus({preventScroll:true});
 }
 function focusFirst(){const l=focusables();if(l.length)setFocus(l[0]);}
 function moveFocus(dir){
@@ -1728,16 +1783,23 @@ function moveFocus(dir){
 }
 let codeBuf='',codeTimer=null;
 addEventListener('keydown',e=>{
-  const inField=/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName||'');
-  if(!inField&&/^[0-9]$/.test(e.key)){
+  const ae=document.activeElement;
+  const inField=/^(INPUT|TEXTAREA|SELECT)$/.test(ae?.tagName||'');
+  const pinOpen=$('#pin').classList.contains('open'),authOpen=$('#auth').classList.contains('open');
+
+  /* ШАГ 1 — код 1988 на клавиатуре */
+  if(!inField&&!pinOpen&&!authOpen&&!adminEl.classList.contains('open')&&/^[0-9]$/.test(e.key)){
     codeBuf=(codeBuf+e.key).slice(-4);clearTimeout(codeTimer);codeTimer=setTimeout(()=>codeBuf='',1600);
-    if(codeBuf==='1988'){codeBuf='';openAdmin();return;}
+    if(codeBuf==='1988'){codeBuf='';startUnlock();e.preventDefault();return;}
   }
-  if($('#pin').classList.contains('open')){
+  /* ШАГ 2 — повторный код */
+  if(pinOpen){
     if(/^[0-9]$/.test(e.key)){pinPress(e.key);e.preventDefault();return;}
     if(e.key==='Backspace'){pinPress('⌫');e.preventDefault();return;}
   }
-  if(e.key==='Enter'&&$('#admin').classList.contains('open')&&/^(INPUT|TEXTAREA)$/.test(document.activeElement?.tagName||'')&&document.activeElement.id==='clPass'){cloudLogin();e.preventDefault();return;}
+  /* ШАГ 3 — почта и пароль */
+  if(authOpen&&e.key==='Enter'&&/^(INPUT)$/.test(ae?.tagName||'')){submitAuth();e.preventDefault();return;}
+
   const dir={ArrowLeft:'left',ArrowRight:'right',ArrowUp:'up',ArrowDown:'down'}[e.key];
   if(dir){
     document.body.classList.add('kbd-nav');
@@ -1752,14 +1814,15 @@ addEventListener('keydown',e=>{
   }
   if(e.key==='Enter'){
     const cur=$('.tv-focus');
-    if(cur&&(!inField||document.activeElement!==cur)){cur.click();e.preventDefault();}
+    if(cur&&(!inField||ae!==cur)){cur.click();e.preventDefault();}
     return;
   }
   if(e.key===' '&&overlay.classList.contains('active')&&!inField){if(player)player.paused()?player.play():player.pause();e.preventDefault();return;}
   if(e.key==='Escape'||e.key==='Backspace'||e.key==='GoBack'||e.keyCode===10009){
     if(e.key==='Backspace'&&inField)return;
     if(!$('#deviceModal').classList.contains('hidden')&&localStorage.getItem('kriap.device')){$('#deviceModal').classList.add('hidden');syncLock();return;}
-    if($('#pin').classList.contains('open')){closePin();return;}
+    if(authOpen){closeAuth();return;}
+    if(pinOpen){closePin();return;}
     if(adminEl.classList.contains('open')){if(editing||editBanner){editing=null;editBanner=null;renderAdmin();setTimeout(focusFirst,60);}else closeAdmin();return;}
     if(overlay.classList.contains('active')){closeVideo();return;}
     if($('#sheet').classList.contains('open')){closeDetail();return;}
@@ -1771,7 +1834,7 @@ addEventListener('online',()=>{if(sbClient){clog('info','Сеть восстан
 /* ============================================================
    СТАРТ
    ============================================================ */
-renderCatalog();renderHero();syncLock();updateCloudChip();
+renderCatalog();renderHero();syncLock();
 setTimeout(()=>{revealCards();focusFirst();},300);
 initCloud();
 </script>
