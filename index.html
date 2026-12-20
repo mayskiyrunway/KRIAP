@@ -256,7 +256,7 @@ body:not([data-page="home"]) main{padding-top:136px}
 .hcard.done .hbar i{background:linear-gradient(90deg,var(--ok),#7cf0b6)}
 .hist-empty{padding:22px;text-align:center;color:var(--dim);font-size:13px;border:1px dashed rgba(255,255,255,.08);border-radius:14px}
 
-/* ---------- КАРТОЧКИ ФИЛЬМОВ (стиль сохранён) ---------- */
+/* ---------- КАРТОЧКИ ФИЛЬМОВ ---------- */
 .card{position:relative;border-radius:var(--r-xl);overflow:hidden;border:1px solid var(--line);cursor:pointer;
   background:
     radial-gradient(90% 80% at 12% 8%, var(--accent-soft), transparent 62%),
@@ -447,7 +447,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border:none;border-ra
 .lyrics.empty-l{color:var(--dim);font-size:13.5px;line-height:1.6}
 .lyrics-head{font-size:11px;letter-spacing:1.6px;text-transform:uppercase;color:var(--dim);font-weight:800;margin-bottom:12px}
 
-/* ---------- ТЕКСТ ПЕСНИ · полный экран ---------- */
+/* ---------- ТЕКСТ ПЕСНИ ---------- */
 .lyr{position:fixed;inset:0;z-index:9400;display:none;background:#05060b}
 .lyr.open{display:block;animation:fadeIn .35s var(--ease)}
 .lyr-bg{position:fixed;inset:0;background-size:cover;background-position:center;filter:blur(60px) saturate(160%);opacity:.3;transform:scale(1.3)}
@@ -478,7 +478,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border:none;border-ra
 .lyr-foot .mpc.big{width:56px;height:56px}
 .lyr-foot .mpc.big svg{width:22px;height:22px}
 
-/* ---------- ДОК (перетаскиваемый) ---------- */
+/* ---------- ДОК ---------- */
 .dock{position:fixed;left:22px;bottom:20px;z-index:97;display:none;align-items:center;gap:12px;padding:10px 14px 10px 10px;border-radius:20px;width:min(420px,calc(100vw - 44px));
   background:rgba(16,19,28,.9);border:1px solid var(--line2);backdrop-filter:blur(22px);box-shadow:0 20px 50px rgba(0,0,0,.6);animation:toastIn .4s var(--ease);touch-action:none}
 .dock.on{display:flex}
@@ -610,7 +610,7 @@ body.tv-mode .mobile-nav{display:none!important}
 .mini-badge.teaser{background:rgba(139,92,246,.18);color:#c9b6ff;border:1px solid rgba(139,92,246,.4)}
 .dt-tracks{margin-top:26px}
 
-/* ---------- ПРЕМЬЕРА · ЧАСЫ ---------- */
+/* ---------- ПРЕМЬЕРА · НАСТОЯЩИЕ ЧАСЫ ---------- */
 .prem{position:fixed;inset:0;z-index:9200;display:none;place-items:center;padding:24px;overflow-y:auto;background:#04050a}
 .prem.open{display:grid;animation:fadeIn .4s var(--ease)}
 .prem-bg{position:fixed;inset:0;background-size:cover;background-position:center;filter:blur(46px) saturate(140%);opacity:.28;transform:scale(1.2)}
@@ -630,16 +630,14 @@ body.tv-mode .mobile-nav{display:none!important}
 .prem-badge i{width:8px;height:8px;border-radius:50%;background:currentColor;box-shadow:0 0 12px currentColor;font-style:normal;animation:pulse 1.8s infinite}
 .prem-title{font-family:'Unbounded','Inter Variable',sans-serif;font-size:clamp(24px,4.6vw,42px);font-weight:900;letter-spacing:-1.4px;line-height:1.06;margin-bottom:6px}
 .prem-sub{font-size:13px;color:var(--muted);margin-bottom:22px;font-weight:600}
-.prem-ring{position:relative;width:min(370px,86vw);aspect-ratio:1;margin:0 auto 26px}
-.prem-cover{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:58%;aspect-ratio:1;border-radius:50%;overflow:hidden;
-  background:#0c0e15;border:1px solid var(--line2);box-shadow:0 30px 80px rgba(0,0,0,.75),inset 0 0 60px rgba(0,0,0,.55)}
+.prem-ring{position:relative;width:min(370px,86vw);aspect-ratio:1;margin:0 auto 22px}
+.prem-cover{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:48%;aspect-ratio:1;border-radius:50%;overflow:hidden;
+  background:#0c0e15;border:1px solid var(--line2);box-shadow:0 26px 70px rgba(0,0,0,.8),inset 0 0 50px rgba(0,0,0,.5)}
 .prem-cover img{width:100%;height:100%;object-fit:cover}
-.prem-cover .ph{position:absolute;inset:0;display:none;place-items:center;font-family:'Unbounded','Inter Variable',sans-serif;font-weight:900;font-size:48px;color:#fff}
+.prem-cover .ph{position:absolute;inset:0;display:none;place-items:center;font-family:'Unbounded','Inter Variable',sans-serif;font-weight:900;font-size:42px;color:#fff}
 .prem-cover.no-img img{display:none}.prem-cover.no-img .ph{display:grid}
-.prem-cover .glow{position:absolute;inset:0;background:radial-gradient(65% 65% at 50% 118%,rgba(255,106,0,.32),transparent 62%),radial-gradient(50% 50% at 50% -18%,rgba(0,0,0,.55),transparent 60%)}
+.prem-cover .glow{position:absolute;inset:0;background:radial-gradient(65% 65% at 50% 118%,rgba(255,106,0,.3),transparent 62%),radial-gradient(55% 55% at 50% -20%,rgba(0,0,0,.6),transparent 62%)}
 .prem-clock{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
-.prem-clock .hand{transition:transform .5s var(--ease)}
-.prem-clock .hand.sec{transition:none}
 .prem-count{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:18px}
 .prem-unit{min-width:80px;padding:12px 10px;border-radius:18px;background:rgba(255,255,255,.05);border:1px solid var(--line);position:relative;overflow:hidden}
 .prem-unit::after{content:'';position:absolute;left:0;right:0;top:0;height:2px;background:var(--uc,var(--orange));opacity:.9}
@@ -651,8 +649,9 @@ body.tv-mode .mobile-nav{display:none!important}
 .prem-note{font-size:12.5px;color:var(--dim);margin-bottom:22px;max-width:470px;margin-left:auto;margin-right:auto;line-height:1.5}
 .prem-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
 .prem-live{font-family:'Unbounded','Inter Variable',sans-serif;font-size:26px;font-weight:900;color:#8ce7bb;margin-bottom:18px}
-.prem-legend{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;font-size:11px;color:var(--dim);margin-bottom:16px;font-weight:700;letter-spacing:.6px}
-.prem-legend i{display:inline-block;width:16px;height:3px;border-radius:3px;margin-right:6px;vertical-align:middle}
+.prem-legend{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;font-size:11px;color:var(--dim);margin-bottom:16px;font-weight:700;letter-spacing:.5px}
+.prem-legend span{display:inline-flex;align-items:center;gap:7px}
+.prem-legend svg{width:14px;height:14px;flex-shrink:0}
 
 /* ---------- ВИДЕО ---------- */
 .video-overlay{position:fixed;inset:0;background:#000;z-index:9500;display:none;overflow:hidden}
@@ -907,7 +906,6 @@ footer .fine{color:var(--dim);font-size:12.5px;letter-spacing:.6px}
   .hist-tabs{margin-left:0}
   .dt-sticky{padding:10px 76px 10px 16px}
   .mp-wrap{padding:78px 16px 60px}
-  /* экономим GPU на мобильных */
   .card,.mcard,.hist,.dt-hero,.mp-side,.cl-card,.admin,.music-intro,.empty{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
   body::before{animation:none}
   .hero-orb{animation:none}
@@ -918,7 +916,6 @@ footer .fine{color:var(--dim);font-size:12.5px;letter-spacing:.6px}
   .hero{height:76vh;min-height:520px}.hero-title{letter-spacing:-1px}
   .hero-content{bottom:86px}
   .hero-actions .btn-ghost{padding:12px 18px;font-size:13.5px}
-  /* карточки: постер слева, текст на всю ширину, тег — маленький бейдж */
   .card-inner{padding:16px;gap:14px;align-items:flex-start}
   .poster{width:84px;height:84px;border-radius:18px;padding:7px}
   .card-title{font-size:17.5px;line-height:1.2}
@@ -1450,7 +1447,7 @@ const KEY='kriap.catalog.v7', QKEY='kriap.queue.v2', HKEY='kriap.history.v1', MK
 let DB={items:[],banners:[],tracks:[]};
 let HIST={}, histTab='continue';
 let page='home', query='', ageFilter='12+', musicFilter='all';
-let detailId=null, detailSeason=0, premId=null, premRel=null;
+let detailId=null, detailSeason=0, premId=null, premRel=null, premRaf=null;
 let player=null, pCounter=0, pipOn=false, userClosed=false, chromeTimer=null;
 let track={key:null,meta:null,last:0};
 let adTab='catalog', editing=null, editBanner=null, editTrack=null, adminUnlocked=false;
@@ -1741,7 +1738,7 @@ async function pullCloud(initial){
       cloud.lastSync=Date.now();NET.fails=0;NET.attempt=0;NET.lastError='';
       setCloud(cloud.pending.length?'pending':'online',cloud.pending.length?'Часть изменений ещё в очереди':'Каталог загружен из облака');
       clog('ok','Загружено записей: '+rows.length+' · '+NET.latency+' мс');
-      if(NET.wasDown){NET.wasDown=false;toast('Связь с облаком восстановлена','ok');}
+      if(NET.wasDown){NET.wasDown=false;}
       ok=true;
       if(cloud.pending.length&&adminUnlocked)flushQueue();
       break;
@@ -1778,7 +1775,6 @@ function applyRows(rows,initial){
   DB.tracks=itemRows.filter(r=>r.payload&&r.payload.__k==='track').map(r=>normalizeTrack(Object.assign({},r.payload,{id:r.id})));
   DB.banners=clean.filter(r=>r.kind==='banner').map(r=>normalizeBanner(Object.assign({},r.payload,{id:r.id})));
   saveLocal();renderCatalog();renderHero();renderHistory();renderMusic();renderAge();
-  if(!initial)toast('Каталог обновлён из облака','ok');
 }
 const rowOf=(kind,obj,pos)=>({id:obj.id,kind:kind,payload:obj,position:pos||0,updated_at:new Date().toISOString()});
 const trackRow=(t,pos)=>rowOf('item',Object.assign({__k:'track'},t),pos);
@@ -2303,8 +2299,55 @@ function renderDetail(){
   revealCards();
 }
 
-/* ============ ПРЕМЬЕРА · ЧАСЫ ОБЛОЖКИ ============ */
-const RING_R=146, RING_C=2*Math.PI*RING_R;
+/* ============================================================
+   ПРЕМЬЕРА · НАСТОЯЩИЕ СТРЕЛОЧНЫЕ ЧАСЫ (по часовой стрелке)
+   ============================================================ */
+const RING_R=152, RING_C=2*Math.PI*RING_R;
+function clockSVG(tent){
+  let ticks='',nums='';
+  for(let i=0;i<60;i++){
+    const major=i%5===0;
+    ticks+='<line x1="160" y1="'+(major?12:14.5)+'" x2="160" y2="'+(major?22:19)+'" stroke="rgba(255,255,255,'+(major?.55:.22)+')" stroke-width="'+(major?2.6:1.2)+'" stroke-linecap="round" transform="rotate('+(i*6)+' 160 160)"/>';
+  }
+  for(let n=1;n<=12;n++){
+    const a=(n*30-90)*Math.PI/180, R=126;
+    const x=(160+Math.cos(a)*R).toFixed(1), y=(160+Math.sin(a)*R).toFixed(1);
+    const major=n%3===0;
+    nums+='<text x="'+x+'" y="'+y+'" text-anchor="middle" dominant-baseline="central" font-family="Inter Variable, Inter, sans-serif" font-size="'+(major?18:13)+'" font-weight="'+(major?800:600)+'" fill="rgba(255,255,255,'+(major?.9:.5)+')">'+n+'</text>';
+  }
+  return '<svg class="prem-clock" viewBox="0 0 320 320" aria-hidden="true">'+
+    '<defs>'+
+      '<linearGradient id="premGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="'+(tent?'#8b5cf6':'#ff6a00')+'"/><stop offset="55%" stop-color="#ff2d9b"/><stop offset="100%" stop-color="'+(tent?'#35a7ff':'#ffb020')+'"/></linearGradient>'+
+      '<linearGradient id="hHour" x1="0" y1="1" x2="0" y2="0"><stop offset="0%" stop-color="#ff6a00"/><stop offset="100%" stop-color="#ffd489"/></linearGradient>'+
+      '<linearGradient id="hMin" x1="0" y1="1" x2="0" y2="0"><stop offset="0%" stop-color="#2f6bff"/><stop offset="100%" stop-color="#9ad4ff"/></linearGradient>'+
+      '<linearGradient id="hSec" x1="0" y1="1" x2="0" y2="0"><stop offset="0%" stop-color="#ff2d9b"/><stop offset="100%" stop-color="#ff9a3c"/></linearGradient>'+
+      '<filter id="handShadow" x="-60%" y="-60%" width="220%" height="220%"><feDropShadow dx="0" dy="2" stdDeviation="3.6" flood-color="#000" flood-opacity=".85"/></filter>'+
+    '</defs>'+
+    '<circle cx="160" cy="160" r="141" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="1"/>'+
+    '<g>'+ticks+'</g>'+
+    '<g>'+nums+'</g>'+
+    '<circle id="premArc" cx="160" cy="160" r="'+RING_R+'" fill="none" stroke="url(#premGrad)" stroke-width="6" stroke-linecap="round"'+
+      ' stroke-dasharray="'+RING_C+'" stroke-dashoffset="'+RING_C+'" transform="rotate(-90 160 160)"'+
+      ' style="filter:drop-shadow(0 0 10px rgba(255,106,0,.5));transition:stroke-dashoffset .9s cubic-bezier(.2,.8,.2,1)"/>'+
+    '<g id="premHands" filter="url(#handShadow)">'+
+      /* часовая — широкая стрелка с наконечником */
+      '<g id="premHour">'+
+        '<path d="M160 68 L168.5 92 L163.4 92 L163.4 176 L156.6 176 L156.6 92 L151.5 92 Z" fill="url(#hHour)" stroke="rgba(0,0,0,.35)" stroke-width="0.8" stroke-linejoin="round"/>'+
+      '</g>'+
+      /* минутная — длиннее и тоньше */
+      '<g id="premMin">'+
+        '<path d="M160 50 L166.6 74 L162.4 74 L162.4 182 L157.6 182 L157.6 74 L153.4 74 Z" fill="url(#hMin)" stroke="rgba(0,0,0,.35)" stroke-width="0.8" stroke-linejoin="round"/>'+
+      '</g>'+
+      /* секундная — тонкая игла с противовесом */
+      '<g id="premSec">'+
+        '<path d="M160 38 L163.4 56 L161.1 56 L161.1 190 L158.9 190 L158.9 56 L156.6 56 Z" fill="url(#hSec)"/>'+
+        '<circle cx="160" cy="188" r="6.2" fill="#ff2d9b"/>'+
+      '</g>'+
+    '</g>'+
+    '<circle cx="160" cy="160" r="9.5" fill="#0b0d14" stroke="rgba(255,255,255,.6)" stroke-width="2"/>'+
+    '<circle cx="160" cy="160" r="3.2" fill="#fff"/>'+
+  '</svg>';
+}
 function openPremiere(id){
   const it=getItem(id);if(!it)return;
   const soon=soonInfo(it)||upcoming(it);
@@ -2312,11 +2355,6 @@ function openPremiere(id){
   premId=id;premRel=soon;
   premBg.style.backgroundImage=it.poster?"url('"+esc(it.poster)+"')":'none';
   const tent=soon.tent;
-  let ticks='';
-  for(let i=0;i<60;i++){
-    const big=i%5===0;
-    ticks+='<line x1="160" y1="'+(big?2:4)+'" x2="160" y2="'+(big?11:9)+'" stroke="rgba(255,255,255,'+(big?.38:.16)+')" stroke-width="'+(big?2.4:1.4)+'" stroke-linecap="round" transform="rotate('+(i*6)+' 160 160)"/>';
-  }
   premInner.innerHTML=
     '<div class="prem-badge'+(tent?' tent':'')+'"><i></i>'+(tent?'ПРЕДВАРИТЕЛЬНЫЙ ВЫХОД':'ПРЕМЬЕРА')+'</div>'+
     '<h2 class="prem-title">'+esc(it.title)+'</h2>'+
@@ -2325,52 +2363,56 @@ function openPremiere(id){
       '<div class="prem-cover '+(it.poster?'':'no-img')+'" style="background:linear-gradient(140deg,'+esc(it.color)+','+shade(it.color,-60)+')">'+
         (it.poster?'<img src="'+esc(it.poster)+'" alt="" decoding="async" onerror="this.parentNode.classList.add(\'no-img\')">':'')+
         '<span class="ph">'+esc(initials(it.title))+'</span><span class="glow"></span></div>'+
-      '<svg class="prem-clock" viewBox="0 0 320 320" aria-hidden="true">'+
-        '<defs>'+
-          '<linearGradient id="premGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="'+(tent?'#8b5cf6':'#ff6a00')+'"/><stop offset="55%" stop-color="#ff2d9b"/><stop offset="100%" stop-color="'+(tent?'#35a7ff':'#ffb020')+'"/></linearGradient>'+
-          '<linearGradient id="hHour" x1="0" y1="1" x2="0" y2="0"><stop offset="0%" stop-color="#ff6a00"/><stop offset="100%" stop-color="#ffb020"/></linearGradient>'+
-          '<linearGradient id="hMin" x1="0" y1="1" x2="0" y2="0"><stop offset="0%" stop-color="#2f6bff"/><stop offset="100%" stop-color="#35a7ff"/></linearGradient>'+
-          '<linearGradient id="hSec" x1="0" y1="1" x2="0" y2="0"><stop offset="0%" stop-color="#ff2d9b"/><stop offset="100%" stop-color="#ff9a3c"/></linearGradient>'+
-          '<filter id="handShadow" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="0" dy="2" stdDeviation="3.4" flood-color="#000" flood-opacity=".8"/></filter>'+
-        '</defs>'+
-        '<g>'+ticks+'</g>'+
-        '<circle id="premArc" cx="160" cy="160" r="'+RING_R+'" fill="none" stroke="url(#premGrad)" stroke-width="7" stroke-linecap="round"'+
-          ' stroke-dasharray="'+RING_C+'" stroke-dashoffset="'+RING_C+'" transform="rotate(-90 160 160)" style="filter:drop-shadow(0 0 10px rgba(255,106,0,.55));transition:stroke-dashoffset .9s cubic-bezier(.2,.8,.2,1)"/>'+
-        '<g id="premHands" filter="url(#handShadow)">'+
-          '<g id="premHour" class="hand"><line x1="160" y1="168" x2="160" y2="48" stroke="url(#hHour)" stroke-width="9" stroke-linecap="round"/><circle cx="160" cy="48" r="5.4" fill="#ffb020"/></g>'+
-          '<g id="premMin" class="hand"><line x1="160" y1="170" x2="160" y2="32" stroke="url(#hMin)" stroke-width="6" stroke-linecap="round"/><circle cx="160" cy="32" r="4.4" fill="#35a7ff"/></g>'+
-          '<g id="premSec" class="hand sec"><line x1="160" y1="182" x2="160" y2="22" stroke="url(#hSec)" stroke-width="2.8" stroke-linecap="round"/><circle cx="160" cy="22" r="3.6" fill="#ff2d9b"/></g>'+
-        '</g>'+
-        '<circle cx="160" cy="160" r="10" fill="#0ب0d14" stroke="rgba(255,255,255,.55)" stroke-width="2"/>'+
-        '<circle cx="160" cy="160" r="3.4" fill="#fff"/>'+
-      '</svg>'+
+      clockSVG(tent)+
     '</div>'+
     '<div class="prem-legend">'+
-      '<span><i style="background:linear-gradient(90deg,#ff6a00,#ffb020)"></i>часовая</span>'+
-      '<span><i style="background:linear-gradient(90deg,#2f6bff,#35a7ff)"></i>минутная</span>'+
-      '<span><i style="background:linear-gradient(90deg,#ff2d9b,#ff9a3c)"></i>секундная</span>'+
-      '<span><i style="background:linear-gradient(90deg,'+(tent?'#8b5cf6':'#ff6a00')+',#ff2d9b)"></i>дни · дуга</span>'+
+      '<span><svg viewBox="0 0 24 24"><path d="M12 3 L16 10 L13.6 10 L13.6 21 L10.4 21 L10.4 10 L8 10 Z" fill="#ffb020"/></svg>часовая</span>'+
+      '<span><svg viewBox="0 0 24 24"><path d="M12 2 L15.4 9 L13.2 9 L13.2 22 L10.8 22 L10.8 9 L8.6 9 Z" fill="#35a7ff"/></svg>минутная</span>'+
+      '<span><svg viewBox="0 0 24 24"><path d="M12 2 L14 8 L12.9 8 L12.9 20 L11.1 20 L11.1 8 L10 8 Z" fill="#ff2d9b"/><circle cx="12" cy="20" r="2.4" fill="#ff2d9b"/></svg>секундная</span>'+
     '</div>'+
     '<div class="prem-count" id="premCount">'+
       [['дней','var(--orange)'],['часов','#ffb020'],['минут','#35a7ff'],['секунд','#ff2d9b']].map(function(u,i){
         return '<div class="prem-unit'+(i===3?' sec':'')+'" style="--uc:'+u[1]+'"><b data-u="'+i+'">00</b><span>'+u[0]+'</span></div>';}).join('')+
     '</div>'+
     '<div class="prem-date">'+(tent?'Возможная дата: ':'Точно: ')+esc(fmtRelease(soon.iso,false))+'</div>'+
-    '<div class="prem-note">'+(tent?'Это предварительный выход — дата может измениться. Стрелки уже идут, а когда появится точная дата, часы обновятся автоматически.':'Как только стрелки дойдут до нуля, кнопка «Смотреть» станет активной.')+'</div>'+
+    '<div class="prem-note">'+(tent?'Это предварительный выход — дата может измениться. Стрелки идут по часовой стрелке, а когда появится точная дата, часы обновятся автоматически.':'Стрелки идут по часовой стрелке. Как только они дойдут до нуля, кнопка «Смотреть» станет активной.')+'</div>'+
     '<div class="prem-actions">'+
       (it.teaser?'<button class="btn-primary btn-violet" data-tv data-action="play-teaser" data-id="'+esc(it.id)+'">Смотреть тизер ▶</button>':'')+
       '<button class="btn-ghost" data-tv data-action="prem-detail" data-id="'+esc(it.id)+'">Подробнее'+(it.type==='series'?' о сериале':' о фильме')+'</button>'+
     '</div>';
   premEl.classList.add('open');document.body.classList.add('prem-open');syncLock();
-  updatePrem();setTimeout(focusFirst,140);
+  updatePrem();startPremClock();setTimeout(focusFirst,140);
 }
-function closePremiere(){premEl.classList.remove('open');document.body.classList.remove('prem-open');premId=null;premRel=null;syncLock();setTimeout(focusFirst,120);}
+function closePremiere(){
+  stopPremClock();
+  premEl.classList.remove('open');document.body.classList.remove('prem-open');premId=null;premRel=null;syncLock();setTimeout(focusFirst,120);
+}
+/* плавный ход стрелок строго ПО часовой стрелке */
+function startPremClock(){
+  stopPremClock();
+  function frame(){
+    premRaf=requestAnimationFrame(frame);
+    if(!premId||!premRel||document.hidden)return;
+    const left=Date.parse(premRel.iso)-Date.now();
+    if(left<=0)return;
+    const hH=$('#premHour'),hM=$('#premMin'),hS=$('#premSec');
+    if(!hH||!hM||!hS)return;
+    const secLeft=(left/1000)%60, minLeft=(left/60000)%60, hourLeft=(left/3600000)%12;
+    const secA=(60-secLeft)*6;          // 360/60
+    const minA=(60-minLeft)*6;
+    const hourA=(12-hourLeft)*30;       // 360/12
+    hS.setAttribute('transform','rotate('+secA.toFixed(3)+' 160 160)');
+    hM.setAttribute('transform','rotate('+minA.toFixed(3)+' 160 160)');
+    hH.setAttribute('transform','rotate('+hourA.toFixed(3)+' 160 160)');
+  }
+  frame();
+}
+function stopPremClock(){if(premRaf){cancelAnimationFrame(premRaf);premRaf=null;}}
 function updatePrem(){
   if(!premId||!premRel)return;
   const it=getItem(premId);if(!it){closePremiere();return;}
   const target=Date.parse(premRel.iso), left=target-Date.now();
   const arc=$('#premArc'), hands=$('#premHands');
-  const hH=$('#premHour'), hM=$('#premMin'), hS=$('#premSec');
   if(left<=0){
     const cnt=$('#premCount');
     if(cnt&&!cnt.dataset.done){
@@ -2378,6 +2420,7 @@ function updatePrem(){
       cnt.innerHTML='<div class="prem-live">Уже доступно</div>';
       const lg=$('.prem-legend',premInner);if(lg)lg.style.display='none';
       if(hands)hands.style.display='none';
+      stopPremClock();
       const act=$('.prem-actions',premInner);
       if(act)act.innerHTML='<button class="btn-primary btn-accent" data-tv data-action="play-item" data-id="'+esc(it.id)+'">Смотреть ▶</button>'+
         '<button class="btn-ghost" data-tv data-action="prem-detail" data-id="'+esc(it.id)+'">Подробнее</button>';
@@ -2386,15 +2429,9 @@ function updatePrem(){
     if(arc)arc.style.strokeDashoffset='0';
     return;
   }
-  const ms=left%1000, p=cdParts(left), z=v=>String(v).padStart(2,'0');
+  const p=cdParts(left), z=v=>String(v).padStart(2,'0');
   const units=$$('[data-u]',premInner);
   if(units.length===4){units[0].textContent=String(p.d);units[1].textContent=z(p.h);units[2].textContent=z(p.m);units[3].textContent=z(p.s);}
-  const secA=((p.s+(1000-ms)/1000)%60)/60*360;
-  const minA=(p.m+p.s/60)/60*360;
-  const hourA=((p.h%12)+p.m/60)/12*360;
-  if(hS)hS.setAttribute('transform','rotate('+secA.toFixed(2)+' 160 160)');
-  if(hM)hM.setAttribute('transform','rotate('+minA.toFixed(2)+' 160 160)');
-  if(hH)hH.setAttribute('transform','rotate('+hourA.toFixed(2)+' 160 160)');
   const start=Date.parse(premRel.announce||it.announce||'')||(target-30*86400000);
   const total=Math.max(target-start,1);
   const prog=clamp(1-left/total,0,1);
@@ -2682,7 +2719,6 @@ function updatePlayIcons(){
     ?'<path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M17 9l5 6M22 9l-5 6"/>'
     :'<path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M17 8a5 5 0 010 8"/>';
 }
-/* ---- перетаскиваемый док ---- */
 let dockPos=null;
 try{const dp=JSON.parse(localStorage.getItem(DKEY)||'null');if(dp&&typeof dp.x==='number')dockPos=dp;}catch(e){}
 function clampDock(){
@@ -2862,7 +2898,6 @@ function updateSeek(){
     }
   }
 }
-/* ---- текст песни на весь экран ---- */
 function paintLyrics(){
   const t=curTrack;
   $('#lyrBg').style.backgroundImage=t&&t.cover?"url('"+esc(t.cover)+"')":'none';
