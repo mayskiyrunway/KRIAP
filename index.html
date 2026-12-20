@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>КРИАП! - Виртуальная компания</title>
     
-    <!-- Video.js -->
     <link href="https://vjs.zencdn.net/8.10.0/video-js.css" rel="stylesheet" />
     
     <style>
@@ -21,6 +20,124 @@
             background-color: #0a0a0a;
             color: #ffffff;
             overflow-x: hidden;
+        }
+
+        /* =========================================
+           СЕЗОННЫЕ ЭФФЕКТЫ
+           ========================================= */
+        /* Canvas для частиц (снег/листья/капли) */
+        #seasonCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 90;
+            display: none;
+        }
+
+        body.season-active #seasonCanvas {
+            display: block;
+        }
+
+        /* Когда открыт видеоплеер — скрываем все сезонные эффекты */
+        body.video-playing #seasonCanvas,
+        body.video-playing .garland,
+        body.video-playing .movie-card::after,
+        body.video-playing .movie-card::before {
+            display: none !important;
+        }
+
+        /* === ГИРЛЯНДА (ЗИМА) === */
+        .garland {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 90px;
+            pointer-events: none;
+            z-index: 101;
+            display: none;
+            overflow: visible;
+        }
+
+        body.season-winter .garland {
+            display: block;
+        }
+
+        .garland-svg {
+            width: 100%;
+            height: 100%;
+            overflow: visible;
+        }
+
+        .garland-bulb {
+            animation: garlandGlow 2s ease-in-out infinite;
+        }
+
+        .garland-bulb:nth-child(2n) { animation-delay: 0.3s; }
+        .garland-bulb:nth-child(3n) { animation-delay: 0.6s; }
+        .garland-bulb:nth-child(4n) { animation-delay: 0.9s; }
+        .garland-bulb:nth-child(5n) { animation-delay: 1.2s; }
+
+        @keyframes garlandGlow {
+            0%, 100% { opacity: 1; filter: drop-shadow(0 0 6px currentColor); }
+            50% { opacity: 0.4; filter: drop-shadow(0 0 2px currentColor); }
+        }
+
+        /* === СУГРОБЫ НА КАРТОЧКАХ (ЗИМА) === */
+        body.season-winter .movie-card {
+            position: relative;
+        }
+
+        body.season-winter .movie-bg-blue::after,
+        body.season-winter .movie-bg-red::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            right: 0;
+            height: 40px;
+            background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 40' preserveAspectRatio='none'><path d='M0,40 L0,25 Q30,10 60,20 Q100,35 140,18 Q180,5 220,22 Q260,35 300,15 Q340,0 380,20 Q400,30 400,25 L400,40 Z' fill='white' opacity='0.95'/><path d='M0,40 L0,30 Q40,18 80,28 Q120,38 160,25 Q200,15 240,28 Q280,38 320,22 Q360,10 400,28 L400,40 Z' fill='white' opacity='0.75'/></svg>") repeat-x;
+            background-size: 400px 40px;
+            background-position: bottom;
+            pointer-events: none;
+            z-index: 5;
+            border-bottom-left-radius: 24px;
+            border-bottom-right-radius: 24px;
+            animation: snowdrift 6s ease-in-out infinite;
+        }
+
+        @keyframes snowdrift {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-2px); }
+        }
+
+        /* === ВЕСНА: КАПЛИ === */
+        body.season-spring .movie-bg-blue::after,
+        body.season-spring .movie-bg-red::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 30px;
+            background: linear-gradient(to top, rgba(120, 200, 255, 0.25), transparent);
+            pointer-events: none;
+            z-index: 5;
+            border-bottom-left-radius: 24px;
+            border-bottom-right-radius: 24px;
+        }
+
+        /* === ОСЕНЬ: ЛЁГКИЙ ОРАНЖЕВЫЙ ОТТЕНОК === */
+        body.season-autumn .hero-section::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at top, rgba(255, 140, 50, 0.08), transparent 60%);
+            pointer-events: none;
+            z-index: 2;
         }
 
         /* =========================================
@@ -112,9 +229,7 @@
             box-shadow: 0 15px 40px rgba(0,0,0,0.5);
         }
 
-        .device-btn .icon {
-            font-size: 40px;
-        }
+        .device-btn .icon { font-size: 40px; }
 
         .device-modal-img {
             width: 180px;
@@ -167,11 +282,11 @@
             padding: 2px;
             cursor: pointer;
             transition: transform 0.3s ease;
+            position: relative;
+            z-index: 102;
         }
 
-        .logo-circle:hover {
-            transform: scale(1.05);
-        }
+        .logo-circle:hover { transform: scale(1.05); }
 
         .company-logo {
             width: 100%;
@@ -191,6 +306,8 @@
             gap: 3px;
             box-shadow: 0 6px 20px rgba(0,0,0,0.4);
             flex-shrink: 0;
+            position: relative;
+            z-index: 102;
         }
 
         .desktop-nav-btn {
@@ -217,10 +334,6 @@
             background: rgba(255, 255, 255, 0.08);
         }
 
-        .nav-links {
-            display: none;
-        }
-
         .search-container {
             margin-left: auto;
             display: flex;
@@ -232,6 +345,8 @@
             transition: background 0.3s ease;
             flex-shrink: 1;
             min-width: 150px;
+            position: relative;
+            z-index: 102;
         }
 
         .search-container:focus-within {
@@ -247,14 +362,9 @@
             transition: color 0.3s ease;
         }
 
-        .search-container:focus-within .search-icon {
-            color: #fff;
-        }
+        .search-container:focus-within .search-icon { color: #fff; }
 
-        .search-icon svg {
-            width: 18px;
-            height: 18px;
-        }
+        .search-icon svg { width: 18px; height: 18px; }
 
         .search-input {
             background: transparent;
@@ -265,9 +375,7 @@
             outline: none;
         }
 
-        .search-input::placeholder {
-            color: #888;
-        }
+        .search-input::placeholder { color: #888; }
 
         /* =========================================
            МОБИЛЬНАЯ НАВИГАЦИЯ
@@ -477,9 +585,7 @@
             animation: pageFadeIn 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
         }
 
-        .page-section.active {
-            display: flex;
-        }
+        .page-section.active { display: flex; }
 
         @keyframes pageFadeIn {
             from { opacity: 0; transform: translateY(20px); }
@@ -492,14 +598,8 @@
             gap: 20px;
         }
 
-        .home-grid .movie-card {
-            flex: initial;
-            width: 100%;
-        }
-
-        .home-grid .movie-card-full {
-            grid-column: 1 / -1;
-        }
+        .home-grid .movie-card { flex: initial; width: 100%; }
+        .home-grid .movie-card-full { grid-column: 1 / -1; }
 
         .list-page {
             display: flex;
@@ -508,15 +608,8 @@
             padding-top: 30px;
         }
 
-        .list-page .movie-card {
-            flex: initial;
-            width: 100%;
-        }
-
-        .list-page .movie-logo {
-            width: 180px;
-            height: 180px;
-        }
+        .list-page .movie-card { flex: initial; width: 100%; }
+        .list-page .movie-logo { width: 180px; height: 180px; }
 
         /* =========================================
            КАРТОЧКИ В СТИЛЕ APPLE
@@ -563,6 +656,7 @@
             right: 0;
             height: 1px;
             background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            z-index: 1;
         }
 
         .movie-bg-red {
@@ -588,6 +682,7 @@
             right: 0;
             height: 1px;
             background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            z-index: 1;
         }
 
         .movie-info-row {
@@ -611,9 +706,7 @@
             transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
         }
 
-        .movie-card:hover .movie-logo {
-            transform: scale(1.05);
-        }
+        .movie-card:hover .movie-logo { transform: scale(1.05); }
 
         .movie-logo-large {
             width: 200px;
@@ -629,9 +722,7 @@
             transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
         }
 
-        .movie-card:hover .movie-logo-large {
-            transform: scale(1.03);
-        }
+        .movie-card:hover .movie-logo-large { transform: scale(1.03); }
 
         .movie-details {
             display: flex;
@@ -693,9 +784,7 @@
             pointer-events: none;
         }
 
-        .list-page .info-btn {
-            pointer-events: auto;
-        }
+        .list-page .info-btn { pointer-events: auto; }
 
         .info-btn {
             background: rgba(0,0,0,0.5);
@@ -803,7 +892,7 @@
         }
 
         /* =========================================
-           ПОЛНОЭКРАННЫЙ ВИДЕОПЛЕЕР (Video.js)
+           ПОЛНОЭКРАННЫЙ ВИДЕОПЛЕЕР
            ========================================= */
         .video-overlay {
             position: fixed;
@@ -858,9 +947,7 @@
             pointer-events: none;
         }
 
-        .video-top-info.hidden {
-            opacity: 0;
-        }
+        .video-top-info.hidden { opacity: 0; }
 
         .video-mini-logo {
             width: 60px;
@@ -903,7 +990,7 @@
         .kriap-watermark {
             position: absolute;
             top: 30px;
-            right: 160px;
+            right: 110px;
             font-family: 'Inter', sans-serif;
             font-weight: 900;
             font-size: 18px;
@@ -915,15 +1002,13 @@
             transition: opacity 0.4s ease;
         }
 
-        .kriap-watermark.hidden {
-            opacity: 0;
-        }
+        .kriap-watermark.hidden { opacity: 0; }
 
-        /* Кнопка PiP (картинка в картинке) */
+        /* Кнопка PiP */
         .pip-btn {
             position: absolute;
             top: 30px;
-            right: 100px;
+            right: 170px;
             background: rgba(255, 255, 255, 0.15);
             border: 1px solid rgba(255,255,255,0.2);
             color: white;
@@ -934,10 +1019,16 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            transition: all 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+            transition: all 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.4s ease;
             z-index: 30;
             backdrop-filter: blur(15px);
             -webkit-backdrop-filter: blur(15px);
+            opacity: 1;
+        }
+
+        .pip-btn.hidden {
+            opacity: 0;
+            pointer-events: none;
         }
 
         .pip-btn:hover {
@@ -947,10 +1038,7 @@
             box-shadow: 0 8px 25px rgba(255, 106, 0, 0.3);
         }
 
-        .pip-btn svg {
-            width: 22px;
-            height: 22px;
-        }
+        .pip-btn svg { width: 22px; height: 22px; }
 
         .pip-btn.active {
             background: rgba(255, 106, 0, 0.6);
@@ -972,10 +1060,11 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            transition: all 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+            transition: all 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.4s ease;
             z-index: 30;
             backdrop-filter: blur(15px);
             -webkit-backdrop-filter: blur(15px);
+            opacity: 1;
         }
 
         .close-btn.hidden {
@@ -1041,9 +1130,7 @@
            АДАПТИВ
            ========================================= */
         @media (max-width: 1100px) {
-            .home-grid {
-                grid-template-columns: 1fr;
-            }
+            .home-grid { grid-template-columns: 1fr; }
         }
 
         @media (max-width: 900px) {
@@ -1151,6 +1238,49 @@
     </style>
 </head>
 <body>
+
+    <!-- ГИРЛЯНДА (ЗИМА) -->
+    <div class="garland" id="garland">
+        <svg class="garland-svg" viewBox="0 0 1200 90" preserveAspectRatio="none">
+            <defs>
+                <filter id="bulbGlow">
+                    <feGaussianBlur stdDeviation="2" result="blur"/>
+                    <feMerge>
+                        <feMergeNode in="blur"/>
+                        <feMergeNode in="SourceGraphic"/>
+                    </feMerge>
+                </filter>
+            </defs>
+            <!-- Провод гирлянды -->
+            <path d="M 0,20 Q 60,50 120,25 Q 180,5 240,30 Q 300,55 360,25 Q 420,0 480,30 Q 540,55 600,25 Q 660,0 720,30 Q 780,55 840,25 Q 900,0 960,30 Q 1020,55 1080,25 Q 1140,0 1200,25" 
+                  stroke="#2a2a2a" stroke-width="2" fill="none"/>
+            <!-- Лампочки -->
+            <g filter="url(#bulbGlow)">
+                <circle class="garland-bulb" cx="60" cy="40" r="5" fill="#ff3b3b" style="color:#ff3b3b"/>
+                <circle class="garland-bulb" cx="120" cy="25" r="5" fill="#3bff3b" style="color:#3bff3b"/>
+                <circle class="garland-bulb" cx="180" cy="15" r="5" fill="#ffcc00" style="color:#ffcc00"/>
+                <circle class="garland-bulb" cx="240" cy="30" r="5" fill="#3b9fff" style="color:#3b9fff"/>
+                <circle class="garland-bulb" cx="300" cy="45" r="5" fill="#ff3bff" style="color:#ff3bff"/>
+                <circle class="garland-bulb" cx="360" cy="25" r="5" fill="#ff3b3b" style="color:#ff3b3b"/>
+                <circle class="garland-bulb" cx="420" cy="10" r="5" fill="#3bff3b" style="color:#3bff3b"/>
+                <circle class="garland-bulb" cx="480" cy="30" r="5" fill="#ffcc00" style="color:#ffcc00"/>
+                <circle class="garland-bulb" cx="540" cy="45" r="5" fill="#3b9fff" style="color:#3b9fff"/>
+                <circle class="garland-bulb" cx="600" cy="25" r="5" fill="#ff3bff" style="color:#ff3bff"/>
+                <circle class="garland-bulb" cx="660" cy="10" r="5" fill="#ff3b3b" style="color:#ff3b3b"/>
+                <circle class="garland-bulb" cx="720" cy="30" r="5" fill="#3bff3b" style="color:#3bff3b"/>
+                <circle class="garland-bulb" cx="780" cy="45" r="5" fill="#ffcc00" style="color:#ffcc00"/>
+                <circle class="garland-bulb" cx="840" cy="25" r="5" fill="#3b9fff" style="color:#3b9fff"/>
+                <circle class="garland-bulb" cx="900" cy="10" r="5" fill="#ff3bff" style="color:#ff3bff"/>
+                <circle class="garland-bulb" cx="960" cy="30" r="5" fill="#ff3b3b" style="color:#ff3b3b"/>
+                <circle class="garland-bulb" cx="1020" cy="45" r="5" fill="#3bff3b" style="color:#3bff3b"/>
+                <circle class="garland-bulb" cx="1080" cy="25" r="5" fill="#ffcc00" style="color:#ffcc00"/>
+                <circle class="garland-bulb" cx="1140" cy="10" r="5" fill="#3b9fff" style="color:#3b9fff"/>
+            </g>
+        </svg>
+    </div>
+
+    <!-- Canvas для снега/листьев/капель -->
+    <canvas id="seasonCanvas"></canvas>
 
     <!-- МОДАЛКА ВЫБОРА УСТРОЙСТВА -->
     <div class="device-modal" id="deviceModal">
@@ -1385,7 +1515,7 @@
     </footer>
 
     <!-- =========================================
-         ПОЛНОЭКРАННЫЙ ВИДЕОПЛЕЕР (Video.js)
+         ПОЛНОЭКРАННЫЙ ВИДЕОПЛЕЕР
          ========================================= -->
     <div class="video-overlay" id="videoOverlay">
         
@@ -1403,7 +1533,7 @@
         <!-- Водяной знак КРИАП -->
         <div class="kriap-watermark" id="kriapWatermark">КРИАП</div>
 
-        <!-- Кнопка PiP (картинка в картинке) -->
+        <!-- Кнопка PiP -->
         <button class="pip-btn" id="pipBtn" onclick="togglePiP()" title="Картинка в картинке">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <rect x="2" y="4" width="20" height="16" rx="2"></rect>
@@ -1419,6 +1549,183 @@
     <script src="https://vjs.zencdn.net/8.10.0/video.min.js"></script>
 
     <script>
+        // =========================================
+        // СЕЗОННАЯ СИСТЕМА
+        // =========================================
+        function getSeason() {
+            const month = new Date().getMonth(); // 0 = Январь, 11 = Декабрь
+            if (month === 11 || month === 0 || month === 1) return 'winter';   // Дек, Янв, Фев
+            if (month >= 2 && month <= 4) return 'spring';                     // Мар, Апр, Май
+            if (month >= 5 && month <= 7) return 'summer';                     // Июн, Июл, Авг
+            return 'autumn';                                                    // Сен, Окт, Ноя
+        }
+
+        const currentSeason = getSeason();
+        
+        // Применяем сезонный класс к body
+        if (currentSeason !== 'summer') {
+            document.body.classList.add('season-active');
+            document.body.classList.add('season-' + currentSeason);
+        }
+
+        // =========================================
+        // CANVAS АНИМАЦИЯ ЧАСТИЦ
+        // =========================================
+        const canvas = document.getElementById('seasonCanvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        let animFrameId = null;
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        class Particle {
+            constructor(type) {
+                this.type = type;
+                this.reset(true);
+            }
+
+            reset(initial = false) {
+                this.x = Math.random() * canvas.width;
+                this.y = initial ? Math.random() * canvas.height : -20;
+                
+                if (this.type === 'snow') {
+                    this.size = Math.random() * 3 + 1.5;
+                    this.speedY = Math.random() * 1 + 0.5;
+                    this.speedX = Math.random() * 0.6 - 0.3;
+                    this.wave = Math.random() * Math.PI * 2;
+                    this.waveSpeed = Math.random() * 0.02 + 0.01;
+                    this.opacity = Math.random() * 0.6 + 0.4;
+                } else if (this.type === 'leaf') {
+                    this.size = Math.random() * 8 + 6;
+                    this.speedY = Math.random() * 1.2 + 0.5;
+                    this.speedX = Math.random() * 1 - 0.5;
+                    this.rotation = Math.random() * Math.PI * 2;
+                    this.rotationSpeed = (Math.random() - 0.5) * 0.05;
+                    this.wave = Math.random() * Math.PI * 2;
+                    this.waveSpeed = Math.random() * 0.03 + 0.01;
+                    this.color = ['#ff8c1a', '#ff6b1a', '#ffb84d', '#d97706', '#c2410c'][Math.floor(Math.random() * 5)];
+                    this.opacity = Math.random() * 0.5 + 0.5;
+                } else if (this.type === 'drop') {
+                    this.size = Math.random() * 2 + 1;
+                    this.speedY = Math.random() * 3 + 2;
+                    this.speedX = 0;
+                    this.opacity = Math.random() * 0.4 + 0.3;
+                    this.length = Math.random() * 8 + 4;
+                }
+            }
+
+            update() {
+                if (this.type === 'snow') {
+                    this.wave += this.waveSpeed;
+                    this.x += this.speedX + Math.sin(this.wave) * 0.5;
+                    this.y += this.speedY;
+                } else if (this.type === 'leaf') {
+                    this.wave += this.waveSpeed;
+                    this.x += this.speedX + Math.sin(this.wave) * 1.5;
+                    this.y += this.speedY;
+                    this.rotation += this.rotationSpeed;
+                } else if (this.type === 'drop') {
+                    this.y += this.speedY;
+                }
+
+                if (this.y > canvas.height + 20 || this.x < -20 || this.x > canvas.width + 20) {
+                    this.reset();
+                }
+            }
+
+            draw() {
+                ctx.save();
+                ctx.globalAlpha = this.opacity;
+
+                if (this.type === 'snow') {
+                    ctx.fillStyle = '#ffffff';
+                    ctx.shadowBlur = 8;
+                    ctx.shadowColor = 'rgba(255,255,255,0.5)';
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                    ctx.fill();
+                } else if (this.type === 'leaf') {
+                    ctx.translate(this.x, this.y);
+                    ctx.rotate(this.rotation);
+                    ctx.fillStyle = this.color;
+                    // Форма листа
+                    ctx.beginPath();
+                    ctx.moveTo(0, -this.size);
+                    ctx.bezierCurveTo(this.size * 0.8, -this.size * 0.5, this.size * 0.8, this.size * 0.5, 0, this.size);
+                    ctx.bezierCurveTo(-this.size * 0.8, this.size * 0.5, -this.size * 0.8, -this.size * 0.5, 0, -this.size);
+                    ctx.fill();
+                    // Прожилка
+                    ctx.strokeStyle = 'rgba(0,0,0,0.2)';
+                    ctx.lineWidth = 0.5;
+                    ctx.beginPath();
+                    ctx.moveTo(0, -this.size);
+                    ctx.lineTo(0, this.size);
+                    ctx.stroke();
+                } else if (this.type === 'drop') {
+                    ctx.strokeStyle = 'rgba(150, 210, 255, 0.8)';
+                    ctx.lineWidth = this.size;
+                    ctx.lineCap = 'round';
+                    ctx.beginPath();
+                    ctx.moveTo(this.x, this.y);
+                    ctx.lineTo(this.x, this.y + this.length);
+                    ctx.stroke();
+                }
+
+                ctx.restore();
+            }
+        }
+
+        function initParticles() {
+            particles = [];
+            let count = 0;
+            let type = '';
+
+            if (currentSeason === 'winter') {
+                count = 80;
+                type = 'snow';
+            } else if (currentSeason === 'autumn') {
+                count = 35;
+                type = 'leaf';
+            } else if (currentSeason === 'spring') {
+                count = 50;
+                type = 'drop';
+            } else {
+                return; // Лето — нет частиц
+            }
+
+            for (let i = 0; i < count; i++) {
+                particles.push(new Particle(type));
+            }
+        }
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            // Если видео открыто — не рисуем частицы
+            if (!document.body.classList.contains('video-playing')) {
+                for (const p of particles) {
+                    p.update();
+                    p.draw();
+                }
+            }
+
+            animFrameId = requestAnimationFrame(animateParticles);
+        }
+
+        if (currentSeason !== 'summer') {
+            initParticles();
+            animateParticles();
+        }
+
+        // =========================================
+        // ОСНОВНОЙ КОД
+        // =========================================
+
         // --- 0. МОДАЛКА УСТРОЙСТВА ---
         function selectDevice(device) {
             try { localStorage.setItem('kriap_device', device); } catch(e) {}
@@ -1504,11 +1811,13 @@
             });
         });
 
-        // --- 6. ВИДЕОПЛЕЕР (Video.js) + PiP ---
+        // =========================================
+        // 6. ВИДЕОПЛЕЕР + PiP (как на YouTube)
+        // =========================================
         const overlay = document.getElementById('videoOverlay');
         const miniLogo = document.getElementById('miniLogo');
         const miniTitle = document.getElementById('miniTitle');
-        const closeBtn = document.getElementById('closeBtn');
+        const closeBtnEl = document.getElementById('closeBtn');
         const videoTopInfo = document.getElementById('videoTopInfo');
         const kriapWatermark = document.getElementById('kriapWatermark');
         const pipBtn = document.getElementById('pipBtn');
@@ -1516,23 +1825,22 @@
         
         let kriapPlayer = null;
         let videoCounter = 0;
-        let currentVideoData = null; // Сохраняем данные текущего видео для возврата из PiP
+        let currentVideoData = null;
         let isPiPActive = false;
+        let userClosedVideo = false; // Флаг: пользователь сам закрыл видео
 
         function openVideo(url, posterUrl, title) {
             miniLogo.src = posterUrl;
             miniTitle.textContent = title;
             
-            // Сохраняем данные
             currentVideoData = { url, posterUrl, title };
+            userClosedVideo = false;
             
             overlay.classList.add('active');
+            document.body.classList.add('video-playing');
 
             if (kriapPlayer) {
-                try {
-                    kriapPlayer.pause();
-                    kriapPlayer.dispose();
-                } catch(e) { console.log('Dispose error:', e); }
+                try { kriapPlayer.pause(); kriapPlayer.dispose(); } catch(e) {}
                 kriapPlayer = null;
             }
 
@@ -1555,22 +1863,18 @@
                     autoplay: true,
                     poster: posterUrl,
                     playbackRates: [0.5, 1, 1.25, 1.5, 2],
-                    sources: [{
-                        src: url,
-                        type: 'video/mp4'
-                    }]
+                    sources: [{ src: url, type: 'video/mp4' }]
                 });
 
                 kriapPlayer.ready(function() {
                     this.play().catch(err => console.log('Autoplay prevented:', err));
                 });
 
-                kriapPlayer.on('error', function(e) {
-                    console.error('Video error:', e);
-                });
-
+                // === СКРЫТИЕ КРЕСТИКА И PiP ПРИ НЕАКТИВНОСТИ ===
                 kriapPlayer.on('userinactive', function() {
                     if (!this.paused() && !isPiPActive) {
+                        closeBtnEl.classList.add('hidden');
+                        pipBtn.classList.add('hidden');
                         videoTopInfo.classList.add('hidden');
                         kriapWatermark.classList.add('hidden');
                     }
@@ -1578,6 +1882,8 @@
 
                 kriapPlayer.on('useractive', function() {
                     if (!isPiPActive) {
+                        closeBtnEl.classList.remove('hidden');
+                        pipBtn.classList.remove('hidden');
                         videoTopInfo.classList.remove('hidden');
                         kriapWatermark.classList.remove('hidden');
                     }
@@ -1585,47 +1891,66 @@
 
                 kriapPlayer.on('pause', function() {
                     if (!isPiPActive) {
+                        closeBtnEl.classList.remove('hidden');
+                        pipBtn.classList.remove('hidden');
                         videoTopInfo.classList.remove('hidden');
                         kriapWatermark.classList.remove('hidden');
                     }
                 });
 
-                // Отслеживаем выход из нативного PiP (пользователь закрыл PiP окно)
-                const nativeVideoEl = document.getElementById(videoId);
-                if (nativeVideoEl) {
-                    nativeVideoEl.addEventListener('leavepictureinpicture', () => {
-                        isPiPActive = false;
-                        pipBtn.classList.remove('active');
-                        // Возвращаем плашки
+                // === ОТСЛЕЖИВАЕМ ВЫХОД ИЗ PiP ===
+                // Когда пользователь закроет PiP окно ИЛИ кликнет по нему (зависит от браузера)
+                videoEl.addEventListener('leavepictureinpicture', () => {
+                    isPiPActive = false;
+                    pipBtn.classList.remove('active');
+                    
+                    // Если видео не было закрыто пользователем — возвращаем на сайт
+                    if (!userClosedVideo && currentVideoData) {
+                        overlay.classList.add('active');
+                        document.body.classList.add('video-playing');
+                        // Видео продолжает играть с того же места
+                        if (kriapPlayer && kriapPlayer.paused()) {
+                            kriapPlayer.play().catch(() => {});
+                        }
+                        // Показываем контролы обратно
+                        closeBtnEl.classList.remove('hidden');
+                        pipBtn.classList.remove('hidden');
                         videoTopInfo.classList.remove('hidden');
                         kriapWatermark.classList.remove('hidden');
-                    });
-                }
+                    }
+                });
+
+                videoEl.addEventListener('enterpictureinpicture', () => {
+                    isPiPActive = true;
+                    pipBtn.classList.add('active');
+                });
 
             } catch(e) {
                 console.error('VideoJS init error:', e);
             }
 
-            videoTopInfo.classList.remove('hidden');
-            closeBtn.classList.remove('hidden');
-            kriapWatermark.classList.remove('hidden');
+            closeBtnEl.classList.remove('hidden');
             pipBtn.classList.remove('hidden');
-            pipBtn.classList.remove('active');
-            isPiPActive = false;
+            videoTopInfo.classList.remove('hidden');
+            kriapWatermark.classList.remove('hidden');
         }
 
         function closeVideo() {
-            // Если активен PiP - сначала выходим из него
+            userClosedVideo = true;
+            
+            // Если в PiP — выходим
             if (isPiPActive) {
                 exitPiP();
             }
             
             overlay.classList.remove('active');
+            document.body.classList.remove('video-playing');
+            
             if (kriapPlayer) {
                 try {
                     kriapPlayer.pause();
                     kriapPlayer.dispose();
-                } catch(e) { console.log('Dispose error:', e); }
+                } catch(e) {}
                 kriapPlayer = null;
             }
             playerContainer.innerHTML = '';
@@ -1635,54 +1960,42 @@
         }
 
         // =========================================
-        // КАРТИНКА В КАРТИНКЕ (как на YouTube)
+        // PiP (КАК НА YOUTUBE)
         // =========================================
         async function togglePiP() {
             if (!kriapPlayer) return;
             
-            const videoEl = kriapPlayer.tech(true).el();
+            const videoEl = kriapPlayer.tech({ IWillNotUseThisInPlugins: true })?.el() 
+                         || document.querySelector('#videoPlayerContainer video');
             if (!videoEl) return;
 
             if (isPiPActive) {
-                // Выходим из PiP
                 exitPiP();
             } else {
-                // Входим в PiP
                 await enterPiP(videoEl);
             }
         }
 
         async function enterPiP(videoEl) {
             try {
-                // Пробуем нативный PiP API
                 if (document.pictureInPictureEnabled && !videoEl.disablePictureInPicture) {
                     await videoEl.requestPictureInPicture();
                     isPiPActive = true;
                     pipBtn.classList.add('active');
                     
-                    // Скрываем плашки при входе в PiP
+                    // Скрываем плашки
                     videoTopInfo.classList.add('hidden');
                     kriapWatermark.classList.add('hidden');
+                    closeBtnEl.classList.add('hidden');
+                    pipBtn.classList.add('hidden');
                     
-                    // Видео продолжает играть в маленьком окне
-                    // Нативный PiP браузера даёт свои контролы: пауза, перемотка, закрытие
+                    // Видео продолжает играть в PiP окне
+                    // Нативный PiP браузера даёт свои контролы: пауза, перемотка
                 } else {
-                    // Fallback: показываем уведомление, что PiP не поддерживается
                     alert('Картинка в картинке не поддерживается в этом браузере');
                 }
             } catch (err) {
                 console.error('PiP error:', err);
-                // Некоторые браузеры требуют взаимодействие пользователя перед PiP
-                // Повторная попытка
-                try {
-                    await videoEl.requestPictureInPicture();
-                    isPiPActive = true;
-                    pipBtn.classList.add('active');
-                    videoTopInfo.classList.add('hidden');
-                    kriapWatermark.classList.add('hidden');
-                } catch(e2) {
-                    console.error('PiP retry failed:', e2);
-                }
             }
         }
 
@@ -1693,8 +2006,6 @@
                 }
                 isPiPActive = false;
                 pipBtn.classList.remove('active');
-                videoTopInfo.classList.remove('hidden');
-                kriapWatermark.classList.remove('hidden');
             } catch (err) {
                 console.error('Exit PiP error:', err);
                 isPiPActive = false;
@@ -1704,15 +2015,18 @@
 
         // Автоматический вход в PiP при сворачивании вкладки (как на YouTube)
         document.addEventListener('visibilitychange', () => {
-            if (document.hidden && kriapPlayer && !kriapPlayer.paused() && !isPiPActive) {
-                const videoEl = kriapPlayer.tech(true).el();
+            if (document.hidden && kriapPlayer && !kriapPlayer.paused() && !isPiPActive && !userClosedVideo) {
+                const videoEl = kriapPlayer.tech({ IWillNotUseThisInPlugins: true })?.el()
+                             || document.querySelector('#videoPlayerContainer video');
                 if (videoEl && document.pictureInPictureEnabled && !videoEl.disablePictureInPicture) {
                     enterPiP(videoEl);
                 }
             }
         });
 
-        // --- 7. СЛАЙДЕР HERO ---
+        // =========================================
+        // 7. СЛАЙДЕР HERO
+        // =========================================
         const slides = document.querySelectorAll('.hero-slide');
         const dots = document.querySelectorAll('.dot');
         let currentSlide = 0;
