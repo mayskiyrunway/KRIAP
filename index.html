@@ -6,6 +6,10 @@
 <meta name="theme-color" content="#06070b">
 <title>КРИАП! — Кинокомпания «Майских авиалиний»</title>
 <link rel="preconnect" href="https://raw.githubusercontent.com" crossorigin>
+<link rel="preconnect" href="https://media.githubusercontent.com" crossorigin>
+<link rel="preconnect" href="https://otlyzhyyfovacyuguiel.supabase.co" crossorigin>
+<link rel="dns-prefetch" href="https://raw.githubusercontent.com">
+<link rel="dns-prefetch" href="https://media.githubusercontent.com">
 <link href="https://cdn.jsdelivr.net/npm/@fontsource-variable/inter@5.0.17/index.min.css" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/npm/@fontsource/unbounded@5.0.19/900.min.css" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/npm/@fontsource/unbounded@5.0.19/700.min.css" rel="stylesheet">
@@ -50,8 +54,8 @@ body.season-autumn .slayer{display:block;height:20px;background:linear-gradient(
 .dev-b:hover{background:rgba(255,106,0,.16);border-color:rgba(255,106,0,.55);transform:translateY(-5px)}
 .dev-art{width:138px;height:138px;margin:0 auto;border-radius:50%;background:#fff;padding:14px;box-shadow:0 22px 60px rgba(255,106,0,.34),0 0 0 10px rgba(255,255,255,.05);animation:fl 5s ease-in-out infinite}
 .dev-art img{width:100%;height:100%;object-fit:contain}
-header{position:fixed;top:0;left:0;width:100%;z-index:100;display:flex;align-items:center;gap:8px;padding:14px 18px;background:linear-gradient(to bottom,rgba(6,7,11,.9),rgba(6,7,11,0));transition:.45s var(--sp)}
-header.sc{background:linear-gradient(to bottom,rgba(9,11,17,.66),rgba(9,11,17,.3));-webkit-backdrop-filter:saturate(175%);backdrop-filter:saturate(175%);box-shadow:0 10px 34px rgba(0,0,0,.45);border-bottom:1px solid rgba(255,255,255,.08);padding:9px 18px}
+header{position:fixed;top:0;left:0;width:100%;z-index:100;display:flex;align-items:center;gap:8px;padding:14px 18px;background:linear-gradient(to bottom,rgba(6,7,11,.9),rgba(6,7,11,0));transition:padding .45s var(--sp),background .45s var(--sp)}
+header.sc{background:linear-gradient(to bottom,rgba(9,11,17,.66),rgba(9,11,17,.3));box-shadow:0 10px 34px rgba(0,0,0,.45);border-bottom:1px solid rgba(255,255,255,.08);padding:9px 18px}
 .logo{width:48px;height:48px;border-radius:50%;background:#fff;display:grid;place-items:center;padding:3px;flex-shrink:0;overflow:hidden;transition:.4s var(--sp);position:relative;z-index:102;box-shadow:0 6px 20px rgba(255,106,0,.3)}
 .logo:hover{transform:scale(1.07) rotate(-4deg)}.logo img{width:100%;height:100%;object-fit:contain}
 .isl{display:flex;align-items:center;gap:2px;padding:5px;border-radius:16px;background:rgba(20,23,33,.5);border:1px solid var(--ln);position:relative;z-index:102;flex-shrink:0;touch-action:pan-y;user-select:none;-webkit-user-select:none}
@@ -203,12 +207,15 @@ body.season-winter .ci{padding-bottom:36px}body.season-spring .ci,body.season-au
 .mc.playing{border-color:rgba(255,154,60,.5)}
 .eq{display:inline-flex;align-items:flex-end;gap:2px;height:11px}.eq i{width:3px;background:var(--o2);border-radius:2px;animation:eqb .9s ease-in-out infinite}.eq i:nth-child(2){animation-delay:.15s}.eq i:nth-child(3){animation-delay:.3s}
 .ki-wrap{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:20px;align-items:start}
-.ki-stage{position:relative;width:min(460px,100%);margin:0 auto;height:clamp(420px,76vh,860px);border-radius:28px;overflow:hidden;border:1px solid var(--l2);background:#05060b;box-shadow:0 30px 80px rgba(0,0,0,.7)}
+.ki-stage{position:relative;width:min(460px,100%);margin:0 auto;height:clamp(420px,76vh,860px);border-radius:28px;overflow:hidden;border:1px solid var(--l2);background:#05060b;box-shadow:0 30px 80px rgba(0,0,0,.7);contain:paint}
 .ki-feed{height:100%;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 .ki-feed::-webkit-scrollbar{display:none}
 .ki-item{position:relative;height:100%;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden;background:#0a0c12}
 .ki-media{position:absolute;inset:0}.ki-media video{width:100%;height:100%;object-fit:cover;display:block;background:#0a0c12}
-.ki-poster{position:absolute;inset:0;background-size:cover;background-position:center;filter:blur(20px) saturate(1.3);opacity:.5;transform:scale(1.2)}
+.ki-poster{position:absolute;inset:0;background-size:cover;background-position:center;filter:blur(14px) saturate(1.25);opacity:.55;transform:scale(1.15);transition:opacity .4s var(--e)}
+.ki-poster.off{opacity:0}
+.ki-load{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:46px;height:46px;border-radius:50%;border:3px solid rgba(255,255,255,.2);border-top-color:var(--o2);animation:spin .8s linear infinite;z-index:4;pointer-events:none;opacity:0;transition:opacity .25s}
+.ki-load.on{opacity:1}
 .ki-grad{position:absolute;inset:0;pointer-events:none;background:linear-gradient(to top,rgba(4,5,10,.94) 4%,rgba(4,5,10,.35) 38%,transparent 62%),linear-gradient(to bottom,rgba(4,5,10,.6),transparent 26%)}
 .ki-tap{position:absolute;inset:0;z-index:3}
 .ki-big{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(.8);width:76px;height:76px;border-radius:50%;display:grid;place-items:center;font-size:27px;color:#fff;background:rgba(10,12,20,.55);border:1px solid rgba(255,255,255,.28);opacity:0;transition:.3s var(--sp);pointer-events:none;z-index:4}
@@ -381,6 +388,7 @@ body.tv .tvhint{display:flex}body.tv .mnav{display:none!important}.tvhint b{colo
 .jbar{position:absolute;left:50%;transform:translateX(-50%);bottom:84px;z-index:26;display:none;align-items:center;gap:9px;padding:9px 13px;border-radius:15px;background:rgba(14,10,8,.85);border:1px solid rgba(255,154,60,.45);font-size:12.5px;font-weight:700;color:#ffd9b8;max-width:calc(100vw - 20px);flex-wrap:wrap;justify-content:center}
 .jbar.on{display:flex}.jbar b{font-family:'Unbounded',sans-serif;color:#fff;letter-spacing:1px}
 .jbar button{padding:6px 10px;border-radius:9px;background:rgba(255,255,255,.12);border:1px solid var(--l2);color:#fff;font-size:11.5px;font-weight:800}
+#jsync{color:#8ce7bb;font-weight:800}
 .adm{position:fixed;inset:0;z-index:9000;display:none;background:rgba(5,6,10,.97)}.adm.open{display:flex;flex-direction:column;animation:fi .3s var(--e)}
 .ahead{display:flex;align-items:center;gap:11px;padding:15px 22px;border-bottom:1px solid var(--ln);background:linear-gradient(90deg,rgba(255,106,0,.14),transparent 60%);flex-wrap:wrap}
 .ahead h2{font-family:'Unbounded',sans-serif;font-size:17px;font-weight:900;display:flex;align-items:center;gap:10px}.ahead h2 i{width:9px;height:9px;border-radius:50%;background:var(--or);animation:pu 2s infinite}
@@ -607,7 +615,11 @@ footer{padding:26px 12px calc(210px + var(--sat))}.mnav button{padding:7px 10px;
 .lg>*:not(.lgx){z-index:5}.lg>.cap{z-index:3}
 .lg:hover::after{opacity:calc(.12 + .66*var(--gi))}
 .lg:active{transform:scale(.985)}
-.isl.lg:active,.mn.lg:active,.filt.lg:active,.htabs.lg:active,.stabs.lg:active,.wtabs.lg:active,.side.lg:active,.sblock.lg:active,.ki-panel.lg:active,.card.lg:active,.hist.lg:active,.intro.lg:active{transform:none}
+header.lg{background:linear-gradient(180deg,rgba(13,15,22,.6),rgba(13,15,22,.24));border-radius:0}
+header.lg.sc{background:linear-gradient(180deg,rgba(13,15,22,.7),rgba(13,15,22,.34))}
+header.lg::after{opacity:calc(.05 + .34*var(--gi));background:linear-gradient(90deg,transparent,rgba(255,154,60,.55) 18%,rgba(255,255,255,.25) 42%,rgba(53,167,255,.5) 66%,rgba(255,45,155,.5) 86%,transparent);padding:0 0 1.2px;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0)}
+header.lg>.lgx{opacity:calc(.05 + .6*var(--gi));background:radial-gradient(120% 150% at 12% -60%,rgba(255,255,255,.22),transparent 62%),radial-gradient(90% 140% at 92% 160%,rgba(255,255,255,.1),transparent 60%);box-shadow:inset 0 -1.6px 1.2px -.6px rgba(255,255,255,.5),inset 0 1.4px 1.1px -.6px rgba(255,255,255,.4)}
+header.lg:active,.isl.lg:active,.mn.lg:active,.filt.lg:active,.htabs.lg:active,.stabs.lg:active,.wtabs.lg:active,.side.lg:active,.sblock.lg:active,.ki-panel.lg:active,.card.lg:active,.hist.lg:active,.intro.lg:active{transform:none}
 .mnav.lg,.dock.lg,.pick.lg{position:fixed}.vb.lg{position:absolute}
 @media(min-width:1201px){.side.lg,.eds.lg{position:sticky}}
 .dock.lg:active,.vb.lg:active{transform:none}
@@ -702,7 +714,7 @@ html.nod .lg::after{opacity:calc(.1 + .55*var(--gi))}
 <div class="grid" id="gSp"></div><div class="nores" id="nSp">Ничего не найдено.</div></section>
 <section class="page" id="p-shorts">
 <div class="sh"><div><h2>KI-Shorts</h2><p>Вертикальные короткие видео студии — листайте вверх и вниз</p></div><div class="sc" id="cKi"></div></div>
-<div class="intro ki"><h3><span>📱</span> Вертикальные KI-Shorts</h3><p>Короткие вертикальные ролики, привязанные к фильму, сериалу целиком или конкретной серии и сезону. Название и обложка берутся у тайтла автоматически. Нажмите <b>«Смотреть»</b> в описании — откроется полная версия.</p><div class="tags"><span class="tag hot">ВЕРТИКАЛЬНО 9:16</span><span class="tag">БЕЗ ЛАЙКОВ И КОММЕНТАРИЕВ</span></div></div>
+<div class="intro ki"><h3><span>📱</span> Вертикальные KI-Shorts</h3><p>Короткие вертикальные ролики, привязанные к фильму, сериалу целиком или конкретной серии и сезону. Название и обложка берутся у тайтла автоматически. Нажмите <b>«Смотреть»</b> в описании — откроется полная версия. Соседний ролик подгружается заранее, поэтому листается без ожидания.</p><div class="tags"><span class="tag hot">ВЕРТИКАЛЬНО 9:16</span><span class="tag">БЕЗ ЛАЙКОВ И КОММЕНТАРИЕВ</span></div></div>
 <div class="ki-wrap"><div>
 <div class="ki-stage"><div class="ki-feed" id="kiFeed"></div></div>
 <div class="ki-nav"><button data-tv data-act="kiup">▲</button><button data-tv data-act="kidown">▼</button></div>
@@ -717,7 +729,7 @@ html.nod .lg::after{opacity:calc(.1 + .55*var(--gi))}
 <div class="subh"><h3>Фильмы</h3><span id="agM"></span><span class="ln"></span></div><div class="grid" id="gAgM"></div>
 <div class="subh"><h3>Сериалы</h3><span id="agS"></span><span class="ln"></span></div><div class="grid" id="gAgS"></div></section>
 <section class="page" id="p-watch">
-<div class="whero"><h1>Совместный просмотр</h1><p>Смотрите фильм или сериал одновременно с друзьями: один создаёт комнату и получает ключ, остальные подключаются по нему. Пауза, перемотка и запуск — общие для всех. История совместных просмотров хранится отдельно от вашей обычной.</p></div>
+<div class="whero"><h1>Совместный просмотр</h1><p>Смотрите фильм или сериал одновременно с друзьями: один создаёт комнату и получает ключ, остальные подключаются по нему. Пауза, перемотка и запуск — общие для всех, а картинка выравнивается по серверным часам без задержки. История совместных просмотров хранится отдельно от вашей обычной.</p></div>
 <div class="wtabs" id="wTabs"><button class="on" data-tv data-act="wmode" data-m="host">👑 Я главный</button><button data-tv data-act="wmode" data-m="join">🔗 Подключиться</button></div>
 <div id="wBody"></div>
 <div class="subh"><h3>История совместных просмотров</h3><span id="whC">0</span><span class="ln"></span><button class="hcl" data-tv data-act="whcl">Очистить</button></div><div id="whL"></div></section>
@@ -808,21 +820,22 @@ window.KDEV=function(d,s){document.body.classList.remove('tv');document.body.cla
 document.getElementById('dev').classList.add('hidden');document.body.classList.remove('lock');
 var c=document.getElementById('devChip');if(c)c.textContent='Устройство: '+N[d];window.KD=d;
 if(s!==false)try{localStorage.setItem('kriap.device',d)}catch(e){}
-if(window.KSET)window.KSET();if(window.KC)window.KC.sync()};
+if(window.KSET)window.KSET();if(window.KC)window.KC.sync();if(window.KG)window.KG.refresh()};
 document.getElementById('dev').addEventListener('click',function(e){var b=e.target.closest('[data-device]');if(b){e.preventDefault();window.KDEV(b.dataset.device,true)}});
 try{var s=localStorage.getItem('kriap.device');if(s&&N[s])window.KDEV(s,false)}catch(e){}
 })();
 </script>
 <script>
-/* ЖИДКОЕ СТЕКЛО: настоящее преломление фона по краям линзы */
+/* ЖИДКОЕ СТЕКЛО: преломление фона по краям — включая верхнюю панель */
 (function(){
 var NS='http://www.w3.org/2000/svg',XL='http://www.w3.org/1999/xlink',root=document.documentElement;
 var SUP=!!(window.CSS&&CSS.supports&&(CSS.supports('backdrop-filter','url(#a)')||CSS.supports('-webkit-backdrop-filter','url(#a)')));
 if(!SUP)root.classList.add('nod');
 var defs=document.querySelector('#lgd defs'),MOB=innerWidth<900,LITE=document.body.classList.contains('lite');
-var MAX=!SUP||LITE?0:(MOB?26:64),LEVEL=100;
+var MAX=!SUP||LITE?0:(MOB?28:70),LEVEL=100;
 try{var lv=localStorage.getItem('kriap.glass');if(lv!==null)LEVEL=Math.max(0,Math.min(100,+lv))}catch(e){}
-var SEL=['#nav1','#nav2','#nav3','.mnav','.search','.gear','.mpc:not(.big)','.vb','.ib','.bg','.lt:not(.on)','.dock','.side','.stabs','.vol','.filt','.htabs','.pos','.wb','.mi','.spill','.chipbtn','.mlink','.ppad button','.dcov','.dst','.epc','.dhero','.drel','.ddate','.wc','.keyb','.wm','.wnow','.pit','.wtabs','.jbar','.sblock','.ki-panel','.ki-li','.ki-sb','.card','.mc','.hist','.intro','.tl','.as','.cc','.hc','.chip','.bp','.mpc.big'];
+var TOP=['header','#nav1','#nav2','#nav3','.search','.gear','.mnav'];
+var SEL=TOP.concat(['.mpc:not(.big)','.vb','.ib','.bg','.lt:not(.on)','.dock','.side','.stabs','.vol','.filt','.htabs','.pos','.wb','.mi','.spill','.chipbtn','.mlink','.ppad button','.dcov','.dst','.epc','.dhero','.drel','.ddate','.wc','.keyb','.wm','.wnow','.pit','.wtabs','.jbar','.sblock','.ki-panel','.ki-li','.ki-sb','.card','.mc','.hist','.intro','.tl','.as','.cc','.hc','.chip','.bp','.mpc.big']);
 var maps={},fils={},lives=[],on=[],n=0,cv=document.createElement('canvas'),cx=cv.getContext('2d',{willReadFrequently:true});
 function gi(){return LEVEL/100}function blur(){return (1-gi())*22}
 function map(w,h,r){var k=w+'|'+h+'|'+r;if(maps[k])return maps[k];
@@ -852,12 +865,15 @@ if(w<12||h<12)return false;var id=filt(w,h,rad(el));bf(el,id);el.__fid=id;if(on.
 function off(el){if(el.__fid){el.__fid=null;el.style.removeProperty('backdrop-filter');el.style.removeProperty('-webkit-backdrop-filter');var i=on.indexOf(el);if(i>=0)on.splice(i,1)}}
 var raf=0;
 function scan(){if(raf)return;raf=requestAnimationFrame(function(){raf=0;var c=0,vh=innerHeight;
-for(var s=0;s<SEL.length;s++){var list=document.querySelectorAll(SEL[s]);
-for(var i=0;i<list.length;i++){var el=list[i];if(el.closest('#prem'))continue;
+var light=document.body.classList.contains('vplay')||document.body.dataset.page==='shorts';
+var list=light?TOP:SEL;
+for(var s=0;s<list.length;s++){var els=document.querySelectorAll(list[s]);
+for(var i=0;i<els.length;i++){var el=els[i];if(el.closest('#prem'))continue;
 if(!el.classList.contains('lg')){el.classList.add('lg');kid(el)}
 var r=el.getBoundingClientRect();
 if(r.bottom<-120||r.top>vh+160||r.width<8){off(el);continue}
-if(c<MAX){if(lens(el))c++}else off(el)}}})}
+if(c<MAX){if(lens(el))c++}else off(el)}}
+if(light)SEL.forEach(function(s){if(TOP.indexOf(s)>=0)return;document.querySelectorAll(s).forEach(function(el){if(!el.classList.contains('lg')){el.classList.add('lg');kid(el)}off(el)})})})}
 function vars(){root.style.setProperty('--gi',gi().toFixed(3));root.style.setProperty('--gb',blur().toFixed(1)+'px')}
 var wasOn=LEVEL>=5;
 function set(v,save){LEVEL=Math.max(0,Math.min(100,Math.round(v)));vars();
@@ -868,14 +884,14 @@ if(save!==false)try{localStorage.setItem('kriap.glass',LEVEL)}catch(e){}
 if(window.KPREV)window.KPREV();scan();return LEVEL}
 vars();
 window.KG={refresh:scan,get:function(){return LEVEL},set:set,supported:SUP,makeFilter:filt,blurPx:blur};
-new MutationObserver(function(){setTimeout(scan,60)}).observe(document.body,{childList:true,subtree:true});
-var st=0;addEventListener('scroll',function(){if(st)return;st=setTimeout(function(){st=0;scan()},180)},{passive:true});
-var rt=0;addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){MOB=innerWidth<900;MAX=!SUP||LITE?0:(MOB?26:64);on.slice().forEach(off);scan()},250)},{passive:true});
-setTimeout(scan,60);setTimeout(scan,700);setTimeout(scan,2200);
+new MutationObserver(function(){setTimeout(scan,80)}).observe(document.body,{childList:true,subtree:true});
+var st=0;addEventListener('scroll',function(){if(st)return;st=setTimeout(function(){st=0;scan()},220)},{passive:true});
+var rt=0;addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){MOB=innerWidth<900;MAX=!SUP||LITE?0:(MOB?28:70);on.slice().forEach(off);scan()},250)},{passive:true});
+setTimeout(scan,50);setTimeout(scan,600);setTimeout(scan,2000);
 })();
 </script>
 <script>
-/* КАПСУЛА ВКЛАДОК: двигается только капсула, остров стоит на месте */
+/* КАПСУЛА ВКЛАДОК: двигается только капсула */
 (function(){
 var bars=[];
 function build(sel){var nav=document.querySelector(sel);if(!nav||nav.__p)return;
@@ -911,7 +927,7 @@ function up(){if(!dn)return;dn=false;el.classList.remove('grabbing');if(mv){el.d
 el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);el.addEventListener('pointerleave',up);
 el.addEventListener('click',function(e){if(el.dataset.sup==='1'){e.stopPropagation();e.preventDefault()}},true)}
 function scan(){[].forEach.call(document.querySelectorAll('.rail,.srail'),drag)}
-window.KDS=scan;var t=0;new MutationObserver(function(){if(t)return;t=setTimeout(function(){t=0;scan();sync()},180)}).observe(document.body,{childList:true,subtree:true});
+window.KDS=scan;var t=0;new MutationObserver(function(){if(t)return;t=setTimeout(function(){t=0;scan();sync()},200)}).observe(document.body,{childList:true,subtree:true});
 setTimeout(scan,600);
 })();
 </script>
@@ -951,7 +967,6 @@ function soon(o){var r=rel(o);if(!r)return null;var t=pm(r.iso);return!isNaN(t)&
 function frel(i,t){var x=pm(i);if(isNaN(x))return'';var p=P(x);return t?md(x)+' · предварительный выход':md(x)+' в '+z(p.h)+':'+z(p.mi)+' МСК'}
 function prt(ms){var s=Math.max(0,Math.floor(ms/1000));return{d:Math.floor(s/86400),h:Math.floor(s%86400/3600),m:Math.floor(s%3600/60),s:s%60}}
 function cdt(ms){if(ms<=0)return'Уже доступно';var p=prt(ms);return p.d>0?p.d+' д '+z(p.h)+':'+z(p.m)+':'+z(p.s):z(p.h)+':'+z(p.m)+':'+z(p.s)}
-function cdw(ms){if(ms<=0)return'уже доступно';var p=prt(ms),o=[];if(p.d)o.push(p.d+' '+pl(p.d,['день','дня','дней']));o.push(p.h+' '+pl(p.h,['час','часа','часов']));o.push(p.m+' '+pl(p.m,['минута','минуты','минут']));return o.join(' ')}
 function nu(u){u=String(u||'').trim();if(!u)return'';if(!/^https?:\/\//i.test(u))u='https://'+u;try{var x=new URL(u),h=x.hostname.replace(/^www\./,'');if(h==='raw.githubusercontent.com'||h==='media.githubusercontent.com')return x.href;if(h==='github.com'){var p=x.pathname.split('/').filter(Boolean),i=p.findIndex(function(v){return v==='blob'||v==='raw'});if(i>1){var r=p.slice(i+1);if(r[0]==='refs')r=r.slice(2);if(r.length>1)return'https://raw.githubusercontent.com/'+p[0]+'/'+p[1]+'/'+r.join('/')}}return x.href}catch(e){return u}}
 var RED=matchMedia('(prefers-reduced-motion: reduce)').matches,cn=navigator.connection||{};
 var LITE=!!cn.saveData||/(^|-)2g$/.test(cn.effectiveType||''),MOB=innerWidth<900,HV=!MOB&&!LITE&&!RED;
@@ -1102,9 +1117,8 @@ dp(sess?'ok':'w','Сессия',sess?(sess.email||'вошли'):'Вход не �
 if(w){var id='__diag_'+uid();try{await ups([{id:id,kind:'item',payload:{__k:'diag'},position:9999}]);await del([id]);CL.write='ok';dp('ok','Пробная запись','Запись и удаление прошли')}catch(e){CL.write='fail';dp('bad','Пробная запись',e.message)}}
 NET.busy=false;pC();toast('Диагностика завершена','ok')}
 function sqlT(){return"create or replace function public.kriap_now()\n  returns timestamptz language sql stable security definer\nas $$ select now() $$;\ngrant execute on function public.kriap_now() to anon, authenticated;\nnotify pgrst, 'reload schema';"}
-function sqlF(m){return"create table if not exists public."+TB+" (\n  id text primary key,\n  kind text not null check (kind in ('item','banner')),\n  payload jsonb not null default '{}'::jsonb,\n  \"position\" integer not null default 0,\n  updated_at timestamptz not null default now()\n);\nalter table public."+TB+" enable row level security;\ndrop policy if exists kriap_read on public."+TB+";\ncreate policy kriap_read on public."+TB+" for select using (true);\ndrop policy if exists kriap_write on public."+TB+";\n"+(m==='admin'?"create policy kriap_write on public."+TB+" for all to authenticated\n  using (auth.uid() = '"+UID+"') with check (auth.uid() = '"+UID+"');":"create policy kriap_write on public."+TB+" for all to anon, authenticated\n  using (true) with check (true);")+"\ngrant usage on schema public to anon, authenticated;\ngrant select, insert, update, delete on public."+TB+" to anon, authenticated;\n\n"+sqlT()}
+function sqlF(m){return"create table if not exists public."+TB+" (\n  id text primary key,\n  kind text not null check (kind in ('item','banner')),\n  payload jsonb not null default '{}'::jsonb,\n  \"position\" integer not null default 0,\n  updated_at timestamptz not null default now()\n);\nalter table public."+TB+" enable row level security;\ndrop policy if exists kriap_read on public."+TB+";\ncreate policy kriap_read on public."+TB+" for select using (true);\ndrop policy if exists kriap_write on public."+TB+";\n"+(m==='admin'?"create policy kriap_write on public."+TB+" for all to authenticated\n  using (auth.uid() = '"+UID+"') with check (auth.uid() = '"+UID+"');":"create policy kriap_write on public."+TB+" for all to anon, authenticated\n  using (true) with check (true);")+"\ngrant usage on schema public to anon, authenticated;\ngrant select, insert, update, delete on public."+TB+" to anon, authenticated;\n\n"+sqlT()+"\n\nalter table public."+TB+" replica identity full;\ndo $$ begin\n  alter publication supabase_realtime add table public."+TB+";\nexception when duplicate_object then null; end $$;"}
 async function copy(t){try{await navigator.clipboard.writeText(t);toast('Скопировано','ok')}catch(e){var a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity=0;document.body.appendChild(a);a.select();try{document.execCommand('copy');toast('Скопировано','ok')}catch(x){toast('Скопируйте вручную','w')}a.remove()}}
-/* ---------- сезонные эффекты ---------- */
 var SEA=(function(){var m=P(Date.now()).mo;return m===11||m<=1?'winter':m<=4?'spring':m<=7?'summer':'autumn'})();
 var fx=$('#fx'),fc=fx.getContext('2d'),fxP=[],fxR=false,fxL=0;
 function sFx(){fx.width=Math.min(innerWidth,1200);fx.height=Math.min(innerHeight,900)}
@@ -1113,9 +1127,9 @@ if(t==='snow'){p.r=Math.random()*2.2+1.1;p.vy=Math.random()*.9+.4;p.vx=Math.rand
 else if(t==='leaf'){p.r=Math.random()*6+5;p.vy=Math.random()*1+.5;p.vx=Math.random()*.8-.4;p.rot=Math.random()*6.28;p.vr=(Math.random()-.5)*.05;p.o=Math.random()*.4+.5;p.c=['#ff8c1a','#ff6b1a','#ffb84d','#c2410c'][Math.floor(Math.random()*4)]}
 else{p.r=Math.random()*1.2+.8;p.vy=Math.random()*3+2.4;p.len=Math.random()*8+5;p.o=Math.random()*.3+.25}return p}
 function iFx(){if(SEA==='summer'||RED)return;document.body.classList.add('season-on','season-'+SEA);sFx();
-var c={winter:['snow',54],autumn:['leaf',20],spring:['drop',30]}[SEA],n=Math.max(8,Math.round(c[1]*(LITE?.25:MOB?.4:1)));
+var c={winter:['snow',50],autumn:['leaf',18],spring:['drop',26]}[SEA],n=Math.max(8,Math.round(c[1]*(LITE?.25:MOB?.4:1)));
 fxP=[];for(var i=0;i<n;i++)fxP.push(mkp(c[0],true));if(!fxR){fxR=true;requestAnimationFrame(lFx)}}
-function lFx(t){requestAnimationFrame(lFx);if(document.hidden)return;if(t-fxL<(MOB?42:16))return;fxL=t;var b=document.body.classList;
+function lFx(t){requestAnimationFrame(lFx);if(document.hidden)return;if(t-fxL<(MOB?46:16))return;fxL=t;var b=document.body.classList;
 if(b.contains('vplay')||b.contains('adm-open')||b.contains('mp-open')||b.contains('lyr-open')||b.contains('prem-open')||page==='shorts'){if(fx.dataset.d==='1'){fc.clearRect(0,0,fx.width,fx.height);fx.dataset.d='0'}return}
 fx.dataset.d='1';fc.clearRect(0,0,fx.width,fx.height);
 fxP.forEach(function(p){p.w+=.02;if(p.t==='snow'){p.x+=p.vx+Math.sin(p.w)*.5;p.y+=p.vy}else if(p.t==='leaf'){p.x+=p.vx+Math.sin(p.w)*1.3;p.y+=p.vy;p.rot+=p.vr}else p.y+=p.vy;
@@ -1124,7 +1138,6 @@ fc.save();fc.globalAlpha=p.o;
 if(p.t==='snow'){fc.fillStyle='#fff';fc.beginPath();fc.arc(p.x,p.y,p.r,0,6.283);fc.fill()}
 else if(p.t==='leaf'){fc.translate(p.x,p.y);fc.rotate(p.rot);fc.fillStyle=p.c;fc.beginPath();fc.moveTo(0,-p.r);fc.bezierCurveTo(p.r*.85,-p.r*.5,p.r*.85,p.r*.5,0,p.r);fc.bezierCurveTo(-p.r*.85,p.r*.5,-p.r*.85,-p.r*.5,0,-p.r);fc.fill()}
 else{fc.strokeStyle='rgba(160,215,255,.85)';fc.lineWidth=p.r;fc.beginPath();fc.moveTo(p.x,p.y);fc.lineTo(p.x,p.y+p.len);fc.stroke()}fc.restore()})}
-/* ---------- навигация ---------- */
 function isF(id){var e=document.getElementById(id);return!!(e&&e.classList.contains('flt'))}
 function lock(){var l=['sheet','adm','pinm','auth','prem','lyr','pick','setm'].some(function(id){var e=document.getElementById(id);return e&&e.classList.contains('open')})||($('#vo').classList.contains('active')&&!isF('vo'))||($('#mp').classList.contains('open')&&!isF('mp'))||!$('#dev').classList.contains('hidden');
 document.body.classList.toggle('lock',l)}
@@ -1135,8 +1148,8 @@ $$('#nav3 button,.mn.wt button').forEach(function(b){b.classList.toggle('on',pag
 function go(p,a){if(p==='age'&&a)ageF=a;var prev=page;page=p;document.body.dataset.page=p;$$('.page').forEach(function(s){s.classList.toggle('on',s.id==='p-'+p)});
 mark();$('#hero').style.display=p==='home'?'flex':'none';if(p==='age')rAge();if(p==='specials')rSp();if(p==='watch'){rWatch(true);rWH()}
 if(prev==='shorts'&&p!=='shorts')kiPause();
-if(p==='shorts'){rKi();setTimeout(function(){kiGo(kiI,true)},200)}
-srch();window.scrollTo({top:0,behavior:'smooth'});rev();setTimeout(function(){var n=navB();if(n)setF(n);else fFirst()},220)}
+if(p==='shorts'){rKi();setTimeout(function(){kiGo(kiI,true)},120)}
+srch();window.scrollTo({top:0,behavior:'smooth'});rev();if(window.KG)window.KG.refresh();setTimeout(function(){var n=navB();if(n)setF(n);else fFirst()},220)}
 function srch(){var v=q.trim().toLowerCase(),m={home:'#gHome',movies:'#gMov',series:'#gSer',specials:'#gSp',music:'#gMu',age:'#p-age'}[page];
 if(!m)return;var c=$$(m+' .card,'+m+' .mc'),n=0;c.forEach(function(x){var ok=!v||(x.dataset.t||'').indexOf(v)>=0;x.style.display=ok?'':'none';if(ok)n++});
 var no=$('#n'+page.charAt(0).toUpperCase()+page.slice(1));if(no)no.classList.toggle('on',c.length>0&&n===0)}
@@ -1183,23 +1196,36 @@ $('#hslider').innerHTML=s.join('');$('#hdots').innerHTML=s.length>1?s.map(functi
 function goSlide(i){var sl=$$('.hslide'),dt=$$('#hdots button');if(sl.length<2||sLock)return;var n=(i+sl.length)%sl.length;if(n===sI)return;
 sLock=true;sl[sI].classList.remove('on');if(dt[sI])dt[sI].classList.remove('on');sI=n;sl[n].classList.add('on');if(dt[n])dt[n].classList.add('on');setTimeout(function(){sLock=false},1000)}
 function restart(){clearInterval(sT);if($$('.hslide').length>1)sT=setInterval(function(){if(!document.hidden)goSlide(sI+1)},6500)}
-/* ---------- KI-SHORTS ---------- */
+/* ---------- KI-SHORTS: быстрый старт и предагрузка ---------- */
 var kiI=0,kiMute=true,kiSig='',kiRaf=0;
 function kiL(){return DB.shorts.filter(function(s){return s.video&&s.itemId})}
+function kiLoad(i,on){var e=$('.ki-load[data-l="'+i+'"]');if(e)e.classList.toggle('on',!!on)}
+function kiPoster(i,off){var e=$('.ki-poster[data-p="'+i+'"]');if(e)e.classList.toggle('off',!!off)}
 function kiVid(i,need){var box=$('.ki-media[data-m="'+i+'"]');if(!box)return null;var v=box.querySelector('video'),L=kiL();
-if(!v&&need&&L[i]){v=document.createElement('video');v.playsInline=true;v.setAttribute('playsinline','');v.loop=true;v.muted=kiMute;v.preload='metadata';box.appendChild(v);
+if(!v&&need&&L[i]){v=document.createElement('video');v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('webkit-playsinline','');
+v.loop=true;v.muted=kiMute;v.preload='auto';v.setAttribute('preload','auto');v.setAttribute('fetchpriority',i===kiI?'high':'low');v.disablePictureInPicture=true;box.appendChild(v);
+v.addEventListener('loadeddata',function(){kiPoster(i,true);if(i===kiI)kiLoad(i,false)});
+v.addEventListener('canplay',function(){kiPoster(i,true);if(i===kiI)kiLoad(i,false)});
+v.addEventListener('playing',function(){kiPoster(i,true);kiLoad(i,false);if(i===kiI)kiBig(i,false)});
+v.addEventListener('waiting',function(){if(i===kiI)kiLoad(i,true)});
+v.addEventListener('pause',function(){if(i===kiI)kiBig(i,true)});
 v.addEventListener('timeupdate',function(){if(i!==kiI)return;var b=$('.ki-bar i[data-b="'+i+'"]');if(b&&v.duration)b.style.width=(v.currentTime/v.duration*100)+'%'});
-v.addEventListener('play',function(){if(i===kiI)kiBig(i,false)});v.addEventListener('pause',function(){if(i===kiI)kiBig(i,true)});
-v.addEventListener('error',function(){if(i===kiI)toast('Shorts не загрузился. Проверьте ссылку.','bad')})}
-if(v&&need&&!v.getAttribute('src')&&L[i]){v.src=L[i].video;v.load()}return v}
+v.addEventListener('error',function(){kiLoad(i,false);if(i===kiI)toast('Shorts не загрузился. Проверьте ссылку.','bad')})}
+if(v&&need&&!v.getAttribute('src')&&L[i]){v.src=L[i].video}
+return v}
 function kiBig(i,on){var e=$('.ki-big[data-p="'+i+'"]');if(e)e.classList.toggle('on',!!on)}
 function kiAct(i){var L=kiL();if(!L.length)return;i=cl(i,0,L.length-1);kiI=i;
-L.forEach(function(s,k){var near=Math.abs(k-i)<=1,v=kiVid(k,near);if(!v)return;
-if(k===i){v.muted=kiMute;var p=v.play();if(p&&p.catch)p.catch(function(){kiBig(k,true)})}
-else{try{v.pause()}catch(e){}if(!near&&v.getAttribute('src')){v.removeAttribute('src');try{v.load()}catch(e){}}}});
+for(var k=0;k<L.length;k++){var d=Math.abs(k-i);
+if(d<=1){var v=kiVid(k,true);if(!v)continue;
+if(k===i){v.muted=kiMute;v.setAttribute('fetchpriority','high');if(v.readyState<2)kiLoad(k,true);var p=v.play();if(p&&p.catch)p.catch(function(){kiBig(i,true);kiLoad(i,false)})}
+else{try{v.pause()}catch(e){}v.preload='auto'}}
+else{var vv=kiVid(k,false);if(!vv)continue;try{vv.pause()}catch(e){}
+if(d>3&&vv.getAttribute('src')){vv.removeAttribute('src');try{vv.load()}catch(e){}kiPoster(k,false)}}}
 $('#kiNum').textContent=(i+1)+' / '+L.length;$$('.ki-li').forEach(function(b){b.classList.toggle('on',+b.dataset.i===i)});
 var sb=$('#kiSnd');if(sb){sb.textContent=kiMute?'🔇':'🔊';sb.classList.toggle('on',!kiMute)}}
-function kiGo(i,f){var el=$('#kiFeed'),L=kiL();if(!el||!L.length)return;i=cl(i,0,L.length-1);el.scrollTo({top:i*el.clientHeight,behavior:f?'auto':'smooth'});kiAct(i)}
+function kiGo(i,f){var el=$('#kiFeed'),L=kiL();if(!el||!L.length)return;i=cl(i,0,L.length-1);
+if(i===kiI&&!f){kiAct(i);return}
+kiAct(i);el.scrollTo({top:i*el.clientHeight,behavior:f?'auto':'smooth'})}
 function kiPause(){kiL().forEach(function(s,k){var v=kiVid(k,false);if(v){try{v.pause()}catch(e){}}})}
 function kiToggle(){var v=kiVid(kiI,true);if(!v)return;if(v.paused){var p=v.play();if(p&&p.catch)p.catch(function(){})}else v.pause()}
 function kiMuteT(){kiMute=!kiMute;var v=kiVid(kiI,true);if(v)v.muted=kiMute;
@@ -1211,11 +1237,10 @@ $('#cKi').textContent=DB.shorts.length+' shorts';if(sig===kiSig){if(page==='shor
 kiSig=sig;kiPause();
 if(!L.length){f.innerHTML='<div class="ki-empty"><div><b>Пока нет KI-Shorts</b>Добавьте вертикальное видео в панели управления → KI-Shorts.</div></div>';$('#kiList').innerHTML='<div class="empty-l">Лента пуста.</div>';$('#kiNum').textContent='0 / 0';return}
 f.innerHTML=L.map(function(s,i){var m=kmeta(s);
-return'<section class="ki-item"><div class="ki-media" data-m="'+i+'">'+(m.poster?'<div class="ki-poster" style="background-image:url(\''+E(m.poster)+'\')"></div>':'')+'</div><div class="ki-grad"></div><button class="ki-tap" data-tv data-act="kitap"></button><span class="ki-big" data-p="'+i+'">▶</span><div class="ki-top"><span class="ki-badge">'+E(m.label)+'</span><span class="chip a'+String(m.age).replace('+','')+'">'+E(m.age)+'</span><span class="ki-badge">KI-SHORTS</span></div><div class="ki-info"><div class="ki-par">'+(m.poster?'<img src="'+E(m.poster)+'" loading="lazy" alt="">':'<span class="ph" style="background:'+E(m.color)+'">'+E(ini(m.title))+'</span>')+'<span class="nb"><b>'+E(m.title)+'</b><span>КРИАП · вертикальный ролик</span></span></div>'+(s.caption?'<p class="ki-cap">'+E(s.caption)+'</p>':'')+'<div class="ki-acts"><button class="bp hot sm" data-tv data-act="kiwatch" data-id="'+E(s.id)+'">▶ Смотреть</button>'+(m.p?'<button class="bg sm" data-tv data-act="kidetail" data-id="'+E(m.p.id)+'">Подробнее</button>':'')+'</div></div><div class="ki-side"><button class="ki-sb'+(kiMute?'':' on')+'"'+(i===0?' id="kiSnd"':'')+' data-tv data-act="kimute">'+(kiMute?'🔇':'🔊')+'</button><button class="ki-sb" data-tv data-act="kireplayone">⟳</button></div><div class="ki-bar"><i data-b="'+i+'"></i></div></section>'}).join('');
+return'<section class="ki-item"><div class="ki-media" data-m="'+i+'">'+(m.poster?'<div class="ki-poster" data-p="'+i+'" style="background-image:url(\''+E(m.poster)+'\')"></div>':'')+'</div><span class="ki-load" data-l="'+i+'"></span><div class="ki-grad"></div><button class="ki-tap" data-tv data-act="kitap"></button><span class="ki-big" data-p="'+i+'">▶</span><div class="ki-top"><span class="ki-badge">'+E(m.label)+'</span><span class="chip a'+String(m.age).replace('+','')+'">'+E(m.age)+'</span><span class="ki-badge">KI-SHORTS</span></div><div class="ki-info"><div class="ki-par">'+(m.poster?'<img src="'+E(m.poster)+'" loading="lazy" alt="">':'<span class="ph" style="background:'+E(m.color)+'">'+E(ini(m.title))+'</span>')+'<span class="nb"><b>'+E(m.title)+'</b><span>КРИАП · вертикальный ролик</span></span></div>'+(s.caption?'<p class="ki-cap">'+E(s.caption)+'</p>':'')+'<div class="ki-acts"><button class="bp hot sm" data-tv data-act="kiwatch" data-id="'+E(s.id)+'">▶ Смотреть</button>'+(m.p?'<button class="bg sm" data-tv data-act="kidetail" data-id="'+E(m.p.id)+'">Подробнее</button>':'')+'</div></div><div class="ki-side"><button class="ki-sb'+(kiMute?'':' on')+'"'+(i===0?' id="kiSnd"':'')+' data-tv data-act="kimute">'+(kiMute?'🔇':'🔊')+'</button><button class="ki-sb" data-tv data-act="kireplayone">⟳</button></div><div class="ki-bar"><i data-b="'+i+'"></i></div></section>'}).join('');
 $('#kiList').innerHTML=L.map(function(s,i){var m=kmeta(s);return'<button class="ki-li'+(i===kiI?' on':'')+'" data-tv data-act="kijump" data-i="'+i+'">'+(m.poster?'<img src="'+E(m.poster)+'" loading="lazy" alt="">':'<span class="ph" style="background:'+E(m.color)+'">'+E(ini(m.title))+'</span>')+'<span class="nb"><b>'+E(m.title)+'</b><span>'+E(m.label)+'</span></span></button>'}).join('');
-kiI=cl(kiI,0,L.length-1);f.scrollTop=kiI*f.clientHeight;if(page==='shorts')kiAct(kiI);if(window.KG)window.KG.refresh()}
+kiI=cl(kiI,0,L.length-1);f.scrollTop=kiI*f.clientHeight;if(page==='shorts')kiAct(kiI)}
 $('#kiFeed').addEventListener('scroll',function(){if(kiRaf)return;kiRaf=requestAnimationFrame(function(){kiRaf=0;var f=$('#kiFeed'),i=Math.round(f.scrollTop/(f.clientHeight||1));if(i!==kiI)kiAct(i)})},{passive:true});
-/* ---------- карточка тайтла ---------- */
 function openD(id){var i=it(id);if(!i)return;pushF();dId=id;rDetail();$('#sheet').classList.add('open');$('#sscroll').scrollTop=0;$('#sticky').classList.remove('on');lock();setTimeout(fFirst,150)}
 function closeD(){$('#sheet').classList.remove('open');dId=null;$('#sticky').classList.remove('on');lock();setTimeout(popF,110)}
 function sst(i,s){var t=s.eps.length,se=0;s.eps.forEach(function(e){var h=H[ek(i.id,s.id,e.id)];if(h&&h.done)se++});return{t:t,se:se,d:s.eps.reduce(function(a,e){return a+(e.dur||0)},0)}}
@@ -1251,7 +1276,6 @@ var trb=trs.length?'<div class="dtracks"><div class="dsh"><h2>Музыка та�
 $('#swrap').innerHTML='<div class="dhero" style="--a2:'+ac+';--as:'+rgba(i.color,.3)+';--ad:'+dp2+'"><div class="dcov '+(i.poster?'':'ni')+'">'+(i.poster?'<img src="'+E(i.poster)+'" onerror="this.parentNode.classList.add(\'ni\')">':'')+'<span class="ph">'+E(ini(i.title))+'</span>'+(i.tag?'<img class="dtag" src="'+E(i.tag)+'" loading="lazy" onerror="this.style.display=\'none\'">':'')+'</div><div class="dinfo"><div class="chips"><span class="chip ty">'+(i.type==='movie'?'ФИЛЬМ':'СЕРИАЛ')+'</span><span class="chip a'+String(i.age).replace('+','')+'">'+E(i.age)+'</span></div><h1>'+E(i.title)+'</h1>'+(i.desc?'<p class="ddesc">'+E(i.desc)+'</p>':'')+(r&&r.s==='out'?'<div class="ddate">🗓 Дата выхода: '+E(md(r.t,1))+'</div>':'')+res+'<div class="dact">'+act+'</div></div></div>'+stats+relb+body+kib+spb+trb;
 $('#sticky').innerHTML=(i.poster?'<img src="'+E(i.poster)+'">':'')+'<b>'+E(i.title)+'</b>'+(w.c===''?'<button class="bp acc sm" data-tv data-act="play" data-id="'+E(i.id)+'">Смотреть ▶</button>':'');
 rev();if(window.KG)window.KG.refresh();if(window.KDS)window.KDS()}
-/* ---------- премьера ---------- */
 var RR=152,RC=2*Math.PI*RR;
 function prData(){if(!prId)return null;
 if(prKind==='special'){var s=spc(prId);if(!s)return null;var u=spSoon(s);if(!u)return null;var m=sm(s);return{ti:s.title,su:m.pt+' · СПЕЦСЕРИЯ',po:m.poster,co:m.color,iso:u.iso,t:u.t,te:s.teaser,pl:'playsp',pid:s.id,ta:'spteaser',did:m.p?m.p.id:null}}
@@ -1278,7 +1302,6 @@ var a=$('.pact');if(a)a.innerHTML='<button class="bp acc" data-tv data-act="'+d.
 if(arc)arc.style.strokeDashoffset=0;return}
 var p=prt(l),u=$$('#pinw [data-u]');if(u.length===4){u[0].textContent=p.d;u[1].textContent=z(p.h);u[2].textContent=z(p.m);u[3].textContent=z(p.s)}
 if(arc)arc.style.strokeDashoffset=RC*(1-cl(1-l/2592e6,0,1))}
-/* ---------- видео ---------- */
 function chr(on){if(isF('vo'))on=true;['#vtop','#pipB','#closeB','#floatB'].forEach(function(s){var e=$(s);if(e)e.classList.toggle('hide',!on)})}
 function flushP(){if(!trk.key)return;var v=$('#pbox video');if(!v)return;var d=v.duration,t=v.currentTime;if(!isFinite(d)||d<=0)return;var dn=t/d>=.965;hset(trk.key,Object.assign({},trk.meta,{t:dn?d:t,d:d,done:dn}))}
 function killV(){clearTimeout(chrT);flushP();trk={key:null,meta:null,last:0,joint:false,sig:null};if(vid){try{vid.pause();vid.removeAttribute('src');vid.load()}catch(e){}}vid=null;$('#pbox').innerHTML=''}
@@ -1291,18 +1314,22 @@ if($('#lyr').classList.contains('open'))closeL();if($('#mp').classList.contains(
 pauseA();killV();
 $('#vlogo').src=po||window.KF;$('#vti').textContent=ti||'';$('#vsu').textContent=su||'KRIAP ORIGINAL';
 $('#vo').classList.add('active');document.body.classList.add('vplay');lock();uClosed=false;$('#vload').style.display='grid';
-var v=document.createElement('video');v.controls=true;v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';v.autoplay=true;if(po)v.poster=po;
+var v=document.createElement('video');v.controls=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('webkit-playsinline','');
+v.preload='auto';v.setAttribute('preload','auto');v.setAttribute('fetchpriority','high');v.autoplay=true;if(po)v.poster=po;
 $('#pbox').appendChild(v);vid=v;
 var hid=false,hide=function(){if(hid)return;hid=true;$('#vload').style.display='none'};
-['loadeddata','canplay','playing'].forEach(function(ev){v.addEventListener(ev,hide)});setTimeout(hide,7000);
+['loadeddata','canplay','playing'].forEach(function(ev){v.addEventListener(ev,hide)});
+v.addEventListener('waiting',function(){if(!uClosed)$('#vload').style.display='grid'});
+setTimeout(hide,9000);
 v.addEventListener('error',function(){hide();toast('Видео не загрузилось. Проверьте ссылку.','bad')});
-v.src=url;v.load();var pp=v.play();if(pp&&pp.catch)pp.catch(function(){});mediaMeta(ti,su,po);
+v.src=url;
+var pp=v.play();if(pp&&pp.catch)pp.catch(function(){});mediaMeta(ti,su,po);
 if(o.key){trk={key:o.key,meta:o.meta||{},last:0,joint:!!o.joint,sig:o.sig||null};
 v.addEventListener('loadedmetadata',function(){var d=v.duration;if(o.resume&&isFinite(d)&&o.resume>15&&o.resume<d-20){try{v.currentTime=o.resume}catch(e){}if(!o.joint)toast('Продолжаем с '+ft(o.resume),'ok')}});
 v.addEventListener('timeupdate',function(){var n=Date.now();if(n-trk.last<4500)return;trk.last=n;flushP()});
 v.addEventListener('ended',function(){var d=v.duration||0;hset(trk.key,Object.assign({},trk.meta,{t:d,d:d,done:true}));rAll();toast('Отмечено как просмотренное','ok')})}
 if(o.joint){v.addEventListener('play',function(){if(!W.app)roomAct(true)});
-v.addEventListener('pause',function(){if(!W.app&&v.currentTime<(v.duration||1e9)-.4)roomAct(false)});
+v.addEventListener('pause',function(){if(!W.app&&!v.seeking&&v.currentTime<(v.duration||1e9)-.4)roomAct(false)});
 v.addEventListener('seeked',function(){if(!W.app)roomAct(!v.paused)})}
 v.addEventListener('enterpictureinpicture',function(){pipOn=true;$('#pipB').classList.add('on');chr(false)});
 v.addEventListener('leavepictureinpicture',function(){pipOn=false;$('#pipB').classList.remove('on');if(!uClosed&&$('#vo').classList.contains('active')){chr(true);if(v.paused)v.play().catch(function(){})}});
@@ -1336,7 +1363,6 @@ for(var s=0;s<i.seasons.length;s++)for(var e=0;e<i.seasons[s].eps.length;e++)if(
 if(isoon(i))return openPr(i.id);toast('Видео ещё не добавлено','w')}
 function openItem(id){var i=it(id);if(!i)return;isoon(i)?openPr(id):openD(id)}
 function openSp(id){var s=spc(id);if(!s)return;spSoon(s)?openPr(id,'special'):playSp(s,false)}
-/* ---------- музыка ---------- */
 var au=new Audio();au.preload='auto';
 var cur=null,que=[],qi=-1,shf=false,rp='all',tab='queue',ctx=null,ana=null,srcN=null,dst=null,fq=null,vRaf=0,vL=0,rc=false,vol=.85,mut=false,lsz=25,lau=false;
 var ap={on:false,cv:null,cx:null,raf:0,st:null,img:null};
@@ -1355,7 +1381,7 @@ dst=ctx.createMediaStreamDestination();srcN.connect(ana);ana.connect(ctx.destina
 function playTr(id,auto){var t=trk_(id);if(!t)return toast('Трек не найден','w');if(!t.audio)return toast('У трека нет ссылки на аудио','w');
 if($('#vo').classList.contains('active')&&!isF('vo'))closeV();kiPause();
 cur=t;rc=false;que=fTr().length?fTr():DB.tracks.slice();if(!que.some(function(x){return x.id===t.id}))que=DB.tracks.slice();qi=que.findIndex(function(x){return x.id===t.id});
-au.crossOrigin='anonymous';au.src=t.audio;au.load();
+au.crossOrigin='anonymous';au.src=t.audio;
 if(auto!==false){var p=au.play();if(p&&p.catch)p.catch(function(){toast('Нажмите «Играть», чтобы начать','w')})}
 pMP();rMu();dock();if($('#lyr').classList.contains('open'))pL();
 if('mediaSession' in navigator){try{navigator.mediaSession.metadata=new MediaMetadata({title:t.title,artist:tsub(t),album:'КРИАП',artwork:t.cover?[{src:t.cover,sizes:'512x512'}]:[]});
@@ -1477,12 +1503,12 @@ au.addEventListener('timeupdate',seekUI);
 au.addEventListener('loadedmetadata',function(){if(cur&&isFinite(au.duration)&&au.duration>0&&Math.abs((cur.dur||0)-au.duration)>1){cur.dur=Math.round(au.duration);save()}seekUI()});
 au.addEventListener('ended',function(){nextT(true)});
 au.addEventListener('error',function(){if(!cur)return;if(au.crossOrigin&&!rc){rc=true;ana=null;try{if(srcN){srcN.disconnect();srcN=null}if(ctx){ctx.close();ctx=null}}catch(e){}
-au.crossOrigin=null;au.src=cur.audio;au.load();au.play().catch(function(){});return}toast('Трек не загрузился. Проверьте ссылку.','bad')});
+au.crossOrigin=null;au.src=cur.audio;au.play().catch(function(){});return}toast('Трек не загрузился. Проверьте ссылку.','bad')});
 function seekIn(v){var d=au.duration;if(!isFinite(d)||d<=0)return;au.currentTime=v/1000*d;seekUI()}
 $('#mseek').oninput=function(){seekIn(+this.value)};$('#lseek').oninput=function(){seekIn(+this.value)};
 $('#volR').oninput=function(){vol=cl(this.value/100,0,1);au.volume=vol;if(vol>0&&mut){mut=false;au.muted=false}sP();icons()};
-/* ---------- совместный просмотр ---------- */
-var W={mode:'host',code:null,host:false,room:null,mem:[],loc:false,t1:0,t2:0,ch:null,app:false,rev:-1,pk:null,name:'',attach:false,lastSig:null,uiSig:'',jSig:''};
+/* ---------- СОВМЕСТНЫЙ ПРОСМОТР: мгновенная синхронизация ---------- */
+var W={mode:'host',code:null,host:false,room:null,mem:[],loc:false,t1:0,t2:0,ch:null,app:0,rev:-1,pk:null,name:'',attach:false,lastSig:null,uiSig:'',jSig:'',ws:null,hb:0,rtTry:0};
 try{W.name=localStorage.getItem(MK)||''}catch(e){}
 if(!W.name){W.name='Гость-'+Math.random().toString(36).slice(2,5).toUpperCase();try{localStorage.setItem(MK,W.name)}catch(e){}}
 W.me=uid();
@@ -1490,49 +1516,69 @@ function rk(c){return'kriap.room.'+c}function mkk(c){return'kriap.mem.'+c}
 function genCode(){var s='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',o='';for(var i=0;i<6;i++)o+=s[Math.floor(Math.random()*s.length)];return o}
 function rRow(c,r){return{id:'room_'+c,kind:'item',payload:Object.assign({__k:'room',code:c},r),position:9000}}
 function mRow(c,m){return{id:'room_'+c+'_m_'+m.id,kind:'item',payload:Object.assign({__k:'rmem',code:c},m),position:9100}}
+function guard(on){W.app=on?Date.now():0}
+function busy(){return W.app&&Date.now()-W.app<700}
 async function rWrite(r){if(!W.code)return;W.room=r;
 if(W.loc){try{localStorage.setItem(rk(W.code),JSON.stringify(r))}catch(e){}if(W.ch)try{W.ch.postMessage({t:'r',r:r})}catch(e){}rWatch();return}
 try{await ups([rRow(W.code,r)]);CL.write='ok'}catch(e){W.loc=true;openCh();try{localStorage.setItem(rk(W.code),JSON.stringify(r))}catch(x){}}
 rWatch()}
 async function rRead(){if(!W.code)return null;
 if(W.loc){try{return JSON.parse(localStorage.getItem(rk(W.code))||'null')}catch(e){return null}}
-try{var r=await rest('/rest/v1/'+TB+'?id=eq.room_'+W.code+'&select=payload',null,8000),j=await r.json();return j&&j[0]?j[0].payload:null}catch(e){return null}}
+try{var r=await rest('/rest/v1/'+TB+'?id=eq.room_'+W.code+'&select=payload',null,7000),j=await r.json();return j&&j[0]?j[0].payload:null}catch(e){return null}}
 async function mWrite(){if(!W.code)return;var m={id:W.me,name:W.name,host:W.host,ts:Date.now()};
 if(W.loc){var a={};try{a=JSON.parse(localStorage.getItem(mkk(W.code))||'{}')}catch(e){}a[W.me]=m;try{localStorage.setItem(mkk(W.code),JSON.stringify(a))}catch(e){}if(W.ch)try{W.ch.postMessage({t:'m'})}catch(e){}return}
 try{await ups([mRow(W.code,m)])}catch(e){}}
 async function mRead(){if(!W.code)return[];var n=Date.now(),o=[];
 if(W.loc){var a={};try{a=JSON.parse(localStorage.getItem(mkk(W.code))||'{}')}catch(e){}Object.keys(a).forEach(function(k){if(n-a[k].ts<22000)o.push(a[k])});return o}
-try{var r=await rest('/rest/v1/'+TB+'?id=like.room_'+W.code+'_m_*&select=payload',null,8000),j=await r.json();
+try{var r=await rest('/rest/v1/'+TB+'?id=like.room_'+W.code+'_m_*&select=payload',null,7000),j=await r.json();
 (j||[]).forEach(function(x){var p=x.payload;if(p&&n-p.ts<22000)o.push(p)});return o}catch(e){return[]}}
 function openCh(){if(W.ch||!window.BroadcastChannel||!W.code)return;
 try{W.ch=new BroadcastChannel('kriap-room-'+W.code);W.ch.onmessage=function(e){if(e.data&&e.data.t==='r'){W.room=e.data.r;applyRoom();rWatch()}else if(e.data&&e.data.t==='m')mRead().then(function(m){W.mem=m;rWatch()})}}catch(e){}}
+function closeRT(){if(W.hb){clearInterval(W.hb);W.hb=0}if(W.ws){try{W.ws.onclose=null;W.ws.close()}catch(e){}W.ws=null}}
+function openRT(){if(!W.code||W.loc||W.ws||!window.WebSocket)return;
+var code=W.code,ref=1;
+try{var ws=new WebSocket(API.replace(/^https:/,'wss:')+'/realtime/v1/websocket?apikey='+AK+'&vsn=1.0.0&access_token='+encodeURIComponent(tok()));
+W.ws=ws;
+ws.onopen=function(){if(W.code!==code){try{ws.close()}catch(e){}return}
+try{ws.send(JSON.stringify({topic:'realtime:kriap_room_'+code,event:'phx_join',payload:{config:{postgres_changes:[{event:'*',schema:'public',table:TB,filter:'id=eq.room_'+code}]}},ref:String(ref++)}))}catch(e){}
+W.hb=setInterval(function(){try{ws.send(JSON.stringify({topic:'phoenix',event:'heartbeat',payload:{},ref:String(ref++)}))}catch(e){}},25000)};
+ws.onmessage=function(ev){try{var m=JSON.parse(ev.data);
+if(m.event==='postgres_changes'){var d=m.payload&&m.payload.data,rec=d&&(d.record||(d.old_record));
+if(rec&&rec.payload&&rec.payload.__k==='room'&&W.code===code){W.room=rec.payload;applyRoom();rWatch();pJbar()}}}catch(e){}};
+ws.onerror=function(){try{ws.close()}catch(e){}};
+ws.onclose=function(){if(W.hb){clearInterval(W.hb);W.hb=0}if(W.ws===ws)W.ws=null;if(W.code===code&&!W.loc)setTimeout(openRT,2500)};
+}catch(e){W.ws=null}}
 function startRoom(){if(W.code&&W.host){rWatch(true);toast('Комната уже создана. Ключ: '+W.code,'ok');return}
-W.host=true;W.code=genCode();W.loc=false;W.rev=-1;W.attach=false;W.lastSig=null;W.uiSig='';
-var r={code:W.code,host:W.me,hostName:W.name,item:null,playing:false,t:0,rev:1,by:W.me,ts:Date.now()};
+W.host=true;W.code=genCode();W.loc=false;W.rev=1;W.attach=false;W.lastSig=null;W.uiSig='';
+var r={code:W.code,host:W.me,hostName:W.name,item:null,playing:false,t:0,rev:1,by:W.me,ts:now()};
 W.room=r;W.mem=[{id:W.me,name:W.name,host:true,ts:Date.now()}];
 try{localStorage.setItem(rk(W.code),JSON.stringify(r))}catch(e){}
-poll();rWatch(true);toast('Комната создана. Ключ: '+W.code,'ok');
+poll();openRT();rWatch(true);toast('Комната создана. Ключ: '+W.code,'ok');
 (function(){var code=W.code;(async function(){
-try{await ups([rRow(code,r)]);CL.write='ok';if(W.code===code)W.loc=false}
+try{await ups([rRow(code,r)]);CL.write='ok';if(W.code===code){W.loc=false;openRT()}}
 catch(e){if(W.code!==code)return;W.loc=true;openCh()}
 await mWrite();var m=await mRead();if(W.code===code&&m.length)W.mem=m;if(W.code===code)rWatch()})()})()}
 async function joinRoom(c){c=String(c||'').trim().toUpperCase().replace(/\s/g,'');if(c.length<4)return toast('Введите ключ комнаты','w');
 toast('Ищем комнату '+c+'…','ok');W.host=false;W.code=c;W.loc=false;W.rev=-1;W.attach=true;W.lastSig=null;W.uiSig='';
 var r=await rRead();if(!r){W.loc=true;openCh();r=await rRead()}
 if(!r){W.code=null;W.loc=false;W.attach=false;rWatch(true);return toast('Комната с таким ключом не найдена','bad')}
-W.room=r;await mWrite();W.mem=await mRead();poll();rWatch(true);toast('Вы подключились к комнате '+c,'ok');applyRoom(true)}
-function poll(){stopPoll();W.t1=setInterval(async function(){if(!W.code||document.hidden)return;
-var r=await rRead();if(r){W.room=r;applyRoom()}var m=await mRead();if(m.length)W.mem=m;rWatch();pJbar()},2600);
+W.room=r;W.rev=r.rev||0;await mWrite();W.mem=await mRead();poll();openRT();rWatch(true);toast('Вы подключились к комнате '+c,'ok');applyRoom(true)}
+function poll(){stopPoll();
+W.t1=setInterval(async function(){if(!W.code||document.hidden)return;
+if(!W.ws||W.ws.readyState!==1){var r=await rRead();if(r){W.room=r;applyRoom()}}
+var m=await mRead();if(m.length)W.mem=m;rWatch();pJbar()},900);
 W.t2=setInterval(function(){if(!document.hidden)mWrite()},5000);mWrite()}
 function stopPoll(){clearInterval(W.t1);clearInterval(W.t2);W.t1=W.t2=0}
-function leaveRoom(){stopPoll();if(W.ch){try{W.ch.close()}catch(e){}W.ch=null}W.attach=false;
+function leaveRoom(){stopPoll();closeRT();if(W.ch){try{W.ch.close()}catch(e){}W.ch=null}W.attach=false;
 if(trk.joint){uClosed=true;killV();$('#vo').classList.remove('active','flt');document.body.classList.remove('vplay');lock()}
 W.code=null;W.room=null;W.mem=[];W.host=false;W.loc=false;W.rev=-1;W.lastSig=null;W.uiSig='';pJbar();rWatch(true);toast('Вы вышли из комнаты','ok')}
 function roomAct(p){if(!W.code||!W.room||!W.attach)return;var v=$('#pbox video');
-var r=Object.assign({},W.room,{playing:!!p,t:v?v.currentTime:(W.room.t||0),rev:(W.room.rev||0)+1,by:W.me,ts:Date.now()});W.room=r;W.rev=r.rev;rWrite(r)}
+var r=Object.assign({},W.room,{playing:!!p,t:v?v.currentTime:(W.room.t||0),rev:(W.room.rev||0)+1,by:W.me,ts:now()});
+W.room=r;W.rev=r.rev;guard(true);rWrite(r);setTimeout(function(){guard(false)},450)}
 function pickStart(sel){if(!W.code||!W.host)return toast('Выбирать может только главный','w');
-var r=Object.assign({},W.room,{item:sel,playing:true,t:0,rev:(W.room.rev||0)+1,by:W.me,ts:Date.now()});
+var r=Object.assign({},W.room,{item:sel,playing:true,t:0,rev:(W.room.rev||0)+1,by:W.me,ts:now()});
 W.room=r;W.rev=r.rev;W.attach=true;W.lastSig=null;rWrite(r);closePk();applyRoom(true)}
+function target(){var r=W.room;if(!r||!r.item)return null;var t=+r.t||0;if(r.playing)t+=(now()-(+r.ts||now()))/1000;return Math.max(0,t)}
 function applyRoom(force){var r=W.room;if(!r||!r.item){pJbar();return}
 var sig=JSON.stringify(r.item);if(sig!==W.lastSig){W.lastSig=sig;W.attach=true}
 if(!W.attach&&!force){pJbar();return}if(force)W.attach=true;
@@ -1540,24 +1586,40 @@ var v=$('#pbox video');
 if(force||trk.sig!==sig||!v){var i=it(r.item.iid);if(!i)return;var url,ti,su,key,meta,po=i.poster;
 if(r.item.kind==='movie'){url=i.video;ti=i.title;su='СОВМЕСТНО · ФИЛЬМ';key='j:'+W.code+':'+mk(i.id);meta={kind:'movie',iid:i.id,title:i.title,sub:'Совместно · фильм',poster:po,color:i.color}}
 else{var s=i.seasons[r.item.si];if(!s)return;var e=s.eps[r.item.ei];if(!e)return;url=e.video;ti=e.title;su='СОВМЕСТНО · '+i.title;key='j:'+W.code+':'+ek(i.id,s.id,e.id);meta={kind:'episode',iid:i.id,sid:s.id,eid:e.id,title:i.title,sub:'Совместно · '+s.title+' · '+e.title,poster:po,color:i.color}}
-if(!url)return;W.app=true;playSrc(url,po,ti,su,{key:key,meta:meta,joint:true,sig:sig,resume:r.t||0});
-setTimeout(function(){var vv=$('#pbox video');if(vv){try{vv.currentTime=r.t||0}catch(e){}if(r.playing)vv.play().catch(function(){});else vv.pause()}W.app=false;W.rev=r.rev||0;pJbar();rWatch()},600);return}
-if((r.rev||0)!==W.rev){W.rev=r.rev||0;W.app=true;
-if(Math.abs(v.currentTime-(r.t||0))>1.6){try{v.currentTime=r.t||0}catch(e){}}
-if(r.playing&&v.paused)v.play().catch(function(){});if(!r.playing&&!v.paused)v.pause();
-setTimeout(function(){W.app=false},400)}pJbar()}
+if(!url)return;guard(true);W.rev=r.rev||0;
+playSrc(url,po,ti,su,{key:key,meta:meta,joint:true,sig:sig,resume:target()||0});
+setTimeout(function(){guard(false);syncNow(true);pJbar();rWatch()},500);return}
+if(busy())return;
+if((r.rev||0)!==W.rev&&r.by!==W.me){W.rev=r.rev||0;syncNow(true)}
+pJbar()}
+function syncNow(hard){var v=$('#pbox video'),r=W.room;if(!v||!r||!r.item||!W.attach)return;
+var tg=target();if(tg==null||!isFinite(v.duration))return;
+tg=Math.min(tg,Math.max(0,(v.duration||tg)-.2));
+var diff=tg-v.currentTime;
+if(r.playing&&v.paused){var p=v.play();if(p&&p.catch)p.catch(function(){})}
+if(!r.playing&&!v.paused)v.pause();
+if(hard||Math.abs(diff)>1.2){try{v.currentTime=tg}catch(e){}v.playbackRate=1}
+else if(r.playing){v.playbackRate=cl(1+diff*.5,.9,1.12)}
+else v.playbackRate=1}
+setInterval(function(){if(!trk.joint||!W.attach||!W.room||busy())return;var v=$('#pbox video');if(!v||v.seeking||v.readyState<2)return;
+syncNow(false);
+var tg=target(),el=$('#jsync');
+if(el&&tg!=null){var d=Math.abs(tg-v.currentTime);el.textContent=d<.35?'· синхронно':'· выравнивание '+d.toFixed(1)+' с'}
+if(v.paused||!W.room.playing)return;
+if(W.host||W.room.by===W.me){if(!W.hbT||Date.now()-W.hbT>4000){W.hbT=Date.now();
+var r=Object.assign({},W.room,{t:v.currentTime,ts:now(),playing:true});W.room=r;rWrite(r)}}},350);
 function pJbar(){var b=$('#jbar');if(!b)return;var on=!!(W.code&&trk.joint),sig=on?(W.code+'|'+W.mem.length):'';
 if(sig===W.jSig)return;W.jSig=sig;
 if(!on){b.classList.remove('on');b.innerHTML='';return}
-b.classList.add('on');b.innerHTML='<span>👥 Комната</span><b>'+E(W.code)+'</b><span>· '+(W.mem.length||1)+' чел.</span><button data-tv data-act="go" data-p="watch">Панель</button><button data-tv data-act="wleave">Выйти</button>'}
+b.classList.add('on');b.innerHTML='<span>👥 Комната</span><b>'+E(W.code)+'</b><span>· '+(W.mem.length||1)+' чел.</span><span id="jsync">· синхронно</span><button data-tv data-act="go" data-p="watch">Панель</button><button data-tv data-act="wleave">Выйти</button>'}
 function rWatch(force){var b=$('#wBody');if(!b)return;if(page!=='watch'&&!force)return;
 var ae=document.activeElement;if(!force&&ae&&ae.closest&&ae.closest('#wBody')&&/^(INPUT|TEXTAREA)$/.test(ae.tagName))return;
-var r=W.room||{},sig=W.mode+'|'+(W.code||'')+'|'+(W.host?1:0)+'|'+(W.loc?1:0)+'|'+(W.attach?1:0)+'|'+JSON.stringify(r.item||null)+'|'+(r.playing?1:0)+'|'+W.mem.map(function(m){return m.id+m.name}).join(',');
+var r=W.room||{},sig=W.mode+'|'+(W.code||'')+'|'+(W.host?1:0)+'|'+(W.loc?1:0)+'|'+(W.attach?1:0)+'|'+JSON.stringify(r.item||null)+'|'+(r.playing?1:0)+'|'+(W.ws?1:0)+'|'+W.mem.map(function(m){return m.id+m.name}).join(',');
 if(!force&&sig===W.uiSig)return;W.uiSig=sig;
 $$('#wTabs button').forEach(function(x){x.classList.toggle('on',x.dataset.m===W.mode)});
 if(!W.code){b.innerHTML=W.mode==='host'
-?'<div class="wgrid"><div class="wc"><h3>👑 Создать комнату</h3><p class="hint" style="font-size:13px">Вы получите личный ключ. Передайте его друзьям — они подключатся во вкладке «Подключиться». Ключ действует, пока вы в комнате.</p><div class="fld"><label>Ваше имя в комнате</label><input type="text" id="wName" value="'+E(W.name)+'" maxlength="18"></div><div class="edact"><button class="bp acc" data-tv data-act="wcreate">Создать комнату и получить ключ</button></div></div><div class="wc"><h3>Как это работает</h3><div class="wsteps"><div class="wm"><span class="av">1</span><span class="nb"><b>Создайте комнату</b><span>Ключ появится сразу</span></span></div><div class="wm"><span class="av">2</span><span class="nb"><b>Друзья вводят ключ</b><span>Вы увидите их в списке</span></span></div><div class="wm"><span class="av">3</span><span class="nb"><b>Нажмите «Смотреть»</b><span>Выберите фильм или сериал</span></span></div><div class="wm"><span class="av">4</span><span class="nb"><b>Пауза общая для всех</b><span>История — отдельная</span></span></div></div></div></div>'
-:'<div class="wgrid"><div class="wc"><h3>🔗 Подключиться по ключу</h3><p class="hint" style="font-size:13px">Попросите у главного ключ комнаты — шесть символов. После подключения фильм запустится у вас автоматически.</p><div class="fld"><label>Ваше имя</label><input type="text" id="wName" value="'+E(W.name)+'" maxlength="18"></div><div class="fld"><label>Ключ комнаты</label><input type="text" id="wKey" placeholder="ABC123" maxlength="6" autocomplete="off" style="text-transform:uppercase;font-family:Unbounded,sans-serif;letter-spacing:4px;font-size:20px"></div><div class="edact"><button class="bp acc" data-tv data-act="wjoin">Подключиться</button></div></div><div class="wc"><h3>Что вы получите</h3><div class="wsteps"><div class="wm g"><span class="av">✓</span><span class="nb"><b>Синхронный просмотр</b><span>Старт, пауза и перемотка — общие</span></span></div><div class="wm g"><span class="av">✓</span><span class="nb"><b>Своя пауза</b><span>Поставите вы — встанет у всех</span></span></div><div class="wm g"><span class="av">✓</span><span class="nb"><b>Отдельная история</b><span>Не смешивается с личной</span></span></div></div></div></div>';
+?'<div class="wgrid"><div class="wc"><h3>👑 Создать комнату</h3><p class="hint" style="font-size:13px">Вы получите личный ключ. Передайте его друзьям — они подключатся во вкладке «Подключиться». Ключ действует, пока вы в комнате.</p><div class="fld"><label>Ваше имя в комнате</label><input type="text" id="wName" value="'+E(W.name)+'" maxlength="18"></div><div class="edact"><button class="bp acc" data-tv data-act="wcreate">Создать комнату и получить ключ</button></div></div><div class="wc"><h3>Как это работает</h3><div class="wsteps"><div class="wm"><span class="av">1</span><span class="nb"><b>Создайте комнату</b><span>Ключ появится сразу</span></span></div><div class="wm"><span class="av">2</span><span class="nb"><b>Друзья вводят ключ</b><span>Вы увидите их в списке</span></span></div><div class="wm"><span class="av">3</span><span class="nb"><b>Нажмите «Смотреть»</b><span>Выберите фильм или сериал</span></span></div><div class="wm"><span class="av">4</span><span class="nb"><b>Пауза общая для всех</b><span>Картинка выравнивается сама</span></span></div></div></div></div>'
+:'<div class="wgrid"><div class="wc"><h3>🔗 Подключиться по ключу</h3><p class="hint" style="font-size:13px">Попросите у главного ключ комнаты — шесть символов. После подключения фильм запустится у вас автоматически и в той же секунде.</p><div class="fld"><label>Ваше имя</label><input type="text" id="wName" value="'+E(W.name)+'" maxlength="18"></div><div class="fld"><label>Ключ комнаты</label><input type="text" id="wKey" placeholder="ABC123" maxlength="6" autocomplete="off" style="text-transform:uppercase;font-family:Unbounded,sans-serif;letter-spacing:4px;font-size:20px"></div><div class="edact"><button class="bp acc" data-tv data-act="wjoin">Подключиться</button></div></div><div class="wc"><h3>Что вы получите</h3><div class="wsteps"><div class="wm g"><span class="av">✓</span><span class="nb"><b>Синхронный просмотр</b><span>Старт, пауза и перемотка — общие</span></span></div><div class="wm g"><span class="av">✓</span><span class="nb"><b>Без задержки</b><span>Позиция считается по серверным часам</span></span></div><div class="wm g"><span class="av">✓</span><span class="nb"><b>Отдельная история</b><span>Не смешивается с личной</span></span></div></div></div></div>';
 if(window.KG)window.KG.refresh();return}
 var mm=W.mem.slice().sort(function(a,c){return(c.host?1:0)-(a.host?1:0)});
 if(!mm.some(function(m){return m.id===W.me}))mm.unshift({id:W.me,name:W.name,host:W.host});
@@ -1567,7 +1629,7 @@ var state=!r.item?'<span class="wbadge wait">⏳ ожидание выбора</
 var mh=mm.map(function(m){return'<div class="wm '+(m.host?'':'g')+'"><span class="av">'+E(ini(m.name))+'</span><span class="nb"><b>'+E(m.name)+(m.id===W.me?' · вы':'')+'</b><span>'+(m.host?'Главный':'Гость')+'</span></span><span class="wok">✓ на связи</span></div>'}).join('');
 var acts=W.host?'<button class="bp acc" data-tv data-act="wpick">▶ Смотреть</button>':'';
 if(r.item)acts+='<button class="bg" data-tv data-act="wopen">'+(W.attach&&trk.joint?'Вернуться к просмотру':'Открыть просмотр')+'</button><button class="bg" data-tv data-act="wtog">'+(r.playing?'⏸ Пауза для всех':'▶ Продолжить всем')+'</button><button class="bg" data-tv data-act="wsync">⟳ Синхронизировать</button>';
-b.innerHTML='<div class="wgrid"><div class="wc"><h3>'+(W.host?'👑 Вы главный':'🔗 Вы подключены')+'</h3><div class="keyb"><span class="k">'+E(W.code)+'</span><span class="kb"><button class="bg sm" data-tv data-act="wcopy">Скопировать</button><button class="bg sm" data-tv data-act="wleave">Выйти</button></span></div><div style="display:flex;gap:8px;flex-wrap:wrap"><span class="wbadge '+(W.loc?'loc':'live')+'">'+(W.loc?'⚠ Локальный режим':'● Онлайн-комната')+'</span><span class="wbadge">'+mm.length+' '+pl(mm.length,['участник','участника','участников'])+'</span>'+state+'</div><div class="wnow">'+(po?'<img src="'+E(po)+'" onerror="this.style.display=\'none\'">':'')+'<span class="nb"><b>'+E(t1)+'</b><span>'+E(t2)+'</span></span></div><div class="edact">'+acts+'</div>'+(W.loc?'<p class="hint">Комната работает между вкладками этого браузера. Для гостей с других устройств включите открытую запись в разделе «Облако» админки.</p>':'')+'</div><div class="wc"><h3>Участники</h3><div class="wmem">'+mh+'</div></div></div>';
+b.innerHTML='<div class="wgrid"><div class="wc"><h3>'+(W.host?'👑 Вы главный':'🔗 Вы подключены')+'</h3><div class="keyb"><span class="k">'+E(W.code)+'</span><span class="kb"><button class="bg sm" data-tv data-act="wcopy">Скопировать</button><button class="bg sm" data-tv data-act="wleave">Выйти</button></span></div><div style="display:flex;gap:8px;flex-wrap:wrap"><span class="wbadge '+(W.loc?'loc':'live')+'">'+(W.loc?'⚠ Локальный режим':(W.ws?'● Мгновенная связь':'● Онлайн-комната'))+'</span><span class="wbadge">'+mm.length+' '+pl(mm.length,['участник','участника','участников'])+'</span>'+state+'</div><div class="wnow">'+(po?'<img src="'+E(po)+'" onerror="this.style.display=\'none\'">':'')+'<span class="nb"><b>'+E(t1)+'</b><span>'+E(t2)+'</span></span></div><div class="edact">'+acts+'</div>'+(W.loc?'<p class="hint">Комната работает между вкладками этого браузера. Для гостей с других устройств включите открытую запись в разделе «Облако» админки.</p>':'')+'</div><div class="wc"><h3>Участники</h3><div class="wmem">'+mh+'</div></div></div>';
 if(window.KG)window.KG.refresh()}
 function openPk(){if(!W.code)return toast('Сначала создайте комнату','w');if(!W.host)return toast('Выбирать может только главный','w');
 pushF();W.pk=null;rPk();$('#pick').classList.add('open');lock();setTimeout(fFirst,140)}
@@ -1580,7 +1642,6 @@ if(window.KG)window.KG.refresh();return}
 var L=DB.items.filter(function(i){return i.type==='movie'?!!i.video&&out(i.release):serOk(i)});
 w.innerHTML='<div class="phead"><h2>Что смотрим вместе?</h2><p>Список доступен для совместного просмотра прямо сейчас.</p></div>'+(L.length?'<div class="pgrid">'+L.map(function(i){return'<button class="pit" data-tv data-act="'+(i.type==='movie'?'pkmov':'pkser')+'" data-id="'+E(i.id)+'">'+(i.poster?'<img src="'+E(i.poster)+'">':'<span class="ph" style="background:'+E(i.color)+'">'+E(ini(i.title))+'</span>')+'<span class="nb"><b>'+E(i.title)+'</b><span>'+(i.type==='movie'?'Фильм':epn(i)+' '+pl(epn(i),['серия','серии','серий']))+'</span></span></button>'}).join('')+'</div>':'<div class="empty-l">В каталоге пока нет доступных фильмов и сериалов.</div>');
 if(window.KG)window.KG.refresh()}
-/* ---------- админка ---------- */
 function nItem(){return{id:'',type:'movie',title:'',age:'12+',color:'#ff6a00',poster:'',tag:'',desc:'',video:'',dur:0,teaser:'',only:false,release:'',tent:'',pub:'',created:'',seasons:[]}}
 function nSpec(){return{id:'',itemId:'',title:'',desc:'',video:'',dur:0,teaser:'',release:'',tent:'',pub:'',created:''}}
 function nTrk(){return{id:'',title:'',artist:'',kind:'collab',itemId:'',cover:'',audio:'',lyrics:'',color:'#8b5cf6',dur:0}}
@@ -1607,7 +1668,7 @@ return'<div class="epe"><div class="epl"><span class="n">'+(ei+1)+'</span><input
 function edT(){var t=eT;return'<div class="ed"><div class="edm"><div class="edh"><button class="ib" data-tv data-act="cancel">←</button><h3>'+(t.id?'Редактирование трека':'Новый трек')+'</h3></div><div class="fld"><label>Тип трека</label><div class="seg vio"><button class="'+(t.kind==='movie'?'on':'')+'" data-tv data-act="trkind" data-v="movie">🎬 Для фильма</button><button class="'+(t.kind==='series'?'on':'')+'" data-tv data-act="trkind" data-v="series">📺 Для сериала</button><button class="'+(t.kind==='collab'?'on':'')+'" data-tv data-act="trkind" data-v="collab">🤝 Коллаб</button></div></div><div class="g2"><div class="fld"><label>Название</label><input type="text" data-tv data-b="title" value="'+E(t.title)+'"></div><div class="fld"><label>Исполнитель</label><input type="text" data-tv data-b="artist" value="'+E(t.artist)+'"></div></div>'+(t.kind==='collab'?'':'<div class="fld"><label>Привязать к тайтлу</label><select data-tv data-b="itemId">'+opts(t.itemId,function(i){return i.type===t.kind})+'</select></div>')+'<div class="fld"><label>Обложка</label><input type="text" data-tv data-b="cover" value="'+E(t.cover)+'"></div><div class="fld"><label>Аудио — прямая ссылка</label><input type="text" data-tv data-b="audio" value="'+E(t.audio)+'"></div><div class="fld"><label>Длительность</label><div class="drow"><span class="dbadge" data-dur="audio">'+(ft(t.dur)||'не определена')+'</span><button class="bg sm" data-tv data-act="prau">⟳ Определить</button></div></div><div class="fld"><label>Цвет</label><div class="crow"><input type="color" data-tv data-b="color" value="'+E(t.color)+'"><div class="sws">'+PRE.map(function(c){return'<button class="sw '+(c.toLowerCase()===String(t.color).toLowerCase()?'on':'')+'" data-tv data-act="swt" data-c="'+c+'" style="background:'+c+'"></button>'}).join('')+'</div></div></div><div class="fld"><label>Текст песни</label><textarea class="ly" data-tv data-b="lyrics">'+E(t.lyrics)+'</textarea></div><div class="edact"><button class="bp vio" data-tv data-act="savet">Сохранить трек</button><button class="bg" data-tv data-act="cancel">Отмена</button></div></div><aside class="eds"><div class="slbl">Предпросмотр</div><div id="pvT"></div></aside></div>'}
 function edB(){var b=eB;return'<div class="ed"><div class="edm"><div class="edh"><button class="ib" data-tv data-act="cancel">←</button><h3>'+(b.id?'Редактирование баннера':'Новый баннер')+'</h3></div><div class="fld"><label>Название</label><input type="text" data-tv data-b="title" value="'+E(b.title)+'"></div><div class="fld"><label>Мини-описание</label><textarea data-tv data-b="subtitle">'+E(b.subtitle)+'</textarea></div><div class="fld"><label>Фон — ссылка</label><input type="text" data-tv data-b="image" value="'+E(b.image)+'"></div><div class="fld"><label>Привязать к тайтлу</label><select data-tv data-b="itemId">'+opts(b.itemId)+'</select></div><div class="edact"><button class="bp acc" data-tv data-act="saveb">Сохранить баннер</button><button class="bg" data-tv data-act="cancel">Отмена</button></div></div><aside class="eds"><div class="slbl">Предпросмотр</div><div id="pvB"></div></aside></div>'}
 function cloudV(){var s=ST[CL.st]||ST.init,adm=CL.user&&CL.user.id===UID;
-return'<div class="cw"><div class="cs '+CL.st+'" data-cs><i></i><div><b>'+E(s[0])+'</b><span>'+E(CL.msg||s[1])+'</span></div></div><div class="cact"><button class="bp cool sm" data-tv data-act="diag">🩺 Диагностика</button><button class="bg sm" data-tv data-act="tsync">🕒 Сверить время</button><button class="bg sm" data-tv data-act="diagw">Проверить запись</button><button class="bg sm" data-tv data-act="pull">⭳ Загрузить из облака</button><button class="bg sm" data-tv data-act="push">⭱ Отправить всё</button><button class="bg sm" data-tv data-act="flush">↻ Очередь (<span data-q>'+CL.q.length+'</span>)</button></div><div class="cc"><h4>🩺 Результаты диагностики</h4><div class="diag" id="diag"></div></div><div class="cgrid"><div class="cc"><h4>🔌 Чтение и запись</h4><div class="kv"><span>Чтение каталога</span><b data-read>—</b></div><div class="kv"><span>Запись в облако</span><b data-write>—</b></div><div class="kv"><span>Сейчас по МСК</span><b data-msk>'+clk()+'</b></div><div class="kv"><span>Источник времени</span><b data-ts>'+E(tsrc())+'</b></div><div class="kv"><span>Расхождение часов</span><b data-off>'+Math.round(NET.off/1000)+' с</b></div></div><div class="cc"><h4>📶 Связь</h4><div class="kv"><span>Сеть</span><b data-on>'+(NET.on?'в сети':'нет сети')+'</b></div><div class="kv"><span>Задержка</span><b data-lat>'+(NET.lat?NET.lat+' мс':'—')+'</b></div><div class="kv"><span>Ошибка</span><b data-err>'+E(NET.err||'нет')+'</b></div><div class="kv"><span>Синхронизация</span><b data-last>'+(CL.sync?clk(CL.sync)+' МСК':'—')+'</b></div></div></div><div class="cgrid"><div class="cc"><h4>☁️ Хранилище</h4><div class="kv"><span>Таблица</span><b>'+TB+'</b></div><div class="kv"><span>Администратор</span><b><span class="uid">'+E(UID)+'</span></b></div><div class="kv"><span>Тайтлов / спец / shorts / треков</span><b>'+DB.items.length+' / '+DB.specials.length+' / '+DB.shorts.length+' / '+DB.tracks.length+'</b></div></div><div class="cc"><h4>🔐 Сессия</h4><div class="kv"><span>Вход</span><span data-sess>'+(CL.user?'<b class="ok">'+E(CL.user.email||'администратор')+'</b>':'<b class="w">не выполнен</b>')+'</span></div><div class="kv"><span>UID совпадает</span><b class="'+(adm?'ok':'w')+'">'+(adm?'да':'нет')+'</b></div><button class="bg sm" data-tv data-act="logout" style="width:fit-content">Выйти из аккаунта</button></div></div><div class="cc"><h4>🕒 SQL для времени</h4><pre class="sql">'+E(sqlT())+'</pre><div class="cact"><button class="bp cool sm" data-tv data-act="copysqlt">Скопировать SQL для времени</button></div></div><div class="cc"><h4>🛠 Полная настройка хранилища</h4><div class="seg"><button class="'+(sqlM==='admin'?'on':'')+'" data-tv data-act="sqlm" data-v="admin">Только админ</button><button class="'+(sqlM==='open'?'on':'')+'" data-tv data-act="sqlm" data-v="open">Открытая запись</button></div><pre class="sql">'+E(sqlF(sqlM))+'</pre><div class="cact"><button class="bp acc sm" data-tv data-act="copysql">Скопировать SQL</button><button class="bg sm" data-tv data-act="pull">Проверить снова</button></div><p class="hint">Для совместного просмотра с других устройств нужен режим «Открытая запись». KI-Shorts хранятся как item с __k = short.</p></div><div class="cc"><h4>📖 Инструкция</h4><div class="gnote w"><b>Осторожно:</b> «Отправить всё» перезаписывает облако локальным каталогом. Сначала «Загрузить из облака», если работали с другого устройства.</div><div class="gnote ok"><b>Привычка:</b> раз в неделю «⭳ Экспорт» — резервная копия каталога. Вход в админку: код 1988 дважды.</div></div><div class="cc"><h4>📡 Журнал · МСК</h4><div class="clog" id="clog"></div></div></div>'}
+return'<div class="cw"><div class="cs '+CL.st+'" data-cs><i></i><div><b>'+E(s[0])+'</b><span>'+E(CL.msg||s[1])+'</span></div></div><div class="cact"><button class="bp cool sm" data-tv data-act="diag">🩺 Диагностика</button><button class="bg sm" data-tv data-act="tsync">🕒 Сверить время</button><button class="bg sm" data-tv data-act="diagw">Проверить запись</button><button class="bg sm" data-tv data-act="pull">⭳ Загрузить из облака</button><button class="bg sm" data-tv data-act="push">⭱ Отправить всё</button><button class="bg sm" data-tv data-act="flush">↻ Очередь (<span data-q>'+CL.q.length+'</span>)</button></div><div class="cc"><h4>🩺 Результаты диагностики</h4><div class="diag" id="diag"></div></div><div class="cgrid"><div class="cc"><h4>🔌 Чтение и запись</h4><div class="kv"><span>Чтение каталога</span><b data-read>—</b></div><div class="kv"><span>Запись в облако</span><b data-write>—</b></div><div class="kv"><span>Сейчас по МСК</span><b data-msk>'+clk()+'</b></div><div class="kv"><span>Источник времени</span><b data-ts>'+E(tsrc())+'</b></div><div class="kv"><span>Расхождение часов</span><b data-off>'+Math.round(NET.off/1000)+' с</b></div></div><div class="cc"><h4>📶 Связь</h4><div class="kv"><span>Сеть</span><b data-on>'+(NET.on?'в сети':'нет сети')+'</b></div><div class="kv"><span>Задержка</span><b data-lat>'+(NET.lat?NET.lat+' мс':'—')+'</b></div><div class="kv"><span>Ошибка</span><b data-err>'+E(NET.err||'нет')+'</b></div><div class="kv"><span>Синхронизация</span><b data-last>'+(CL.sync?clk(CL.sync)+' МСК':'—')+'</b></div></div></div><div class="cgrid"><div class="cc"><h4>☁️ Хранилище</h4><div class="kv"><span>Таблица</span><b>'+TB+'</b></div><div class="kv"><span>Администратор</span><b><span class="uid">'+E(UID)+'</span></b></div><div class="kv"><span>Тайтлов / спец / shorts / треков</span><b>'+DB.items.length+' / '+DB.specials.length+' / '+DB.shorts.length+' / '+DB.tracks.length+'</b></div></div><div class="cc"><h4>🔐 Сессия</h4><div class="kv"><span>Вход</span><span data-sess>'+(CL.user?'<b class="ok">'+E(CL.user.email||'администратор')+'</b>':'<b class="w">не выполнен</b>')+'</span></div><div class="kv"><span>UID совпадает</span><b class="'+(adm?'ok':'w')+'">'+(adm?'да':'нет')+'</b></div><button class="bg sm" data-tv data-act="logout" style="width:fit-content">Выйти из аккаунта</button></div></div><div class="cc"><h4>🕒 SQL для времени</h4><pre class="sql">'+E(sqlT())+'</pre><div class="cact"><button class="bp cool sm" data-tv data-act="copysqlt">Скопировать SQL для времени</button></div></div><div class="cc"><h4>🛠 Полная настройка хранилища</h4><div class="seg"><button class="'+(sqlM==='admin'?'on':'')+'" data-tv data-act="sqlm" data-v="admin">Только админ</button><button class="'+(sqlM==='open'?'on':'')+'" data-tv data-act="sqlm" data-v="open">Открытая запись</button></div><pre class="sql">'+E(sqlF(sqlM))+'</pre><div class="cact"><button class="bp acc sm" data-tv data-act="copysql">Скопировать SQL</button><button class="bg sm" data-tv data-act="pull">Проверить снова</button></div><p class="hint">Для совместного просмотра с других устройств нужен режим «Открытая запись», а последние строки SQL включают мгновенную доставку команд через Realtime.</p></div><div class="cc"><h4>📖 Инструкция</h4><div class="gnote w"><b>Осторожно:</b> «Отправить всё» перезаписывает облако локальным каталогом. Сначала «Загрузить из облака», если работали с другого устройства.</div><div class="gnote ok"><b>Привычка:</b> раз в неделю «⭳ Экспорт» — резервная копия каталога. Вход в админку: код 1988 дважды.</div></div><div class="cc"><h4>📡 Журнал · МСК</h4><div class="clog" id="clog"></div></div></div>'}
 function prev(){if(eI&&$('#pvI'))$('#pvI').innerHTML=card(nI(Object.assign({},eI,{id:eI.id||'pv'})),0,0,1);
 if(eS&&$('#pvS'))$('#pvS').innerHTML=spCard(nS(Object.assign({},eS,{id:eS.id||'pv'})),0,1);
 if(eT&&$('#pvT'))$('#pvT').innerHTML=mCard(nT(Object.assign({},eT,{id:eT.id||'pv'})));
@@ -1662,7 +1723,6 @@ async function doAuth(){var e=$('#aemail').value.trim(),p=$('#apass').value;if(!
 var b=$('#asub');b.disabled=true;b.innerHTML='<span class="spin"></span> Проверяем…';$('#aerr').textContent='';
 try{await signIn(e,p);b.disabled=false;b.textContent='Войти';unlocked=true;closeAuth();openAdm();toast('Доступ подтверждён','ok');syncT(true);if(CL.q.length)flush()}
 catch(x){b.disabled=false;b.textContent='Войти';aerr(/invalid login|invalid_credentials/i.test(x.message||'')?'Неверная почта или пароль':'Не удалось войти: '+x.message)}}
-/* ---------- настройки ---------- */
 var KN={el:$('#knob'),drag:false,pid:null},CIRC=2*Math.PI*64,SW=.75,gpFid=null;
 function kTicks(){var g=$('#kticks');if(g.childNodes.length)return;var s='';
 for(var i=0;i<=27;i++){var a=(135+i*10)*Math.PI/180,r1=78,r2=i%9===0?70:74;
@@ -1694,7 +1754,6 @@ function syncDev(){var d=window.KD||'desktop';$$('#sdev button').forEach(functio
 window.KSET=syncDev;
 function openSet(){pushF();$('#setm').classList.add('open');lock();kTicks();kRender(window.KG.get());syncDev();if(window.KG)window.KG.refresh();setTimeout(function(){updPlate();fFirst()},160)}
 function closeSet(){$('#setm').classList.remove('open');lock();setTimeout(popF,120)}
-/* ---------- фокус / пульт ---------- */
 function layer(){var ids=['dev','setm','auth','pinm','adm','vo','lyr','mp','prem','pick','sheet'];
 for(var i=0;i<ids.length;i++){var e=document.getElementById(ids[i]);if(!e)continue;
 if((ids[i]==='mp'||ids[i]==='vo')&&e.classList.contains('flt'))continue;
@@ -1721,7 +1780,6 @@ L.forEach(function(e){if(e===c)return;var b=e.getBoundingClientRect(),dx=b.left+
 if(dir==='left'){if(dx>-6)return;p=-dx;q=Math.abs(dy)}else if(dir==='right'){if(dx<6)return;p=dx;q=Math.abs(dy)}
 else if(dir==='up'){if(dy>-6)return;p=-dy;q=Math.abs(dx)}else{if(dy<6)return;p=dy;q=Math.abs(dx)}
 var s=p+q*2.4;if(s<sc){sc=s;best=e}});if(best)setF(best)}
-/* ---------- действия ---------- */
 var A={
 logo:function(){ltaps++;clearTimeout(lT);lT=setTimeout(function(){ltaps=0},1600);if(ltaps>=4){ltaps=0;return unlocked?openAdm():startUnlock()}go('home')},
 devagain:function(){$('#dev').classList.remove('hidden');lock();setTimeout(fFirst,120)},
@@ -1750,10 +1808,10 @@ season:function(t){var i=+t.dataset.i,e=document.getElementById('ds'+i);if(e)e.s
 dclose:closeD,vclose:closeV,vpip:vpip,vflt:vFlt,
 kitap:kiToggle,kimute:kiMuteT,kiup:function(){kiGo(kiI-1)},kidown:function(){kiGo(kiI+1)},
 kijump:function(t){kiGo(+t.dataset.i)},kiwatch:function(t){kiWatch(t.dataset.id)},
-kidetail:function(t){kiPause();openD(t.dataset.id)},kireplay:function(){kiGo(0)},
+kidetail:function(t){kiPause();openD(t.dataset.id)},kireplay:function(){kiGo(0,true)},
 kireplayone:function(){var v=kiVid(kiI,true);if(v){v.currentTime=0;var p=v.play();if(p&&p.catch)p.catch(function(){})}},
 kijumpid:function(t){var s=kif(t.dataset.id);if(!s)return;var L=kiL(),idx=L.findIndex(function(x){return x.id===s.id});
-if($('#sheet').classList.contains('open'))closeD();go('shorts');setTimeout(function(){kiGo(idx<0?0:idx,true)},260)},
+if($('#sheet').classList.contains('open'))closeD();go('shorts');setTimeout(function(){kiGo(idx<0?0:idx,true)},200)},
 muf:function(t){muF=t.dataset.f;rMu()},
 allplay:function(){var l=fTr();if(!l.length)return toast('Треков пока нет','w');que=l.slice();qi=0;playTr(que[0].id,true);openMP()},
 ptr:function(t){playTr(t.dataset.id,true);if(!$('#mp').classList.contains('open')&&!$('#lyr').classList.contains('open'))dock();else{pMP();startViz()}},
@@ -1785,10 +1843,12 @@ pkser:function(t){W.pk=t.dataset.id;rPk()},
 pkep:function(t){pickStart({kind:'ep',iid:t.dataset.id,si:+t.dataset.s,ei:+t.dataset.e})},
 pkno:function(){toast('Эта серия ещё не вышла','w')},
 wopen:function(){if(!W.room||!W.room.item)return toast('Главный ещё не выбрал тайтл','w');W.attach=true;applyRoom(true);rWatch(true)},
-wsync:function(){if(!W.room||!W.room.item)return;W.attach=true;W.rev=-1;applyRoom(true);toast('Синхронизировано с комнатой','ok')},
-wtog:function(){if(!W.room||!W.room.item)return;var v=$('#pbox video');
-var r=Object.assign({},W.room,{playing:!W.room.playing,t:v?v.currentTime:(W.room.t||0),rev:(W.room.rev||0)+1,by:W.me,ts:Date.now()});
-W.room=r;W.rev=r.rev;W.attach=true;rWrite(r);applyRoom()},
+wsync:function(){if(!W.room||!W.room.item)return;W.attach=true;syncNow(true);toast('Синхронизировано с комнатой','ok')},
+wtog:function(){if(!W.room||!W.room.item)return;var v=$('#pbox video'),p=!W.room.playing;
+var r=Object.assign({},W.room,{playing:p,t:v?v.currentTime:(W.room.t||0),rev:(W.room.rev||0)+1,by:W.me,ts:now()});
+W.room=r;W.rev=r.rev;W.attach=true;guard(true);
+if(v){if(p){var pp=v.play();if(pp&&pp.catch)pp.catch(function(){})}else v.pause()}
+rWrite(r);setTimeout(function(){guard(false)},450)},
 wfrom:function(t){var id=t.dataset.id;closeD();go('watch');
 if(!W.code){W.mode='host';rWatch(true);toast('Создайте комнату — затем выберите тайтл','ok')}
 else if(W.host){openPk();var i=it(id);if(i&&i.type==='series'){W.pk=id;rPk()}else if(i)pickStart({kind:'movie',iid:id})}
@@ -1874,13 +1934,15 @@ if(isF('mp'))fap($('#mp'),FM,{x:Math.max(8,innerWidth-420),y:94,w:396,h:460});
 if(isF('vo'))fap($('#vo'),FV,{x:Math.max(8,innerWidth-440),y:106,w:416,h:260});
 if(dpos)apD();if(page==='shorts'){var f=$('#kiFeed');if(f)f.scrollTop=kiI*f.clientHeight}
 if($('#setm').classList.contains('open')){gpFid=null;updPlate()}},180)},{passive:true});
-addEventListener('online',function(){NET.on=true;NET.fails=0;clearTimeout(rT);syncT(true);pull();if(CL.q.length)flush()});
+addEventListener('online',function(){NET.on=true;NET.fails=0;clearTimeout(rT);syncT(true);pull();if(CL.q.length)flush();if(W.code)openRT()});
 addEventListener('offline',function(){NET.on=false;setC('offline','Нет сети — локальная копия')});
 addEventListener('pagehide',function(){flushP();try{localStorage.setItem(HK,JSON.stringify(H));localStorage.setItem(WK,JSON.stringify(WH))}catch(e){}});
 document.addEventListener('visibilitychange',function(){if(document.hidden){flushP();
 if(!pipOn&&!uClosed&&!isF('vo')&&document.pictureInPictureEnabled){var v=$('#pbox video');if(v&&!v.paused)v.requestPictureInPicture().catch(function(){})}}
 else{NET.on=navigator.onLine!==false;if(Date.now()-NET.chk>3e5)syncT(true);
-if(CL.st!=='online'||Date.now()-(CL.sync||0)>45000)pull();if(CL.q.length)flush();if(W.code){applyRoom();rWatch()}if(page==='shorts')kiAct(kiI)}});
+if(CL.st!=='online'||Date.now()-(CL.sync||0)>45000)pull();if(CL.q.length)flush();
+if(W.code){openRT();rRead().then(function(r){if(r){W.room=r;applyRoom();rWatch()}})}
+if(page==='shorts')kiAct(kiI)}});
 addEventListener('keydown',function(e){var ae=document.activeElement,fld=/^(INPUT|TEXTAREA|SELECT)$/.test((ae&&ae.tagName)||''),
 pin=$('#pinm').classList.contains('open'),ath=$('#auth').classList.contains('open'),dv=!$('#dev').classList.contains('hidden'),st=$('#setm').classList.contains('open');
 if(dv){var d0={ArrowLeft:'left',ArrowRight:'right',ArrowUp:'up',ArrowDown:'down'}[e.key];
@@ -1921,7 +1983,6 @@ setInterval(function(){if(document.hidden||!NET.on||pulling||flushing)return;if(
 if(CL.st==='online'&&Date.now()-(CL.sync||0)>6e4)pull();else if(CL.st!=='online'&&NET.next&&Date.now()>=NET.next)pull();if(CL.q.length)flush()},15000);
 setInterval(function(){if(!document.hidden&&NET.on)syncT(true)},6e5);
 setInterval(function(){if(sess&&sess.exp<Date.now()+12e4)refr()},6e4);
-setInterval(function(){if(trk.joint&&W.attach&&W.code&&W.room){var v=$('#pbox video');if(v&&!v.paused&&!W.app){var r=Object.assign({},W.room,{t:v.currentTime,playing:true,ts:Date.now()});W.room=r;rWrite(r)}}},6000);
 $('#bulbs').innerHTML=[60,120,180,240,300,360,420,480,540,600,660,720,780,840,900,960,1020,1080,1140].map(function(x,i){
 var cy=[40,24,13,30,44,24,11,30,44,24,11,30,44,24,11,30,44,24,13][i],c=['#ff3b3b','#ffb020','#ff6a00','#35a7ff','#ff2d9b','#ff9a3c'][i%6];
 return'<circle class="bulb" cx="'+x+'" cy="'+cy+'" r="5.2" fill="'+c+'" style="color:'+c+'"/>'}).join('');
